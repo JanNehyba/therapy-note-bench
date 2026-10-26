@@ -2137,7 +2137,14 @@
       "Podstatné?",
       "Poznámka"
     ],
-    "tail": [],
+    "tail": [
+      [
+        "Co v seznamu chybí?"
+      ],
+      [
+        "Vlastnost, kterou by dobrý zápis měl mít a v seznamu není. Napište ji do sloupce Kritérium a ve sloupci Podstatné? uveďte, jak moc je podstatná."
+      ]
+    ],
     "superseded_instructions": [
       {
         "text": "Otázka 1, sloupec D: Je tato vlastnost podstatná pro kvalitu zápisu ze sezení? Vyberte: nepodstatné / spíše podstatné / podstatné / velmi podstatné.",
@@ -2533,6 +2540,31 @@
         "text": "Přehled všech kritérií v tom pořadí, v jakém je máte na hodnoticím listu. Sem se můžete kdykoli vrátit, když budete mít pocit, že jste něco podobného už četli. Když vám dvě kritéria přijdou jako totéž, napište si u jednoho z nich do posledního sloupce kód toho druhého. Nepovinné, ale je to pro nás jedna z nejcennějších odpovědí.",
         "until": "2026-10-26",
         "why": "Shortened on 2026-10-26. The investigator read the legend as a rater meets it and said it is twice as long as it needs to be."
+      },
+      {
+        "text": "Zápis sezení, který napsala umělá inteligence. Kritéria jsou o obsahu i o jazyce. Posuzujte je pro češtinu i angličtinu; když se to mezi jazyky liší, napište to do poznámky.",
+        "until": "2026-10-26",
+        "why": "Rewritten by the investigator himself in his own workbook on 2026-10-26; the other three follow him and the data follows all four."
+      },
+      {
+        "text": "Nepovinný. Zajímají nás dvě věci, ale napište cokoli.",
+        "until": "2026-10-26",
+        "why": "Rewritten by the investigator himself in his own workbook on 2026-10-26; the other three follow him and the data follows all four."
+      },
+      {
+        "text": "Napište pod tabulku na listu Podobnost.",
+        "until": "2026-10-26",
+        "why": "Rewritten by the investigator himself in his own workbook on 2026-10-26; the other three follow him and the data follows all four. He moved the answer back under the rating table so that a named property can be rated; the Podobnost tab has no answer column. His own wording named a tab that does not exist, 'Terapeuticka poznamka'; the tab is 'Terapeutova poznamka' and the link has to match it."
+      },
+      {
+        "text": "V čem jsou si dvě kritéria podobná? Dvojici označte kódem na listu Podobnost, důvod napište sem.",
+        "until": "2026-10-26",
+        "why": "Changed on 2026-10-26 on the investigator's instruction: the description of what makes two criteria alike belongs on the tab that asks about them and not in the note column, now that the tab exists. He had already written its heading into his own legend."
+      },
+      {
+        "text": "Všechna kritéria pohromadě; když vám dvě přijdou jako totéž, napište si u jednoho z nich kód toho druhého.",
+        "until": "2026-10-26",
+        "why": "Changed on 2026-10-26 on the investigator's instruction: the description of what makes two criteria alike belongs on the tab that asks about them and not in the note column, now that the tab exists. He had already written its heading into his own legend."
       }
     ],
     "purposes": {
@@ -2556,7 +2588,7 @@
         "Co posuzujete"
       ],
       [
-        "Zápis sezení, který napsala umělá inteligence. Kritéria jsou o obsahu i o jazyce. Posuzujte je pro češtinu i angličtinu; když se to mezi jazyky liší, napište to do poznámky."
+        "Kritéria kvality pro zápis sezení, který napsala umělá inteligence, jsou o obsahu i o jazyce. Posuzujte je pro češtinu i angličtinu; když se to mezi jazyky liší, napište to do poznámky."
       ],
       [],
       [
@@ -2577,20 +2609,24 @@
         "Sloupec „Poznámka“"
       ],
       [
-        "Nepovinný. Zajímají nás dvě věci, ale napište cokoli."
+        "Nepovinný."
       ],
       [
         "Jak by se dalo kritérium obejít? Model se zaměří na to, co se známkuje. Třeba „Úspornost“ žádá, aby každá věta nesla podstatný obsah: zápis o jediné větě ji splní dokonale."
       ],
+      [],
       [
-        "V čem jsou si dvě kritéria podobná? Dvojici označte kódem na listu Podobnost, důvod napište sem."
+        "Podobnost"
+      ],
+      [
+        "V čem jsou si dvě kritéria podobná? U jednoho z dvojice napište na listu Podobnost kód toho druhého a v čem jsou podle vás stejná."
       ],
       [],
       [
         "Co v seznamu chybí?"
       ],
       [
-        "Napište pod tabulku na listu Podobnost."
+        "Napište pod tabulku na listu Průběžný zápis nebo Terapeutova poznámka."
       ],
       [
         ""
@@ -2611,24 +2647,17 @@
         "why": "The property is about one note: whether this note carries anything specific to this client. Only the measurement needs more, because genericness is detected by comparing a system's notes with each other, and catalog.unit_of_analysis records that measurement unit unchanged. The column tells a rater what the property is about, so for K28 the two differ and the difference is recorded rather than resolved in either direction."
       }
     },
-    "legend_order_note": "Reordered on 2026-10-22. The investigator put what a rater is judging above which of the two notes each tab asks about, and moved the legend to the first tab. A rater learns what they are looking at before they learn which kind of it this tab is about.",
-    "tail_note": "Empty since 2026-10-23. The rating tab is the header and one row per candidate, and nothing else; what stood here is on the legend. A build that puts prose back under the table fails the test that holds the tab to its rows.",
+    "legend_order_note": "Reordered on 2026-10-22. The investigator put what a rater is judging above which of the two notes each tab asks about, and moved the legend to the first tab. A rater learns what they are looking at before they learn which kind of it this tab is about. A blank row went in between the two questions under the note column on 2026-10-26; he added it in his own workbook.",
+    "tail_note": "Two lines and five blank rows since 2026-10-26, and the builder refuses more. It was empty from 2026-10-23, when the investigator saw twenty rows of prose under the last criterion on his phone and refused them; the three questions went to the legend, and the two that are about a particular criterion are answered in its note and stay there. This one has no row to attach to. It went to the Podobnost tab earlier the same day and came back here in the evening with the thing every earlier version lacked: a rater who names a missing property rates it, in the same four steps as every row above, because a property nobody weighed is not an answer the retention rule can read.",
     "overview_header": [
       "Kód",
       "Kritérium",
       "Jednou větou",
-      "Podobné s (kód)"
+      "Podobné s (kód)",
+      "V čem jsou si podobná"
     ],
-    "overview_intro": "Všechna kritéria pohromadě; když vám dvě přijdou jako totéž, napište si u jednoho z nich kód toho druhého.",
-    "overview_note": "Added on 2026-10-26. The investigator read all forty-eight criteria aloud and named nine pairs he thought were the same thing; all nine are pairs catalog.json already records in `overlaps`. He then asked the practical question the protocol does not answer: a rater meets the criteria in a shuffled order and cannot be expected to remember, forty rows later, that they read something like this before. His own proposal was to print our candidate pairs on the sheet, which would turn the duplicate question into a confirmation of our own reading. This tab is the alternative: the whole list on one screen, in the same order, with nothing grouped and nothing suggested, and a column the rater fills in as they go. It also restores what the sheet lost on 2026-10-22, when the question stopped asking for the code: the answer is a field again rather than prose that nothing asked to be machine-readable. The legend called it the third tab until the same day: the two rating tabs swap places between raters by design, so a position is not something the legend can promise. Renamed Podobnost and moved last by the investigator in his own workbook on 2026-10-26; the other three and the builder follow him. The question about what the list is missing moved here from the legend the same day: he read its 'napiste sem' and said the question is about the list of criteria, so it belongs under the list. The intro went from four sentences to one, because the tab explains itself.",
-    "overview_tail": [
-      [
-        "Co v seznamu chybí?"
-      ],
-      [
-        "Vlastnost, kterou by dobrý zápis měl mít a v seznamu není. Každou na nový řádek."
-      ]
-    ],
+    "overview_intro": "Všechna kritéria pohromadě; když vám dvě přijdou jako totéž, napište si u jednoho z nich kód toho druhého a v čem jsou podle vás stejná.",
+    "overview_note": "Added on 2026-10-26. The investigator read all forty-eight criteria aloud and named nine pairs he thought were the same thing; all nine are pairs catalog.json already records in `overlaps`. He then asked the practical question the protocol does not answer: a rater meets the criteria in a shuffled order and cannot be expected to remember, forty rows later, that they read something like this before. His own proposal was to print our candidate pairs on the sheet, which would turn the duplicate question into a confirmation of our own reading. This tab is the alternative: the whole list on one screen, in the same order, with nothing grouped and nothing suggested, and a column the rater fills in as they go. It also restores what the sheet lost on 2026-10-22, when the question stopped asking for the code: the answer is a field again rather than prose that nothing asked to be machine-readable. The legend called it the third tab until the same day: the two rating tabs swap places between raters by design, so a position is not something the legend can promise. Renamed Podobnost and moved last by the investigator in his own workbook on 2026-10-26; the other three and the builder follow him. The question about what the list is missing moved here from the legend the same day: he read its 'napiste sem' and said the question is about the list of criteria, so it belongs under the list. The intro went from four sentences to one, because the tab explains itself. The missing-property question sat here for part of 2026-10-26 and moved back under the rating table the same evening, so that it could be rated: this tab has no answer column. The tab gained a second answer column on 2026-10-26, for what makes the pair alike. Until then the code was written here and the reason in the note column of the rating tab, which split one answer across two tabs and put half of it in a column meant for something else. The investigator refused that as soon as he saw it: 'to nepatri do poznamky, kdyz na to mame samostatny list'.",
     "overview_tab_name": "Podobnost"
   },
   "page": {

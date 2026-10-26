@@ -82,6 +82,11 @@ def _catalog_module():
     return module
 
 
+#: Blank rows under the tail, so a rater has somewhere to write and the answer
+#: column's dropdown reaches them. Four raters naming one property each is the
+#: case this round expects; the fifth is slack.
+TAIL_BLANKS = 5
+
 #: Recorded before the first answer existed. The order is part of the method:
 #: re-drawing it would make two panels incomparable, so it never changes.
 SEED = 20261007
@@ -215,8 +220,21 @@ def rows(czech: dict, codes: list[str], catalog: dict, purpose: str = None) -> l
     # looking like a table twenty rows before it ended. Two of them are about a
     # particular criterion and are answered in its note; the third has no row to
     # attach to and lives at the bottom of the legend.
+    # Two lines and the blank rows under them, and nothing else. The tail was
+    # empty from 2026-10-23, when twenty rows of prose under the last criterion
+    # stopped the tab looking like a table on a phone and the investigator
+    # refused it. What returns is the one question that has no row to attach to,
+    # and it returns with a rating: a rater who names a missing property says in
+    # the same four steps how essential it is. The guard is narrowed rather than
+    # dropped, because what made the old tail unreadable was its length.
+    if len(sheet["tail"]) > 2:
+        raise SystemExit("the rating tab is the table; the tail is a heading and one line")
     if sheet["tail"]:
-        raise SystemExit("the rating tab is the table; the tail belongs on the legend")
+        out.append([])
+        for line in sheet["tail"]:
+            out.append([line[0], "", "", "", "", "", ""])
+        for _ in range(TAIL_BLANKS):
+            out.append(["", "", "", "", "", "", ""])
     return out
 
 
@@ -230,7 +248,11 @@ def overview(czech: dict, codes: list[str]) -> list[list[str]]:
     which would have asked the panel to agree with us rather than to answer.
 
     So this carries no grouping and no suggestion: the same order as the rating
-    tab, the code, the name, the one sentence, and an empty column. The order is
+    tab, the code, the name, the one sentence, and two empty columns, one for
+    the other code and one for what makes the pair alike. The second one arrived
+    on 2026-10-26: the reason had been going into the rating tab's note column,
+    which split one answer across two tabs and put half of it in a column meant
+    for something else. The order is
     deliberate. Sorting by code would put the nine criteria of the language layer
     together, because they were added together, and that grouping is a claim.
     """
@@ -238,14 +260,12 @@ def overview(czech: dict, codes: list[str]) -> list[list[str]]:
     out = [[sheet["overview_intro"]], [], list(sheet["overview_header"])]
     for code in order(codes):
         entry = czech["candidates"][code]
-        out.append([code, entry["name"], entry["statement"], ""])
+        out.append([code, entry["name"], entry["statement"], "", ""])
     # The question about what the list is missing sits under the list. It was on
     # the legend from 2026-10-23, where it went when it was cut from under the
     # rating table, and the investigator read its "napiste sem" and said what the
     # sentence had been saying all along: the question is about the list of
     # criteria, so it belongs with the list rather than three tabs away from it.
-    out.append([])
-    out.extend(list(row) for row in sheet["overview_tail"])
     return out
 
 

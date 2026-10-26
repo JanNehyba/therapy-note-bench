@@ -1,6 +1,6 @@
 {
   "id": "therapy-note-construct-review",
-  "version": "2.27.0",
+  "version": "2.28.0",
   "status": "protocol_amended_before_pilot_search_partially_executed",
   "recorded_date": "2026-10-14",
   "design": "Instrument development informed by a systematic scoping review, expert proposals and empirical observations",
@@ -319,8 +319,8 @@
     "review_completion": "Only executed searches and verified decisions count as completed; blocked sources remain named gaps",
     "scope": "Report selected and required methods, planned/applicable/assessed units, and incomplete critical-error assessment even in public aggregates"
   },
-  "supersedes": "2.26.0",
-  "amendment_reason": "D36: the legend halved, the overview tab renamed Podobnost and moved last, and the question about what the list is missing moved from the legend to under that list.",
+  "supersedes": "2.27.0",
+  "amendment_reason": "D37: the missing-property question returns under the rating table so that a named property can be rated, and the duplicate question's reason becomes a second column on the Podobnost tab instead of prose in the note column.",
   "retrieval_gaps": "Record reports not retrieved separately from full-text eligibility exclusions; unavailable databases remain named gaps",
   "expert_inputs": "May enter throughout development. Later support does not rewrite historical origin; author or colleague proposals do not imply consensus.",
   "registration": {
@@ -867,6 +867,21 @@
       "why": "He read the legend as a rater meets it: a page of prose in front of somebody who came to answer ninety-six questions. Every sentence on it had been written to be defensible and several had been written twice. On the missing question he read 'napiste sem' and said what the sentence had been saying all along, that the question is about the list of criteria.",
       "what_did_not_shrink": "The anchors stay sentences. Two were cut to six and seven words and the suite refused them: a step of the scale with no sentence under it measures agreement on an adjective, which is the fault the anchors were added to repair. They were lengthened rather than the threshold lowered.",
       "not_decided_here": "Whether the worked example under the note column is still needed. It is the longest thing left on the legend at 171 characters and it is the only place the sheet shows what gaming a criterion looks like."
+    },
+    {
+      "id": "D37",
+      "date": "2026-10-26",
+      "origin": "investigator",
+      "decision": "The rating tab gains a tail of two lines and five blank rows, for a property the list is missing, rated in the answer column like every row above it. The Podobnost tab gains a second answer column for what makes a named pair alike. The note column keeps only the gaming question and whatever else a rater wants to say.",
+      "replaces": "A missing-property question that could be answered but not rated, and a duplicate answer split across two tabs with its reason in a column meant for something else",
+      "affects": [
+        "the rating tab, which is the table plus a tail for the first time since 2026-10-23",
+        "the Podobnost tab, which goes from four columns to five",
+        "the legend, where the duplicate question leaves the note column for a block of its own"
+      ],
+      "why": "Two sentences from the investigator. On the missing property: 'tak jej tam vytvor, aby bylo mozne tam napsat jak moc je to podstatne nebo neni'. On the reason for a duplicate: 'to nepatri do poznamky, kdyz na to mame samostatny list'. Both say the same thing, that an answer belongs where it can be given in full.",
+      "what_this_reverses_and_what_it_does_not": "The tail was emptied on 2026-10-23 because twenty rows of prose under the last criterion stopped the tab looking like a table on a phone. What returns is two lines and five rows shaped like the rows above them, and the builder refuses a tail longer than that. The two questions that are about a particular criterion are not coming back: the gaming one is answered in that criterion's note and the duplicate one on the tab that lists them.",
+      "not_decided_here": "How a property named in the tail is counted. It has a rating and no code, no definition and no example, so it is not a candidate the retention rule can read; the rule already says such a property enters the pool for a second round with the rater as its origin. Whether its rating travels with it is unsettled."
     }
   ],
   "content_validity": {
@@ -935,7 +950,7 @@
           "free text, once per rater, not per item"
         ],
         "effect": "a property named here enters the pool as a candidate with the rater as its origin, and is rated in a second round if the panel is asked again. The question itself is Lynn's (1986) recommendation, 'The experts, in addition to judging each item, should identify any area(s) that have been omitted from the instrument', which this project had written without knowing.",
-        "where_it_is_asked": "Under the table on the Podobnost tab since 2026-10-26, which is the list of criteria it asks about. It was on the legend from 2026-10-23, where it went when it was cut from under the rating table, and the investigator read its 'napiste sem' and said the question is about the list, so it belongs with the list. The two questions about a particular criterion are still answered in the note beside the row they are about."
+        "where_it_is_asked": "Under the rating table since the evening of 2026-10-26, as two lines and five blank rows that are rows of the table: a rater who names a missing property rates it in the same four steps and the same column as every criterion above. It was under the table until 2026-10-23, on the legend until the morning of 2026-10-26 and on the Podobnost tab for part of that day. What brings it back is the rating, which neither of the other two places could carry."
       },
       {
         "id": "duplicates",
@@ -944,9 +959,9 @@
           "free text, once per rater, naming pairs of codes"
         ],
         "shown_with": "One line in the legend saying that criteria do overlap, that this is expected, and that the question is at the bottom of the sheet. Until 2026-10-22 that line stood alone and offered the note column instead of asking.",
-        "effect": "a pair any rater names is reported with their wording; a pair two or more name is published as a candidate duplicate and compared with what catalog.json already records in that criterion's `overlaps` field, with agreement and disagreement both reported. Nothing is merged in this round.",
+        "effect": "a pair any rater names is reported with their wording; a pair two or more name is published as a candidate duplicate and compared with what catalog.json already records in that criterion's `overlaps` field, with agreement and disagreement both reported. Nothing is merged in this round. The reason is a field on that tab since 2026-10-26 rather than prose in a note.",
         "origin": "the investigator, 2026-10-22. The mirror question, what the list is missing, is Lynn's (1986); this one is this project's and no source is claimed for it.",
-        "where_it_is_asked": "On the legend, not under the table. The rating tab is the header and one row per candidate and nothing else since 2026-10-23. The two questions about a particular criterion are explained under the note column and answered in the note beside the row they are about; the question about what the list is missing has no row to attach to and keeps its own space at the bottom of the legend."
+        "where_it_is_asked": "On the Podobnost tab since 2026-10-26, which lists all forty-eight criteria and now carries two answer columns: the other criterion's code, and what makes the pair alike. Until that evening the code went there and the reason into the rating tab's note column, which split one answer across two tabs and put half of it in a column meant for something else."
       }
     ],
     "retention_rule": {

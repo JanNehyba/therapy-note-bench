@@ -378,8 +378,21 @@ def test_the_rating_tab_is_the_table_and_the_questions_are_on_the_legend(catalog
     header = sheet["header"]
     assert len(header) == 7, "code, name, statement, example, unit, answer, note"
     assert table[0] == list(header)
-    assert len(table) == len(codes) + 1, "the tab is the header and one row per candidate"
-    assert {row[0] for row in table[1:]} == set(codes)
+    rows_of_criteria = table[1 : len(codes) + 1]
+    assert {row[0] for row in rows_of_criteria} == set(codes)
+    # Under them, the one question that has no row to attach to, and nothing
+    # else. It returned there on 2026-10-26 with a rating: a rater who names a
+    # missing property says how essential it is, in the same four steps and the
+    # same column as every row above, which the tab that held the question for
+    # part of that day does not have. The guard is on length, because what the
+    # investigator refused on 2026-10-23 was twenty rows of prose.
+    tail = table[len(codes) + 1 :]
+    assert tail[0] == [], "a blank row separates the table from the question"
+    assert [row[0] for row in tail[1:3]] == [line[0] for line in sheet["tail"]]
+    assert len(sheet["tail"]) <= 2, "a heading and one instruction"
+    assert all(cell == "" for row in tail[3:] for cell in row), "blank rows to write in"
+    assert len(tail[3:]) == panel_sheet.TAIL_BLANKS
+    assert all(len(row) == len(header) for row in tail[1:]), "the tail rows are table rows"
 
     legend = [row[0] for row in panel_sheet.legend(czech, codes) if row]
     asked = "\n".join(legend)
