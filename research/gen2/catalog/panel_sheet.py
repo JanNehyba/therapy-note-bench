@@ -15,8 +15,8 @@ it does for every other script here, so this file stays public-safe.
 Writes into a gitignored directory: the sheets go to people, and what comes back
 is answers about an instrument, which belong in the record and not in a view.
 
-**Five things are not in this table and a rebuild has to carry them by hand.**
-Four of them were wrong in a live workbook on 2026-10-23 and the fifth on
+**Six things are not in this table and a rebuild has to carry them by hand.**
+Four of them were wrong in a live workbook on 2026-10-23 and two more on
 2026-10-26, and none was a value, so comparing the sheet with this file would
 not have found any of them.
 
@@ -46,6 +46,15 @@ not have found any of them.
   merged across all four columns before it reads as a sentence. The tab also
   needs its three heading rows frozen, its own column widths, and the answer
   column filled in the colour the rating tab uses for an answer.
+
+* **The order of the tabs, and what moving one costs.** The legend is first,
+  the two rating tabs alternate between raters by design, and Podobnost is
+  last. None of that is in the files this builder writes, because a CSV has no
+  position. Worse, the move itself is a trap: `updateSheetProperties` with an
+  `index` counts the position *after* the sheet is lifted out, so asking for
+  index 3 from index 2 returns success and moves nothing. Three workbooks sat
+  with Podobnost wedged between the two rating tabs until the investigator
+  noticed. Ask for one past where you want it, then read the order back.
 
 Each was found a different way, and the last two only by looking at the sheet
 as a reader sees it: export it to PDF and read the text back out. The API
