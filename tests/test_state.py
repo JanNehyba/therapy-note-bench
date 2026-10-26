@@ -139,3 +139,45 @@ def test_the_audit_artefact_is_what_a_fresh_run_produces():
     assert recorded == _module("audit").run(), (
         "research/gen2/audit-findings.json is stale -- run research/gen2/audit.py --write"
     )
+
+
+def test_a_new_claim_bearing_file_is_named_before_it_is_added(tmp_path, monkeypatch):
+    """The report counts tracked files, so adding one makes it stale.
+
+    `claim_bearing()` reads `git ls-files`, which is a fact about the index and
+    not about the working tree. Writing the report and then `git add`-ing a new
+    claim-bearing file leaves the report stale before the commit that carries
+    it, on a repository nobody has edited in between. A protocol snapshot does
+    this every time the protocol is amended; the second time, it reached CI on
+    main. So the writer names such files while they are still untracked.
+    """
+    audit = _module("audit")
+
+    def fake(cmd, **kwargs):
+        assert "--others" in cmd, "the warning must ask git for untracked files"
+        names = [
+            "research/gen2/history/protocol-9.9.9.json",  # the real case
+            "paper/draft.md",
+            "research/gen2/audit-findings.json",  # its own report, never named
+            "research/gen2/notes.txt",  # not a claim-bearing suffix
+            "src/tnb/thing.py",  # outside the scanned trees
+        ]
+        return type("R", (), {"stdout": "\0".join(names)})()
+
+    monkeypatch.setattr(audit.subprocess, "run", fake)
+    assert audit.would_be_scanned_but_untracked() == [
+        "paper/draft.md",
+        "research/gen2/history/protocol-9.9.9.json",
+    ]
+
+
+def test_the_warning_says_nothing_when_there_is_nothing_to_name(monkeypatch):
+    """Pointed at a tree with no untracked file it must stay quiet.
+
+    A check that fires either way is not a signal. This is the other half of
+    the test above: the same function, the same call, and an empty answer from
+    git has to produce an empty list rather than everything it saw last time.
+    """
+    audit = _module("audit")
+    monkeypatch.setattr(audit.subprocess, "run", lambda cmd, **kw: type("R", (), {"stdout": ""})())
+    assert audit.would_be_scanned_but_untracked() == []

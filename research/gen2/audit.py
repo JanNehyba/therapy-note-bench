@@ -682,6 +682,35 @@ CHECKS = (
 )
 
 
+def would_be_scanned_but_untracked() -> list[str]:
+    """Files this report will start counting the moment somebody adds them.
+
+    `claim_bearing()` reads `git ls-files`, so the count is a fact about the
+    index and not about the working tree. Write the report, then `git add` a new
+    claim-bearing file, and the report is stale before the commit that carries
+    it: the file becomes tracked, the count rises by one, and the suite fails on
+    a repository nobody has edited since. A protocol snapshot does this every
+    time the protocol is amended.
+    """
+    out = subprocess.run(
+        ["git", "ls-files", "-z", "--others", "--exclude-standard"],
+        capture_output=True,
+        text=True,
+        cwd=REPO,
+    ).stdout.split("\0")
+    return sorted(
+        name
+        for name in out
+        if name
+        and name not in NOT_SCANNED
+        and Path(name).suffix in (".json", ".md", ".py", ".html")
+        and (
+            name.startswith(("research/", "paper/", "docs/"))
+            or name in ("README.md", "CLAUDE.md", "NOTICE")
+        )
+    )
+
+
 def run() -> dict:
     paths = claim_bearing()
     found: list[dict] = []
@@ -738,6 +767,13 @@ def main() -> int:
             json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
         )
         print(f"wrote {out.relative_to(REPO).as_posix()}")
+        # This report counts the files `git ls-files` returns, so writing it
+        # before `git add` and committing after is how it goes stale between
+        # one command and the next: the new file becomes tracked, the count
+        # goes up by one, and the suite fails on a repository nobody touched.
+        # It happened twice, and the second time it reached CI on main.
+        for name in would_be_scanned_but_untracked():
+            print(f"NOT YET IN GIT, run again after adding it: {name}")
     counts = report["counts"]
     print(f"scanned {report['claim_bearing_files_scanned']} claim-bearing files")
     print(f"live findings: {counts['live']}   in dated records: {counts['in_dated_records']}")
