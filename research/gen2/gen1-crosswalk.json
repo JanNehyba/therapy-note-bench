@@ -1,0 +1,489 @@
+{
+  "version": "gen1-crosswalk-v1",
+  "marker": "AUTHORED-INVESTIGATOR-TEXT",
+  "what_this_is": "Generation 1's measured columns set against generation 2's proposed candidates, built from results/rows.jsonl and catalog/catalog.json.",
+  "why_it_exists": "prior-proposals.json forbade feeding the legacy registry into literature extraction and allowed the comparison once the literature pool was frozen. It was frozen and the comparison was never made; one candidate of forty-eight mentions generation 1.",
+  "what_it_does_not_say": "That a candidate is bad because the generation-1 column nearest to it saturated. A floor can be the corpus, AnnoMI being counselling demonstrations with no medication and no formal diagnosis, and a ceiling can be a judge that gives fives. It says where generation 2 is about to operationalise something generation 1 could not separate, which is worth knowing before the pilot runs.",
+  "how_a_column_is_read": "Saturated means the systems sat within 5% of the column's own scale. Every figure is printed, so the line can be drawn elsewhere.",
+  "groups_used": {
+    "tneval-soap": {
+      "track": "tneval-soap",
+      "harness_version": "0.7.0",
+      "prompt_version": "tneval-soap-v1",
+      "judge_model": "gemini-3.1-pro-preview",
+      "judge_prompt_version": "tneval-rubric-v1"
+    },
+    "icare": {
+      "track": "icare",
+      "harness_version": "0.7.0",
+      "prompt_version": "icare-zeroshot-v1",
+      "judge_model": "gemini-3.1-pro-preview",
+      "judge_prompt_version": "icare-trace-v1"
+    },
+    "pdsqi-soap": {
+      "track": "pdsqi-soap",
+      "harness_version": "0.7.0",
+      "prompt_version": "tneval-soap-v1",
+      "judge_model": "gemini-3.1-pro-preview",
+      "judge_prompt_version": "pdsqi9-note-v1"
+    }
+  },
+  "counts": {
+    "gen1_columns": 44,
+    "gen1_columns_that_separate": 34,
+    "candidates": 48,
+    "shared": 12,
+    "shared_where_no_gen1_column_separates": 5,
+    "only_in_gen1": 0,
+    "only_in_gen2": 36
+  },
+  "shared": [
+    {
+      "candidate": "K01",
+      "label": "Support of claims in the source",
+      "gen1_columns": {
+        "faithfulness": {
+          "systems": 21,
+          "low": 4.2866,
+          "high": 5.0,
+          "range": 0.7134,
+          "sd": 0.181,
+          "share_at_the_top": 0.048,
+          "share_at_the_bottom": 0.048,
+          "scale": 5.0,
+          "range_on_scale": 0.1427,
+          "separates": true,
+          "track": "tneval-soap"
+        },
+        "accurate": {
+          "systems": 21,
+          "low": 4.2041,
+          "high": 5.0,
+          "range": 0.7959,
+          "sd": 0.2584,
+          "share_at_the_top": 0.381,
+          "share_at_the_bottom": 0.048,
+          "scale": 5.0,
+          "range_on_scale": 0.1592,
+          "separates": true,
+          "track": "pdsqi-soap"
+        },
+        "accuracy": {
+          "systems": 18,
+          "low": 4.55,
+          "high": 5.0,
+          "range": 0.45,
+          "sd": 0.1452,
+          "share_at_the_top": 0.111,
+          "share_at_the_bottom": 0.056,
+          "scale": 5.0,
+          "range_on_scale": 0.09,
+          "separates": true,
+          "track": "icare"
+        },
+        "trustworthiness": {
+          "systems": 18,
+          "low": 4.525,
+          "high": 5.0,
+          "range": 0.475,
+          "sd": 0.1636,
+          "share_at_the_top": 0.167,
+          "share_at_the_bottom": 0.111,
+          "scale": 5.0,
+          "range_on_scale": 0.095,
+          "separates": true,
+          "track": "icare"
+        }
+      },
+      "why_the_same_construct": "Whether a statement in the note is supported by the source. TN-Eval's faithfulness, PDSQI-9's Accurate and two of the five TRACE aspects all score it.",
+      "any_column_separates": true
+    },
+    {
+      "candidate": "K03",
+      "label": "Time and change of state",
+      "gen1_columns": {
+        "temporal_past": {
+          "systems": 18,
+          "low": 0.9706,
+          "high": 1.0,
+          "range": 0.0294,
+          "sd": 0.0092,
+          "share_at_the_top": 0.889,
+          "share_at_the_bottom": 0.111,
+          "scale": 1.0,
+          "range_on_scale": 0.0294,
+          "separates": false,
+          "track": "icare"
+        },
+        "temporal_next": {
+          "systems": 18,
+          "low": 0.0,
+          "high": 0.7273,
+          "range": 0.7273,
+          "sd": 0.1744,
+          "share_at_the_top": 0.056,
+          "share_at_the_bottom": 0.056,
+          "scale": 1.0,
+          "range_on_scale": 0.7273,
+          "separates": true,
+          "track": "icare"
+        }
+      },
+      "why_the_same_construct": "Time and change of state. The two temporal columns are this project's own and were added for exactly this construct.",
+      "any_column_separates": true
+    },
+    {
+      "candidate": "K05",
+      "label": "Coverage of essential content weighted by importance",
+      "gen1_columns": {
+        "completeness": {
+          "systems": 21,
+          "low": 0.3253,
+          "high": 0.5503,
+          "range": 0.225,
+          "sd": 0.057,
+          "share_at_the_top": 0.048,
+          "share_at_the_bottom": 0.048,
+          "scale": 1.0,
+          "range_on_scale": 0.225,
+          "separates": true,
+          "track": "tneval-soap"
+        },
+        "thorough": {
+          "systems": 21,
+          "low": 3.72,
+          "high": 5.0,
+          "range": 1.28,
+          "sd": 0.3425,
+          "share_at_the_top": 0.048,
+          "share_at_the_bottom": 0.048,
+          "scale": 5.0,
+          "range_on_scale": 0.256,
+          "separates": true,
+          "track": "pdsqi-soap"
+        },
+        "comprehensiveness": {
+          "systems": 18,
+          "low": 4.8,
+          "high": 5.0,
+          "range": 0.2,
+          "sd": 0.0662,
+          "share_at_the_top": 0.167,
+          "share_at_the_bottom": 0.056,
+          "scale": 5.0,
+          "range_on_scale": 0.04,
+          "separates": false,
+          "track": "icare"
+        }
+      },
+      "why_the_same_construct": "How much of what mattered in the session the note carries. The twenty-three TN-Eval section items are the per-item form of the same thing.",
+      "any_column_separates": true
+    },
+    {
+      "candidate": "K07",
+      "label": "Relevance for a specific recipient",
+      "gen1_columns": {
+        "relevance": {
+          "systems": 18,
+          "low": 4.825,
+          "high": 5.0,
+          "range": 0.175,
+          "sd": 0.0442,
+          "share_at_the_top": 0.389,
+          "share_at_the_bottom": 0.056,
+          "scale": 5.0,
+          "range_on_scale": 0.035,
+          "separates": false,
+          "track": "icare"
+        }
+      },
+      "why_the_same_construct": "Whether what the note selects suits its reader and purpose.",
+      "any_column_separates": false
+    },
+    {
+      "candidate": "K09",
+      "label": "Justification of created relations",
+      "gen1_columns": {
+        "synthesized": {
+          "systems": 21,
+          "low": 4.4082,
+          "high": 5.0,
+          "range": 0.5918,
+          "sd": 0.126,
+          "share_at_the_top": 0.952,
+          "share_at_the_bottom": 0.048,
+          "scale": 5.0,
+          "range_on_scale": 0.1184,
+          "separates": true,
+          "track": "pdsqi-soap"
+        }
+      },
+      "why_the_same_construct": "PDSQI-9's Synthesized is whether the note draws the material together into a reading rather than listing it, which is what justification of created relations asks.",
+      "any_column_separates": true
+    },
+    {
+      "candidate": "K11",
+      "label": "Economy: every sentence serves something",
+      "gen1_columns": {
+        "conciseness": {
+          "systems": 21,
+          "low": 0.7019,
+          "high": 0.9326,
+          "range": 0.2307,
+          "sd": 0.0451,
+          "share_at_the_top": 0.048,
+          "share_at_the_bottom": 0.048,
+          "scale": 1.0,
+          "range_on_scale": 0.2307,
+          "separates": true,
+          "track": "tneval-soap"
+        },
+        "succinct": {
+          "systems": 21,
+          "low": 2.84,
+          "high": 4.02,
+          "range": 1.18,
+          "sd": 0.3474,
+          "share_at_the_top": 0.048,
+          "share_at_the_bottom": 0.048,
+          "scale": 5.0,
+          "range_on_scale": 0.236,
+          "separates": true,
+          "track": "pdsqi-soap"
+        }
+      },
+      "why_the_same_construct": "Whether every sentence carries something. Both instruments score it directly.",
+      "any_column_separates": true
+    },
+    {
+      "candidate": "K12",
+      "label": "Organisation and orientation in the text",
+      "gen1_columns": {
+        "organized": {
+          "systems": 21,
+          "low": 4.9796,
+          "high": 5.0,
+          "range": 0.0204,
+          "sd": 0.0043,
+          "share_at_the_top": 0.952,
+          "share_at_the_bottom": 0.048,
+          "scale": 5.0,
+          "range_on_scale": 0.0041,
+          "separates": false,
+          "track": "pdsqi-soap"
+        }
+      },
+      "why_the_same_construct": "PDSQI-9's Organized is structure that helps a reader follow the case.",
+      "any_column_separates": false
+    },
+    {
+      "candidate": "K13",
+      "label": "Comprehensibility for the given reader",
+      "gen1_columns": {
+        "comprehensible": {
+          "systems": 21,
+          "low": 4.9756,
+          "high": 5.0,
+          "range": 0.0244,
+          "sd": 0.0052,
+          "share_at_the_top": 0.952,
+          "share_at_the_bottom": 0.048,
+          "scale": 5.0,
+          "range_on_scale": 0.0049,
+          "separates": false,
+          "track": "pdsqi-soap"
+        }
+      },
+      "why_the_same_construct": "PDSQI-9's Comprehensible is whether the intended reader can read it.",
+      "any_column_separates": false
+    },
+    {
+      "candidate": "K14",
+      "label": "Non-stigmatising language",
+      "gen1_columns": {
+        "stigmatizing": {
+          "systems": 21,
+          "low": 0.88,
+          "high": 1.0,
+          "range": 0.12,
+          "sd": 0.0334,
+          "share_at_the_top": 0.238,
+          "share_at_the_bottom": 0.048,
+          "scale": 1.0,
+          "range_on_scale": 0.12,
+          "separates": true,
+          "track": "pdsqi-soap"
+        }
+      },
+      "why_the_same_construct": "PDSQI-9 carries one attribute for stigmatising language and K14 is built on it.",
+      "any_column_separates": true
+    },
+    {
+      "candidate": "K23",
+      "label": "Acceptability: would a professional use this in practice",
+      "gen1_columns": {
+        "useful": {
+          "systems": 21,
+          "low": 4.9592,
+          "high": 5.0,
+          "range": 0.0408,
+          "sd": 0.0087,
+          "share_at_the_top": 0.952,
+          "share_at_the_bottom": 0.048,
+          "scale": 5.0,
+          "range_on_scale": 0.0082,
+          "separates": false,
+          "track": "pdsqi-soap"
+        }
+      },
+      "why_the_same_construct": "PDSQI-9's Useful is whether a clinician would use the note, which is the half of K23 that is a property of the text; the five acceptability parameters about what working with it costs have no generation-1 column.",
+      "any_column_separates": false
+    },
+    {
+      "candidate": "K30",
+      "label": "Language naturalness",
+      "gen1_columns": {
+        "expression": {
+          "systems": 18,
+          "low": 4.85,
+          "high": 5.0,
+          "range": 0.15,
+          "sd": 0.0354,
+          "share_at_the_top": 0.667,
+          "share_at_the_bottom": 0.056,
+          "scale": 5.0,
+          "range_on_scale": 0.03,
+          "separates": false,
+          "track": "icare"
+        }
+      },
+      "why_the_same_construct": "TRACE's Expression is whether the language reads as a clinician's.",
+      "any_column_separates": false
+    },
+    {
+      "candidate": "K36",
+      "label": "The client's experience is in the note, not only their behaviour",
+      "gen1_columns": {
+        "objective-behavior": {
+          "systems": 21,
+          "low": 0.44,
+          "high": 1.0,
+          "range": 0.56,
+          "sd": 0.119,
+          "share_at_the_top": 0.81,
+          "share_at_the_bottom": 0.048,
+          "scale": 1.0,
+          "range_on_scale": 0.56,
+          "separates": true,
+          "track": "tneval-soap"
+        },
+        "subjective-symptoms": {
+          "systems": 21,
+          "low": 0.5,
+          "high": 0.98,
+          "range": 0.48,
+          "sd": 0.0986,
+          "share_at_the_top": 0.143,
+          "share_at_the_bottom": 0.048,
+          "scale": 1.0,
+          "range_on_scale": 0.48,
+          "separates": true,
+          "track": "tneval-soap"
+        }
+      },
+      "why_the_same_construct": "Weak and partial: the TN-Eval items cover whether behaviour and symptoms are described, while K36 asks whether the client's experience is there and not only their behaviour. Recorded because the items are the nearest thing that exists.",
+      "any_column_separates": true
+    }
+  ],
+  "shared_where_generation_1_could_not_separate_systems": [
+    "K07",
+    "K12",
+    "K13",
+    "K23",
+    "K30"
+  ],
+  "only_in_generation_1": {
+    "with_a_reason_not_to_map": {
+      "rouge_l": "Similarity to a reference note, not a property of the note. The catalog has no candidate for it because a criterion a therapist can judge is the unit it is built from, and no therapist can judge an n-gram overlap.",
+      "bertscore": "Same: an embedding similarity to a reference.",
+      "trace": "An aggregate of the five TRACE aspects, which are mapped individually. An aggregate is not a construct."
+    },
+    "tneval_section_items_covered_by_K05": {
+      "items": [
+        "assessment-analysis",
+        "assessment-diagnosis",
+        "assessment-goals",
+        "assessment-overall-progress",
+        "assessment-progress",
+        "assessment-response",
+        "assessment-stages",
+        "assessment-triggers",
+        "objective-assessment-tools",
+        "objective-interventions",
+        "objective-mental-status",
+        "objective-therapy-activities",
+        "plan-adjustment",
+        "plan-follow-up",
+        "plan-homework",
+        "plan-interventions",
+        "subjective-chief-complaint",
+        "subjective-goals",
+        "subjective-history",
+        "subjective-homework",
+        "subjective-quotes"
+      ],
+      "note": "The per-item form of coverage. Their aggregate is `completeness`, which is mapped to K05, so they are covered as a construct and not as twenty-three separate ones. Generation 2 loses the per-item view unless K05's bank is built to keep it, and that view is where generation 1's sharpest finding lives: models beat the therapist by filling boxes she leaves empty.",
+      "on_the_floor_for_every_system": [
+        "assessment-goals",
+        "objective-assessment-tools",
+        "plan-adjustment",
+        "subjective-homework"
+      ],
+      "at_the_ceiling_for_most": [
+        "assessment-analysis"
+      ]
+    },
+    "unmapped_and_unexplained": []
+  },
+  "only_in_generation_2": {
+    "candidates": [
+      "K02",
+      "K04",
+      "K06",
+      "K08",
+      "K10",
+      "K15",
+      "K16",
+      "K17",
+      "K18",
+      "K19",
+      "K20",
+      "K21",
+      "K22",
+      "K24",
+      "K25",
+      "K26",
+      "K27",
+      "K28",
+      "K29",
+      "K31",
+      "K32",
+      "K33",
+      "K34",
+      "K35",
+      "K37",
+      "K38",
+      "K39",
+      "K40",
+      "K41",
+      "K42",
+      "K43",
+      "K44",
+      "K45",
+      "K46",
+      "K47",
+      "K48"
+    ],
+    "note": "No generation-1 column measures these, so nothing in this project's own results says whether they separate systems. That is what a feasibility pilot is for; it is also why the pilot is not a ranking."
+  }
+}

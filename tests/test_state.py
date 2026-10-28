@@ -181,3 +181,34 @@ def test_the_warning_says_nothing_when_there_is_nothing_to_name(monkeypatch):
     audit = _module("audit")
     monkeypatch.setattr(audit.subprocess, "run", lambda cmd, **kw: type("R", (), {"stdout": ""})())
     assert audit.would_be_scanned_but_untracked() == []
+
+
+def test_the_crosswalk_is_what_a_fresh_run_produces():
+    """The comparison of the two generations is derived, not typed.
+
+    It answers a question the investigator asked out loud -- is generation 2
+    worse, and does it use what generation 1 found -- so every figure in it has
+    to come from `results/rows.jsonl` and `catalog.json` rather than from
+    whoever wrote the answer. If the ledger grows a row or the catalog grows a
+    candidate, this fails until the file is rebuilt.
+    """
+    recorded = json.loads((GEN2 / "gen1-crosswalk.json").read_text(encoding="utf-8"))
+    assert recorded == _module("gen1_crosswalk").run(), (
+        "research/gen2/gen1-crosswalk.json is stale -- run research/gen2/gen1_crosswalk.py --write"
+    )
+
+
+def test_every_candidate_is_either_mapped_or_named_as_new():
+    """No candidate may fall out of the comparison unaccounted for.
+
+    The failure this guards is silent: a candidate that is neither mapped to a
+    generation-1 column nor listed as new would simply be missing, and the
+    counts would still add up to something. They have to add up to forty-eight.
+    """
+    report = _module("gen1_crosswalk").run()
+    shared = {e["candidate"] for e in report["shared"]}
+    new = set(report["only_in_generation_2"]["candidates"])
+    assert not (shared & new), "a candidate cannot be both shared and new"
+    assert len(shared | new) == report["counts"]["candidates"]
+    # And no generation-1 column may be dropped without a reason in writing.
+    assert report["only_in_generation_1"]["unmapped_and_unexplained"] == []
