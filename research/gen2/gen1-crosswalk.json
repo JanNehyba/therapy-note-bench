@@ -5,35 +5,63 @@
   "why_it_exists": "prior-proposals.json forbade feeding the legacy registry into literature extraction and allowed the comparison once the literature pool was frozen. It was frozen and the comparison was never made; one candidate of forty-eight mentions generation 1.",
   "what_it_does_not_say": "That a candidate is bad because the generation-1 column nearest to it saturated. A floor can be the corpus, AnnoMI being counselling demonstrations with no medication and no formal diagnosis, and a ceiling can be a judge that gives fives. It says where generation 2 is about to operationalise something generation 1 could not separate, which is worth knowing before the pilot runs.",
   "how_a_column_is_read": "Saturated means the systems sat within 5% of the column's own scale. Every figure is printed, so the line can be drawn elsewhere.",
-  "groups_used": {
-    "tneval-soap": {
-      "track": "tneval-soap",
-      "harness_version": "0.7.0",
-      "prompt_version": "tneval-soap-v1",
-      "judge_model": "gemini-3.1-pro-preview",
-      "judge_prompt_version": "tneval-rubric-v1"
-    },
-    "icare": {
+  "groups_used": [
+    {
       "track": "icare",
       "harness_version": "0.7.0",
       "prompt_version": "icare-zeroshot-v1",
       "judge_model": "gemini-3.1-pro-preview",
       "judge_prompt_version": "icare-trace-v1"
     },
-    "pdsqi-soap": {
+    {
+      "track": "icare",
+      "harness_version": "0.7.0",
+      "prompt_version": "icare-zeroshot-v1",
+      "judge_model": "gpt-5.6-terra",
+      "judge_prompt_version": "icare-trace-v1"
+    },
+    {
       "track": "pdsqi-soap",
       "harness_version": "0.7.0",
       "prompt_version": "tneval-soap-v1",
       "judge_model": "gemini-3.1-pro-preview",
       "judge_prompt_version": "pdsqi9-note-v1"
+    },
+    {
+      "track": "pdsqi-soap",
+      "harness_version": "0.7.0",
+      "prompt_version": "tneval-soap-v1",
+      "judge_model": "gpt-5.6-terra",
+      "judge_prompt_version": "pdsqi9-note-v1"
+    },
+    {
+      "track": "tneval-soap",
+      "harness_version": "0.1.0",
+      "prompt_version": "tneval-soap-v1",
+      "judge_model": "gemini-2.5-pro",
+      "judge_prompt_version": "tneval-rubric-v1"
+    },
+    {
+      "track": "tneval-soap",
+      "harness_version": "0.7.0",
+      "prompt_version": "tneval-soap-v1",
+      "judge_model": "gemini-3.1-pro-preview",
+      "judge_prompt_version": "tneval-rubric-v1"
+    },
+    {
+      "track": "tneval-soap",
+      "harness_version": "0.7.0",
+      "prompt_version": "tneval-soap-v1",
+      "judge_model": "gpt-5.6-terra",
+      "judge_prompt_version": "tneval-rubric-v1"
     }
-  },
+  ],
   "counts": {
     "gen1_columns": 44,
-    "gen1_columns_that_separate": 34,
+    "gen1_columns_that_separate": 41,
     "candidates": 48,
     "shared": 12,
-    "shared_where_no_gen1_column_separates": 5,
+    "shared_where_no_judge_separated_the_systems": 1,
     "only_in_gen1": 0,
     "only_in_gen2": 36
   },
@@ -43,361 +71,987 @@
       "label": "Support of claims in the source",
       "gen1_columns": {
         "faithfulness": {
-          "systems": 21,
-          "low": 4.2866,
-          "high": 5.0,
-          "range": 0.7134,
-          "sd": 0.181,
-          "share_at_the_top": 0.048,
-          "share_at_the_bottom": 0.048,
+          "track": "tneval-soap",
           "scale": 5.0,
-          "range_on_scale": 0.1427,
+          "per_judge": {
+            "gemini-2.5-pro": {
+              "systems": 14,
+              "low": 4.3869,
+              "high": 4.99,
+              "range": 0.6031,
+              "sd": 0.1777,
+              "share_at_the_top": 0.071,
+              "share_at_the_bottom": 0.071,
+              "scale": 5.0,
+              "range_on_scale": 0.1206,
+              "separates": true,
+              "track": "tneval-soap"
+            },
+            "gemini-3.1-pro-preview": {
+              "systems": 21,
+              "low": 4.2866,
+              "high": 5.0,
+              "range": 0.7134,
+              "sd": 0.181,
+              "share_at_the_top": 0.048,
+              "share_at_the_bottom": 0.048,
+              "scale": 5.0,
+              "range_on_scale": 0.1427,
+              "separates": true,
+              "track": "tneval-soap"
+            },
+            "gpt-5.6-terra": {
+              "systems": 21,
+              "low": 3.3869,
+              "high": 4.76,
+              "range": 1.3731,
+              "sd": 0.2913,
+              "share_at_the_top": 0.048,
+              "share_at_the_bottom": 0.048,
+              "scale": 5.0,
+              "range_on_scale": 0.2746,
+              "separates": true,
+              "track": "tneval-soap"
+            }
+          },
           "separates": true,
-          "track": "tneval-soap"
+          "separates_under_every_judge": true,
+          "judges": [
+            "gemini-2.5-pro",
+            "gemini-3.1-pro-preview",
+            "gpt-5.6-terra"
+          ],
+          "widest_range_on_scale": 0.2746,
+          "narrowest_range_on_scale": 0.1206
         },
         "accurate": {
-          "systems": 21,
-          "low": 4.2041,
-          "high": 5.0,
-          "range": 0.7959,
-          "sd": 0.2584,
-          "share_at_the_top": 0.381,
-          "share_at_the_bottom": 0.048,
+          "track": "pdsqi-soap",
           "scale": 5.0,
-          "range_on_scale": 0.1592,
+          "per_judge": {
+            "gemini-3.1-pro-preview": {
+              "systems": 21,
+              "low": 4.2041,
+              "high": 5.0,
+              "range": 0.7959,
+              "sd": 0.2584,
+              "share_at_the_top": 0.381,
+              "share_at_the_bottom": 0.048,
+              "scale": 5.0,
+              "range_on_scale": 0.1592,
+              "separates": true,
+              "track": "pdsqi-soap"
+            },
+            "gpt-5.6-terra": {
+              "systems": 21,
+              "low": 1.381,
+              "high": 4.42,
+              "range": 3.039,
+              "sd": 0.6118,
+              "share_at_the_top": 0.048,
+              "share_at_the_bottom": 0.048,
+              "scale": 5.0,
+              "range_on_scale": 0.6078,
+              "separates": true,
+              "track": "pdsqi-soap"
+            }
+          },
           "separates": true,
-          "track": "pdsqi-soap"
+          "separates_under_every_judge": true,
+          "judges": [
+            "gemini-3.1-pro-preview",
+            "gpt-5.6-terra"
+          ],
+          "widest_range_on_scale": 0.6078,
+          "narrowest_range_on_scale": 0.1592
         },
         "accuracy": {
-          "systems": 18,
-          "low": 4.55,
-          "high": 5.0,
-          "range": 0.45,
-          "sd": 0.1452,
-          "share_at_the_top": 0.111,
-          "share_at_the_bottom": 0.056,
+          "track": "icare",
           "scale": 5.0,
-          "range_on_scale": 0.09,
+          "per_judge": {
+            "gemini-3.1-pro-preview": {
+              "systems": 18,
+              "low": 4.55,
+              "high": 5.0,
+              "range": 0.45,
+              "sd": 0.1452,
+              "share_at_the_top": 0.111,
+              "share_at_the_bottom": 0.056,
+              "scale": 5.0,
+              "range_on_scale": 0.09,
+              "separates": true,
+              "track": "icare"
+            },
+            "gpt-5.6-terra": {
+              "systems": 18,
+              "low": 3.1,
+              "high": 3.95,
+              "range": 0.85,
+              "sd": 0.2427,
+              "share_at_the_top": 0.056,
+              "share_at_the_bottom": 0.056,
+              "scale": 5.0,
+              "range_on_scale": 0.17,
+              "separates": true,
+              "track": "icare"
+            }
+          },
           "separates": true,
-          "track": "icare"
+          "separates_under_every_judge": true,
+          "judges": [
+            "gemini-3.1-pro-preview",
+            "gpt-5.6-terra"
+          ],
+          "widest_range_on_scale": 0.17,
+          "narrowest_range_on_scale": 0.09
         },
         "trustworthiness": {
-          "systems": 18,
-          "low": 4.525,
-          "high": 5.0,
-          "range": 0.475,
-          "sd": 0.1636,
-          "share_at_the_top": 0.167,
-          "share_at_the_bottom": 0.111,
+          "track": "icare",
           "scale": 5.0,
-          "range_on_scale": 0.095,
+          "per_judge": {
+            "gemini-3.1-pro-preview": {
+              "systems": 18,
+              "low": 4.525,
+              "high": 5.0,
+              "range": 0.475,
+              "sd": 0.1636,
+              "share_at_the_top": 0.167,
+              "share_at_the_bottom": 0.111,
+              "scale": 5.0,
+              "range_on_scale": 0.095,
+              "separates": true,
+              "track": "icare"
+            },
+            "gpt-5.6-terra": {
+              "systems": 18,
+              "low": 3.275,
+              "high": 3.975,
+              "range": 0.7,
+              "sd": 0.2368,
+              "share_at_the_top": 0.167,
+              "share_at_the_bottom": 0.056,
+              "scale": 5.0,
+              "range_on_scale": 0.14,
+              "separates": true,
+              "track": "icare"
+            }
+          },
           "separates": true,
-          "track": "icare"
+          "separates_under_every_judge": true,
+          "judges": [
+            "gemini-3.1-pro-preview",
+            "gpt-5.6-terra"
+          ],
+          "widest_range_on_scale": 0.14,
+          "narrowest_range_on_scale": 0.095
         }
       },
       "why_the_same_construct": "Whether a statement in the note is supported by the source. TN-Eval's faithfulness, PDSQI-9's Accurate and two of the five TRACE aspects all score it.",
-      "any_column_separates": true
+      "any_column_separates": true,
+      "separates_under_every_judge": true
     },
     {
       "candidate": "K03",
       "label": "Time and change of state",
       "gen1_columns": {
         "temporal_past": {
-          "systems": 18,
-          "low": 0.9706,
-          "high": 1.0,
-          "range": 0.0294,
-          "sd": 0.0092,
-          "share_at_the_top": 0.889,
-          "share_at_the_bottom": 0.111,
+          "track": "icare",
           "scale": 1.0,
-          "range_on_scale": 0.0294,
+          "per_judge": {
+            "gemini-3.1-pro-preview": {
+              "systems": 18,
+              "low": 0.9706,
+              "high": 1.0,
+              "range": 0.0294,
+              "sd": 0.0092,
+              "share_at_the_top": 0.889,
+              "share_at_the_bottom": 0.111,
+              "scale": 1.0,
+              "range_on_scale": 0.0294,
+              "separates": false,
+              "track": "icare"
+            },
+            "gpt-5.6-terra": {
+              "systems": 18,
+              "low": 0.9706,
+              "high": 1.0,
+              "range": 0.0294,
+              "sd": 0.0092,
+              "share_at_the_top": 0.889,
+              "share_at_the_bottom": 0.111,
+              "scale": 1.0,
+              "range_on_scale": 0.0294,
+              "separates": false,
+              "track": "icare"
+            }
+          },
           "separates": false,
-          "track": "icare"
+          "separates_under_every_judge": false,
+          "judges": [
+            "gemini-3.1-pro-preview",
+            "gpt-5.6-terra"
+          ],
+          "widest_range_on_scale": 0.0294,
+          "narrowest_range_on_scale": 0.0294
         },
         "temporal_next": {
-          "systems": 18,
-          "low": 0.0,
-          "high": 0.7273,
-          "range": 0.7273,
-          "sd": 0.1744,
-          "share_at_the_top": 0.056,
-          "share_at_the_bottom": 0.056,
+          "track": "icare",
           "scale": 1.0,
-          "range_on_scale": 0.7273,
+          "per_judge": {
+            "gemini-3.1-pro-preview": {
+              "systems": 18,
+              "low": 0.0,
+              "high": 0.7273,
+              "range": 0.7273,
+              "sd": 0.1744,
+              "share_at_the_top": 0.056,
+              "share_at_the_bottom": 0.056,
+              "scale": 1.0,
+              "range_on_scale": 0.7273,
+              "separates": true,
+              "track": "icare"
+            },
+            "gpt-5.6-terra": {
+              "systems": 18,
+              "low": 0.0,
+              "high": 0.7273,
+              "range": 0.7273,
+              "sd": 0.1744,
+              "share_at_the_top": 0.056,
+              "share_at_the_bottom": 0.056,
+              "scale": 1.0,
+              "range_on_scale": 0.7273,
+              "separates": true,
+              "track": "icare"
+            }
+          },
           "separates": true,
-          "track": "icare"
+          "separates_under_every_judge": true,
+          "judges": [
+            "gemini-3.1-pro-preview",
+            "gpt-5.6-terra"
+          ],
+          "widest_range_on_scale": 0.7273,
+          "narrowest_range_on_scale": 0.7273
         }
       },
       "why_the_same_construct": "Time and change of state. The two temporal columns are this project's own and were added for exactly this construct.",
-      "any_column_separates": true
+      "any_column_separates": true,
+      "separates_under_every_judge": false
     },
     {
       "candidate": "K05",
       "label": "Coverage of essential content weighted by importance",
       "gen1_columns": {
         "completeness": {
-          "systems": 21,
-          "low": 0.3253,
-          "high": 0.5503,
-          "range": 0.225,
-          "sd": 0.057,
-          "share_at_the_top": 0.048,
-          "share_at_the_bottom": 0.048,
+          "track": "tneval-soap",
           "scale": 1.0,
-          "range_on_scale": 0.225,
+          "per_judge": {
+            "gemini-2.5-pro": {
+              "systems": 14,
+              "low": 0.3412,
+              "high": 0.6538,
+              "range": 0.3126,
+              "sd": 0.0881,
+              "share_at_the_top": 0.071,
+              "share_at_the_bottom": 0.071,
+              "scale": 1.0,
+              "range_on_scale": 0.3126,
+              "separates": true,
+              "track": "tneval-soap"
+            },
+            "gemini-3.1-pro-preview": {
+              "systems": 21,
+              "low": 0.3253,
+              "high": 0.5503,
+              "range": 0.225,
+              "sd": 0.057,
+              "share_at_the_top": 0.048,
+              "share_at_the_bottom": 0.048,
+              "scale": 1.0,
+              "range_on_scale": 0.225,
+              "separates": true,
+              "track": "tneval-soap"
+            },
+            "gpt-5.6-terra": {
+              "systems": 21,
+              "low": 0.2726,
+              "high": 0.5259,
+              "range": 0.2533,
+              "sd": 0.0651,
+              "share_at_the_top": 0.048,
+              "share_at_the_bottom": 0.048,
+              "scale": 1.0,
+              "range_on_scale": 0.2533,
+              "separates": true,
+              "track": "tneval-soap"
+            }
+          },
           "separates": true,
-          "track": "tneval-soap"
+          "separates_under_every_judge": true,
+          "judges": [
+            "gemini-2.5-pro",
+            "gemini-3.1-pro-preview",
+            "gpt-5.6-terra"
+          ],
+          "widest_range_on_scale": 0.3126,
+          "narrowest_range_on_scale": 0.225
         },
         "thorough": {
-          "systems": 21,
-          "low": 3.72,
-          "high": 5.0,
-          "range": 1.28,
-          "sd": 0.3425,
-          "share_at_the_top": 0.048,
-          "share_at_the_bottom": 0.048,
+          "track": "pdsqi-soap",
           "scale": 5.0,
-          "range_on_scale": 0.256,
+          "per_judge": {
+            "gemini-3.1-pro-preview": {
+              "systems": 21,
+              "low": 3.72,
+              "high": 5.0,
+              "range": 1.28,
+              "sd": 0.3425,
+              "share_at_the_top": 0.048,
+              "share_at_the_bottom": 0.048,
+              "scale": 5.0,
+              "range_on_scale": 0.256,
+              "separates": true,
+              "track": "pdsqi-soap"
+            },
+            "gpt-5.6-terra": {
+              "systems": 21,
+              "low": 2.0714,
+              "high": 3.94,
+              "range": 1.8686,
+              "sd": 0.4594,
+              "share_at_the_top": 0.048,
+              "share_at_the_bottom": 0.048,
+              "scale": 5.0,
+              "range_on_scale": 0.3737,
+              "separates": true,
+              "track": "pdsqi-soap"
+            }
+          },
           "separates": true,
-          "track": "pdsqi-soap"
+          "separates_under_every_judge": true,
+          "judges": [
+            "gemini-3.1-pro-preview",
+            "gpt-5.6-terra"
+          ],
+          "widest_range_on_scale": 0.3737,
+          "narrowest_range_on_scale": 0.256
         },
         "comprehensiveness": {
-          "systems": 18,
-          "low": 4.8,
-          "high": 5.0,
-          "range": 0.2,
-          "sd": 0.0662,
-          "share_at_the_top": 0.167,
-          "share_at_the_bottom": 0.056,
+          "track": "icare",
           "scale": 5.0,
-          "range_on_scale": 0.04,
-          "separates": false,
-          "track": "icare"
+          "per_judge": {
+            "gemini-3.1-pro-preview": {
+              "systems": 18,
+              "low": 4.8,
+              "high": 5.0,
+              "range": 0.2,
+              "sd": 0.0662,
+              "share_at_the_top": 0.167,
+              "share_at_the_bottom": 0.056,
+              "scale": 5.0,
+              "range_on_scale": 0.04,
+              "separates": false,
+              "track": "icare"
+            },
+            "gpt-5.6-terra": {
+              "systems": 18,
+              "low": 3.4,
+              "high": 4.5,
+              "range": 1.1,
+              "sd": 0.3276,
+              "share_at_the_top": 0.056,
+              "share_at_the_bottom": 0.056,
+              "scale": 5.0,
+              "range_on_scale": 0.22,
+              "separates": true,
+              "track": "icare"
+            }
+          },
+          "separates": true,
+          "separates_under_every_judge": false,
+          "judges": [
+            "gemini-3.1-pro-preview",
+            "gpt-5.6-terra"
+          ],
+          "widest_range_on_scale": 0.22,
+          "narrowest_range_on_scale": 0.04
         }
       },
       "why_the_same_construct": "How much of what mattered in the session the note carries. The twenty-three TN-Eval section items are the per-item form of the same thing.",
-      "any_column_separates": true
+      "any_column_separates": true,
+      "separates_under_every_judge": false
     },
     {
       "candidate": "K07",
       "label": "Relevance for a specific recipient",
       "gen1_columns": {
         "relevance": {
-          "systems": 18,
-          "low": 4.825,
-          "high": 5.0,
-          "range": 0.175,
-          "sd": 0.0442,
-          "share_at_the_top": 0.389,
-          "share_at_the_bottom": 0.056,
+          "track": "icare",
           "scale": 5.0,
-          "range_on_scale": 0.035,
-          "separates": false,
-          "track": "icare"
+          "per_judge": {
+            "gemini-3.1-pro-preview": {
+              "systems": 18,
+              "low": 4.825,
+              "high": 5.0,
+              "range": 0.175,
+              "sd": 0.0442,
+              "share_at_the_top": 0.389,
+              "share_at_the_bottom": 0.056,
+              "scale": 5.0,
+              "range_on_scale": 0.035,
+              "separates": false,
+              "track": "icare"
+            },
+            "gpt-5.6-terra": {
+              "systems": 18,
+              "low": 3.65,
+              "high": 4.375,
+              "range": 0.725,
+              "sd": 0.2209,
+              "share_at_the_top": 0.056,
+              "share_at_the_bottom": 0.111,
+              "scale": 5.0,
+              "range_on_scale": 0.145,
+              "separates": true,
+              "track": "icare"
+            }
+          },
+          "separates": true,
+          "separates_under_every_judge": false,
+          "judges": [
+            "gemini-3.1-pro-preview",
+            "gpt-5.6-terra"
+          ],
+          "widest_range_on_scale": 0.145,
+          "narrowest_range_on_scale": 0.035
         }
       },
       "why_the_same_construct": "Whether what the note selects suits its reader and purpose.",
-      "any_column_separates": false
+      "any_column_separates": true,
+      "separates_under_every_judge": false
     },
     {
       "candidate": "K09",
       "label": "Justification of created relations",
       "gen1_columns": {
         "synthesized": {
-          "systems": 21,
-          "low": 4.4082,
-          "high": 5.0,
-          "range": 0.5918,
-          "sd": 0.126,
-          "share_at_the_top": 0.952,
-          "share_at_the_bottom": 0.048,
+          "track": "pdsqi-soap",
           "scale": 5.0,
-          "range_on_scale": 0.1184,
+          "per_judge": {
+            "gemini-3.1-pro-preview": {
+              "systems": 21,
+              "low": 4.4082,
+              "high": 5.0,
+              "range": 0.5918,
+              "sd": 0.126,
+              "share_at_the_top": 0.952,
+              "share_at_the_bottom": 0.048,
+              "scale": 5.0,
+              "range_on_scale": 0.1184,
+              "separates": true,
+              "track": "pdsqi-soap"
+            },
+            "gpt-5.6-terra": {
+              "systems": 21,
+              "low": 3.98,
+              "high": 5.0,
+              "range": 1.02,
+              "sd": 0.2471,
+              "share_at_the_top": 0.381,
+              "share_at_the_bottom": 0.048,
+              "scale": 5.0,
+              "range_on_scale": 0.204,
+              "separates": true,
+              "track": "pdsqi-soap"
+            }
+          },
           "separates": true,
-          "track": "pdsqi-soap"
+          "separates_under_every_judge": true,
+          "judges": [
+            "gemini-3.1-pro-preview",
+            "gpt-5.6-terra"
+          ],
+          "widest_range_on_scale": 0.204,
+          "narrowest_range_on_scale": 0.1184
         }
       },
       "why_the_same_construct": "PDSQI-9's Synthesized is whether the note draws the material together into a reading rather than listing it, which is what justification of created relations asks.",
-      "any_column_separates": true
+      "any_column_separates": true,
+      "separates_under_every_judge": true
     },
     {
       "candidate": "K11",
       "label": "Economy: every sentence serves something",
       "gen1_columns": {
         "conciseness": {
-          "systems": 21,
-          "low": 0.7019,
-          "high": 0.9326,
-          "range": 0.2307,
-          "sd": 0.0451,
-          "share_at_the_top": 0.048,
-          "share_at_the_bottom": 0.048,
+          "track": "tneval-soap",
           "scale": 1.0,
-          "range_on_scale": 0.2307,
+          "per_judge": {
+            "gemini-2.5-pro": {
+              "systems": 14,
+              "low": 0.8708,
+              "high": 0.9742,
+              "range": 0.1034,
+              "sd": 0.0317,
+              "share_at_the_top": 0.071,
+              "share_at_the_bottom": 0.071,
+              "scale": 1.0,
+              "range_on_scale": 0.1034,
+              "separates": true,
+              "track": "tneval-soap"
+            },
+            "gemini-3.1-pro-preview": {
+              "systems": 21,
+              "low": 0.7019,
+              "high": 0.9326,
+              "range": 0.2307,
+              "sd": 0.0451,
+              "share_at_the_top": 0.048,
+              "share_at_the_bottom": 0.048,
+              "scale": 1.0,
+              "range_on_scale": 0.2307,
+              "separates": true,
+              "track": "tneval-soap"
+            },
+            "gpt-5.6-terra": {
+              "systems": 21,
+              "low": 0.7141,
+              "high": 0.9445,
+              "range": 0.2304,
+              "sd": 0.0462,
+              "share_at_the_top": 0.048,
+              "share_at_the_bottom": 0.048,
+              "scale": 1.0,
+              "range_on_scale": 0.2304,
+              "separates": true,
+              "track": "tneval-soap"
+            }
+          },
           "separates": true,
-          "track": "tneval-soap"
+          "separates_under_every_judge": true,
+          "judges": [
+            "gemini-2.5-pro",
+            "gemini-3.1-pro-preview",
+            "gpt-5.6-terra"
+          ],
+          "widest_range_on_scale": 0.2307,
+          "narrowest_range_on_scale": 0.1034
         },
         "succinct": {
-          "systems": 21,
-          "low": 2.84,
-          "high": 4.02,
-          "range": 1.18,
-          "sd": 0.3474,
-          "share_at_the_top": 0.048,
-          "share_at_the_bottom": 0.048,
+          "track": "pdsqi-soap",
           "scale": 5.0,
-          "range_on_scale": 0.236,
+          "per_judge": {
+            "gemini-3.1-pro-preview": {
+              "systems": 21,
+              "low": 2.84,
+              "high": 4.02,
+              "range": 1.18,
+              "sd": 0.3474,
+              "share_at_the_top": 0.048,
+              "share_at_the_bottom": 0.048,
+              "scale": 5.0,
+              "range_on_scale": 0.236,
+              "separates": true,
+              "track": "pdsqi-soap"
+            },
+            "gpt-5.6-terra": {
+              "systems": 21,
+              "low": 1.92,
+              "high": 2.6,
+              "range": 0.68,
+              "sd": 0.1782,
+              "share_at_the_top": 0.048,
+              "share_at_the_bottom": 0.048,
+              "scale": 5.0,
+              "range_on_scale": 0.136,
+              "separates": true,
+              "track": "pdsqi-soap"
+            }
+          },
           "separates": true,
-          "track": "pdsqi-soap"
+          "separates_under_every_judge": true,
+          "judges": [
+            "gemini-3.1-pro-preview",
+            "gpt-5.6-terra"
+          ],
+          "widest_range_on_scale": 0.236,
+          "narrowest_range_on_scale": 0.136
         }
       },
       "why_the_same_construct": "Whether every sentence carries something. Both instruments score it directly.",
-      "any_column_separates": true
+      "any_column_separates": true,
+      "separates_under_every_judge": true
     },
     {
       "candidate": "K12",
       "label": "Organisation and orientation in the text",
       "gen1_columns": {
         "organized": {
-          "systems": 21,
-          "low": 4.9796,
-          "high": 5.0,
-          "range": 0.0204,
-          "sd": 0.0043,
-          "share_at_the_top": 0.952,
-          "share_at_the_bottom": 0.048,
+          "track": "pdsqi-soap",
           "scale": 5.0,
-          "range_on_scale": 0.0041,
+          "per_judge": {
+            "gemini-3.1-pro-preview": {
+              "systems": 21,
+              "low": 4.9796,
+              "high": 5.0,
+              "range": 0.0204,
+              "sd": 0.0043,
+              "share_at_the_top": 0.952,
+              "share_at_the_bottom": 0.048,
+              "scale": 5.0,
+              "range_on_scale": 0.0041,
+              "separates": false,
+              "track": "pdsqi-soap"
+            },
+            "gpt-5.6-terra": {
+              "systems": 21,
+              "low": 4.9,
+              "high": 5.0,
+              "range": 0.1,
+              "sd": 0.0213,
+              "share_at_the_top": 0.952,
+              "share_at_the_bottom": 0.048,
+              "scale": 5.0,
+              "range_on_scale": 0.02,
+              "separates": false,
+              "track": "pdsqi-soap"
+            }
+          },
           "separates": false,
-          "track": "pdsqi-soap"
+          "separates_under_every_judge": false,
+          "judges": [
+            "gemini-3.1-pro-preview",
+            "gpt-5.6-terra"
+          ],
+          "widest_range_on_scale": 0.02,
+          "narrowest_range_on_scale": 0.0041
         }
       },
       "why_the_same_construct": "PDSQI-9's Organized is structure that helps a reader follow the case.",
-      "any_column_separates": false
+      "any_column_separates": false,
+      "separates_under_every_judge": false
     },
     {
       "candidate": "K13",
       "label": "Comprehensibility for the given reader",
       "gen1_columns": {
         "comprehensible": {
-          "systems": 21,
-          "low": 4.9756,
-          "high": 5.0,
-          "range": 0.0244,
-          "sd": 0.0052,
-          "share_at_the_top": 0.952,
-          "share_at_the_bottom": 0.048,
+          "track": "pdsqi-soap",
           "scale": 5.0,
-          "range_on_scale": 0.0049,
-          "separates": false,
-          "track": "pdsqi-soap"
+          "per_judge": {
+            "gemini-3.1-pro-preview": {
+              "systems": 21,
+              "low": 4.9756,
+              "high": 5.0,
+              "range": 0.0244,
+              "sd": 0.0052,
+              "share_at_the_top": 0.952,
+              "share_at_the_bottom": 0.048,
+              "scale": 5.0,
+              "range_on_scale": 0.0049,
+              "separates": false,
+              "track": "pdsqi-soap"
+            },
+            "gpt-5.6-terra": {
+              "systems": 21,
+              "low": 4.2449,
+              "high": 4.96,
+              "range": 0.7151,
+              "sd": 0.1731,
+              "share_at_the_top": 0.048,
+              "share_at_the_bottom": 0.048,
+              "scale": 5.0,
+              "range_on_scale": 0.143,
+              "separates": true,
+              "track": "pdsqi-soap"
+            }
+          },
+          "separates": true,
+          "separates_under_every_judge": false,
+          "judges": [
+            "gemini-3.1-pro-preview",
+            "gpt-5.6-terra"
+          ],
+          "widest_range_on_scale": 0.143,
+          "narrowest_range_on_scale": 0.0049
         }
       },
       "why_the_same_construct": "PDSQI-9's Comprehensible is whether the intended reader can read it.",
-      "any_column_separates": false
+      "any_column_separates": true,
+      "separates_under_every_judge": false
     },
     {
       "candidate": "K14",
       "label": "Non-stigmatising language",
       "gen1_columns": {
         "stigmatizing": {
-          "systems": 21,
-          "low": 0.88,
-          "high": 1.0,
-          "range": 0.12,
-          "sd": 0.0334,
-          "share_at_the_top": 0.238,
-          "share_at_the_bottom": 0.048,
+          "track": "pdsqi-soap",
           "scale": 1.0,
-          "range_on_scale": 0.12,
+          "per_judge": {
+            "gemini-3.1-pro-preview": {
+              "systems": 21,
+              "low": 0.88,
+              "high": 1.0,
+              "range": 0.12,
+              "sd": 0.0334,
+              "share_at_the_top": 0.238,
+              "share_at_the_bottom": 0.048,
+              "scale": 1.0,
+              "range_on_scale": 0.12,
+              "separates": true,
+              "track": "pdsqi-soap"
+            },
+            "gpt-5.6-terra": {
+              "systems": 21,
+              "low": 0.82,
+              "high": 1.0,
+              "range": 0.18,
+              "sd": 0.0474,
+              "share_at_the_top": 0.095,
+              "share_at_the_bottom": 0.048,
+              "scale": 1.0,
+              "range_on_scale": 0.18,
+              "separates": true,
+              "track": "pdsqi-soap"
+            }
+          },
           "separates": true,
-          "track": "pdsqi-soap"
+          "separates_under_every_judge": true,
+          "judges": [
+            "gemini-3.1-pro-preview",
+            "gpt-5.6-terra"
+          ],
+          "widest_range_on_scale": 0.18,
+          "narrowest_range_on_scale": 0.12
         }
       },
       "why_the_same_construct": "PDSQI-9 carries one attribute for stigmatising language and K14 is built on it.",
-      "any_column_separates": true
+      "any_column_separates": true,
+      "separates_under_every_judge": true
     },
     {
       "candidate": "K23",
       "label": "Acceptability: would a professional use this in practice",
       "gen1_columns": {
         "useful": {
-          "systems": 21,
-          "low": 4.9592,
-          "high": 5.0,
-          "range": 0.0408,
-          "sd": 0.0087,
-          "share_at_the_top": 0.952,
-          "share_at_the_bottom": 0.048,
+          "track": "pdsqi-soap",
           "scale": 5.0,
-          "range_on_scale": 0.0082,
-          "separates": false,
-          "track": "pdsqi-soap"
+          "per_judge": {
+            "gemini-3.1-pro-preview": {
+              "systems": 21,
+              "low": 4.9592,
+              "high": 5.0,
+              "range": 0.0408,
+              "sd": 0.0087,
+              "share_at_the_top": 0.952,
+              "share_at_the_bottom": 0.048,
+              "scale": 5.0,
+              "range_on_scale": 0.0082,
+              "separates": false,
+              "track": "pdsqi-soap"
+            },
+            "gpt-5.6-terra": {
+              "systems": 21,
+              "low": 4.5,
+              "high": 5.0,
+              "range": 0.5,
+              "sd": 0.1265,
+              "share_at_the_top": 0.143,
+              "share_at_the_bottom": 0.048,
+              "scale": 5.0,
+              "range_on_scale": 0.1,
+              "separates": true,
+              "track": "pdsqi-soap"
+            }
+          },
+          "separates": true,
+          "separates_under_every_judge": false,
+          "judges": [
+            "gemini-3.1-pro-preview",
+            "gpt-5.6-terra"
+          ],
+          "widest_range_on_scale": 0.1,
+          "narrowest_range_on_scale": 0.0082
         }
       },
       "why_the_same_construct": "PDSQI-9's Useful is whether a clinician would use the note, which is the half of K23 that is a property of the text; the five acceptability parameters about what working with it costs have no generation-1 column.",
-      "any_column_separates": false
+      "any_column_separates": true,
+      "separates_under_every_judge": false
     },
     {
       "candidate": "K30",
       "label": "Language naturalness",
       "gen1_columns": {
         "expression": {
-          "systems": 18,
-          "low": 4.85,
-          "high": 5.0,
-          "range": 0.15,
-          "sd": 0.0354,
-          "share_at_the_top": 0.667,
-          "share_at_the_bottom": 0.056,
+          "track": "icare",
           "scale": 5.0,
-          "range_on_scale": 0.03,
-          "separates": false,
-          "track": "icare"
+          "per_judge": {
+            "gemini-3.1-pro-preview": {
+              "systems": 18,
+              "low": 4.85,
+              "high": 5.0,
+              "range": 0.15,
+              "sd": 0.0354,
+              "share_at_the_top": 0.667,
+              "share_at_the_bottom": 0.056,
+              "scale": 5.0,
+              "range_on_scale": 0.03,
+              "separates": false,
+              "track": "icare"
+            },
+            "gpt-5.6-terra": {
+              "systems": 18,
+              "low": 3.875,
+              "high": 4.25,
+              "range": 0.375,
+              "sd": 0.098,
+              "share_at_the_top": 0.056,
+              "share_at_the_bottom": 0.056,
+              "scale": 5.0,
+              "range_on_scale": 0.075,
+              "separates": true,
+              "track": "icare"
+            }
+          },
+          "separates": true,
+          "separates_under_every_judge": false,
+          "judges": [
+            "gemini-3.1-pro-preview",
+            "gpt-5.6-terra"
+          ],
+          "widest_range_on_scale": 0.075,
+          "narrowest_range_on_scale": 0.03
         }
       },
       "why_the_same_construct": "TRACE's Expression is whether the language reads as a clinician's.",
-      "any_column_separates": false
+      "any_column_separates": true,
+      "separates_under_every_judge": false
     },
     {
       "candidate": "K36",
       "label": "The client's experience is in the note, not only their behaviour",
       "gen1_columns": {
         "objective-behavior": {
-          "systems": 21,
-          "low": 0.44,
-          "high": 1.0,
-          "range": 0.56,
-          "sd": 0.119,
-          "share_at_the_top": 0.81,
-          "share_at_the_bottom": 0.048,
+          "track": "tneval-soap",
           "scale": 1.0,
-          "range_on_scale": 0.56,
+          "per_judge": {
+            "gemini-2.5-pro": {
+              "systems": 14,
+              "low": 0.4,
+              "high": 1.0,
+              "range": 0.6,
+              "sd": 0.1534,
+              "share_at_the_top": 0.714,
+              "share_at_the_bottom": 0.071,
+              "scale": 1.0,
+              "range_on_scale": 0.6,
+              "separates": true,
+              "track": "tneval-soap"
+            },
+            "gemini-3.1-pro-preview": {
+              "systems": 21,
+              "low": 0.44,
+              "high": 1.0,
+              "range": 0.56,
+              "sd": 0.119,
+              "share_at_the_top": 0.81,
+              "share_at_the_bottom": 0.048,
+              "scale": 1.0,
+              "range_on_scale": 0.56,
+              "separates": true,
+              "track": "tneval-soap"
+            },
+            "gpt-5.6-terra": {
+              "systems": 21,
+              "low": 0.28,
+              "high": 1.0,
+              "range": 0.72,
+              "sd": 0.1616,
+              "share_at_the_top": 0.524,
+              "share_at_the_bottom": 0.048,
+              "scale": 1.0,
+              "range_on_scale": 0.72,
+              "separates": true,
+              "track": "tneval-soap"
+            }
+          },
           "separates": true,
-          "track": "tneval-soap"
+          "separates_under_every_judge": true,
+          "judges": [
+            "gemini-2.5-pro",
+            "gemini-3.1-pro-preview",
+            "gpt-5.6-terra"
+          ],
+          "widest_range_on_scale": 0.72,
+          "narrowest_range_on_scale": 0.56
         },
         "subjective-symptoms": {
-          "systems": 21,
-          "low": 0.5,
-          "high": 0.98,
-          "range": 0.48,
-          "sd": 0.0986,
-          "share_at_the_top": 0.143,
-          "share_at_the_bottom": 0.048,
+          "track": "tneval-soap",
           "scale": 1.0,
-          "range_on_scale": 0.48,
+          "per_judge": {
+            "gemini-2.5-pro": {
+              "systems": 14,
+              "low": 0.62,
+              "high": 1.0,
+              "range": 0.38,
+              "sd": 0.0973,
+              "share_at_the_top": 0.786,
+              "share_at_the_bottom": 0.071,
+              "scale": 1.0,
+              "range_on_scale": 0.38,
+              "separates": true,
+              "track": "tneval-soap"
+            },
+            "gemini-3.1-pro-preview": {
+              "systems": 21,
+              "low": 0.5,
+              "high": 0.98,
+              "range": 0.48,
+              "sd": 0.0986,
+              "share_at_the_top": 0.143,
+              "share_at_the_bottom": 0.048,
+              "scale": 1.0,
+              "range_on_scale": 0.48,
+              "separates": true,
+              "track": "tneval-soap"
+            },
+            "gpt-5.6-terra": {
+              "systems": 21,
+              "low": 0.56,
+              "high": 0.98,
+              "range": 0.42,
+              "sd": 0.0875,
+              "share_at_the_top": 0.048,
+              "share_at_the_bottom": 0.048,
+              "scale": 1.0,
+              "range_on_scale": 0.42,
+              "separates": true,
+              "track": "tneval-soap"
+            }
+          },
           "separates": true,
-          "track": "tneval-soap"
+          "separates_under_every_judge": true,
+          "judges": [
+            "gemini-2.5-pro",
+            "gemini-3.1-pro-preview",
+            "gpt-5.6-terra"
+          ],
+          "widest_range_on_scale": 0.48,
+          "narrowest_range_on_scale": 0.38
         }
       },
       "why_the_same_construct": "Weak and partial: the TN-Eval items cover whether behaviour and symptoms are described, while K36 asks whether the client's experience is there and not only their behaviour. Recorded because the items are the nearest thing that exists.",
-      "any_column_separates": true
+      "any_column_separates": true,
+      "separates_under_every_judge": true
     }
   ],
-  "shared_where_generation_1_could_not_separate_systems": [
+  "shared_where_no_judge_separated_the_systems": [
+    "K12"
+  ],
+  "shared_where_at_least_one_judge_did_not_separate": [
+    "K03",
+    "K05",
     "K07",
-    "K12",
     "K13",
     "K23",
     "K30"
@@ -433,15 +1087,11 @@
         "subjective-quotes"
       ],
       "note": "The per-item form of coverage. Their aggregate is `completeness`, which is mapped to K05, so they are covered as a construct and not as twenty-three separate ones. Generation 2 loses the per-item view unless K05's bank is built to keep it, and that view is where generation 1's sharpest finding lives: models beat the therapist by filling boxes she leaves empty.",
-      "on_the_floor_for_every_system": [
+      "on_the_floor_under_every_judge": [
         "assessment-goals",
-        "objective-assessment-tools",
-        "plan-adjustment",
         "subjective-homework"
       ],
-      "at_the_ceiling_for_most": [
-        "assessment-analysis"
-      ]
+      "at_the_ceiling_under_every_judge": []
     },
     "unmapped_and_unexplained": []
   },

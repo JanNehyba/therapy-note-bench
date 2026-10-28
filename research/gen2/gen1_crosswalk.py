@@ -174,14 +174,23 @@ def groups() -> dict:
     return found
 
 
-def widest(found: dict) -> dict:
-    """One group per track: the one covering the most systems."""
-    per_track: dict = defaultdict(list)
+def widest_per_judge(found: dict) -> dict:
+    """The largest group for each track and judge, which is one instrument each.
+
+    Taking only the single largest group per track was the first version of this
+    and it was wrong in a way that inverted the finding. The largest group
+    happened to belong to `gemini-3.1-pro-preview`, which gives nearly every
+    system a five on the PDSQI-9 attributes, so four columns looked saturated
+    when what was saturated was that judge: `comprehensible` spans 0.5% of the
+    scale under it and 14.3% under `gpt-5.6-terra`. A range computed under one
+    judge is a fact about the judge until a second judge agrees with it.
+    """
+    per: dict = defaultdict(list)
     for key in found:
-        per_track[key[0]].append(key)
+        per[(key[0], key[3])].append(key)
     out = {}
-    for track, keys in per_track.items():
-        out[track] = max(keys, key=lambda k: len({s for c in found[k].values() for s in c}))
+    for pair, keys in per.items():
+        out[pair] = max(keys, key=lambda k: len({s for c in found[k].values() for s in c}))
     return out
 
 
@@ -202,9 +211,9 @@ def spread(values: dict) -> dict:
 
 def run() -> dict:
     found = groups()
-    chosen = widest(found)
-    columns: dict = {}
-    for track, key in chosen.items():
+    chosen = widest_per_judge(found)
+    per_judge: dict = defaultdict(dict)
+    for (track, judge), key in chosen.items():
         for name, per_system in found[key].items():
             if len(per_system) < 5:
                 continue
@@ -214,7 +223,22 @@ def run() -> dict:
             stats["range_on_scale"] = round(stats["range"] / scale, 4)
             stats["separates"] = stats["range_on_scale"] >= SATURATION
             stats["track"] = track
-            columns[name] = stats
+            per_judge[name][judge] = stats
+    # A column counts as separating the systems if any judge separated them on
+    # it, and as saturated only when every judge failed to. The alternative
+    # reports one judge's generosity as a property of the measure.
+    columns: dict = {}
+    for name, by_judge in per_judge.items():
+        columns[name] = {
+            "track": next(iter(by_judge.values()))["track"],
+            "scale": next(iter(by_judge.values()))["scale"],
+            "per_judge": by_judge,
+            "separates": any(s["separates"] for s in by_judge.values()),
+            "separates_under_every_judge": all(s["separates"] for s in by_judge.values()),
+            "judges": sorted(by_judge),
+            "widest_range_on_scale": max(s["range_on_scale"] for s in by_judge.values()),
+            "narrowest_range_on_scale": min(s["range_on_scale"] for s in by_judge.values()),
+        }
 
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
     labels = {c["id"]: c["label"] for c in catalog["candidates"]}
@@ -234,6 +258,9 @@ def run() -> dict:
             "gen1_columns": {n: columns[n] for n in present},
             "why_the_same_construct": why,
             "any_column_separates": any(columns[n]["separates"] for n in present),
+            "separates_under_every_judge": all(
+                columns[n]["separates_under_every_judge"] for n in present
+            ),
         }
         shared.append(entry)
         if not entry["any_column_separates"]:
@@ -277,19 +304,24 @@ def run() -> dict:
             f"Saturated means the systems sat within {SATURATION:.0%} of the column's own "
             "scale. Every figure is printed, so the line can be drawn elsewhere."
         ),
-        "groups_used": {t: dict(zip(("track",) + GROUP_FIELDS, k)) for t, k in chosen.items()},
+        "groups_used": [
+            dict(zip(("track",) + GROUP_FIELDS, key)) for key in sorted(chosen.values())
+        ],
         "counts": {
             "gen1_columns": len(columns),
             "gen1_columns_that_separate": sum(1 for c in columns.values() if c["separates"]),
             "candidates": len(ids),
             "shared": len(shared),
-            "shared_where_no_gen1_column_separates": len(unmeasurable),
+            "shared_where_no_judge_separated_the_systems": len(unmeasurable),
             "only_in_gen1": len(only_gen1),
             "only_in_gen2": len(only_gen2),
         },
         "shared": shared,
-        "shared_where_generation_1_could_not_separate_systems": [
-            e["candidate"] for e in unmeasurable
+        "shared_where_no_judge_separated_the_systems": [e["candidate"] for e in unmeasurable],
+        "shared_where_at_least_one_judge_did_not_separate": [
+            e["candidate"]
+            for e in shared
+            if e["any_column_separates"] and not e["separates_under_every_judge"]
         ],
         "only_in_generation_1": {
             "with_a_reason_not_to_map": UNMAPPED,
@@ -303,11 +335,15 @@ def run() -> dict:
                     "generation 1's sharpest finding lives: models beat the therapist by "
                     "filling boxes she leaves empty."
                 ),
-                "on_the_floor_for_every_system": [
-                    n for n in section_items if columns[n]["high"] <= 0.2
+                "on_the_floor_under_every_judge": [
+                    n
+                    for n in section_items
+                    if all(s["high"] <= 0.2 for s in columns[n]["per_judge"].values())
                 ],
-                "at_the_ceiling_for_most": [
-                    n for n in section_items if columns[n]["share_at_the_top"] >= 0.8
+                "at_the_ceiling_under_every_judge": [
+                    n
+                    for n in section_items
+                    if all(s["share_at_the_top"] >= 0.8 for s in columns[n]["per_judge"].values())
                 ],
             },
             "unmapped_and_unexplained": only_gen1,
@@ -335,14 +371,23 @@ def main() -> int:
     counts = report["counts"]
     for name, value in counts.items():
         print(f"{name}: {value}")
-    print("\ncandidates whose generation-1 columns all saturated:")
-    for code in report["shared_where_generation_1_could_not_separate_systems"]:
+    print("\nsaturated under every judge:")
+    for code in report["shared_where_no_judge_separated_the_systems"]:
         entry = next(e for e in report["shared"] if e["candidate"] == code)
         worst = ", ".join(
-            f"{n} {c['low']}..{c['high']} ({c['range_on_scale']:.1%} of scale)"
+            f"{n} {c['narrowest_range_on_scale']:.1%}..{c['widest_range_on_scale']:.1%}"
             for n, c in entry["gen1_columns"].items()
         )
-        print(f"  {code} {entry['label'][:44]:<44} {worst}")
+        print(f"  {code} {entry['label'][:42]:<42} {worst}")
+    print(f"\nat least one judge saw no difference (under {SATURATION:.0%} of the scale):")
+    for code in report["shared_where_at_least_one_judge_did_not_separate"]:
+        entry = next(e for e in report["shared"] if e["candidate"] == code)
+        for name, column in entry["gen1_columns"].items():
+            spans = ", ".join(
+                f"{j} {s['range_on_scale']:.1%}"
+                for j, s in sorted(column["per_judge"].items())
+            )
+            print(f"  {code} {name:<16} {spans}")
     return 0
 
 
