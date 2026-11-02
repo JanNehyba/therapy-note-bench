@@ -617,6 +617,52 @@ def test_the_sheets_rule_is_the_protocols_rule(czech):
     assert "Krippendorff" in rule["agreement"] and "pairwise" in rule["agreement"]
 
 
+def test_what_the_panel_says_about_itself_counts_the_raters_it_has(czech, codes):
+    """The panel's own prose said three while the panel was four, for fifteen versions.
+
+    `below_the_typical_range` argues Lynn's floor and names the size in words:
+    "this panel is three". The panel became four at protocol 2.14.0 and the
+    sentence did not move until 2026-11-02. Everything around it was derived --
+    the retention tiers, the chance levels, the index -- and the one sentence
+    that was typed is the one that went stale, which is the whole argument for
+    deriving them.
+
+    Pinned with it: what the raters are to the instrument. Since D39 all four
+    are co-authors of the paper and none is the instrument's author, and that is
+    the distinction `panel.profile` turns on. One field had collapsed the two
+    into "a rater who will be an author is not an independent judge", which made
+    the panel look like it failed its own entry criterion when it does not.
+    """
+    protocol = json.loads((REPO / "research/gen2/protocol.json").read_text(encoding="utf-8"))
+    panel = protocol["content_validity"]["panel"]
+    raters = panel["raters"]
+    in_words = {3: "three", 4: "four", 5: "five", 6: "six", 7: "seven"}
+    assert f"this panel is {in_words[raters]}" in panel["below_the_typical_range"]
+    assert f"coarse at {in_words[raters]}" in panel["below_the_typical_range"]
+
+    # The profile excludes the instrument's author, not the paper's co-authors,
+    # and the criteria were the investigator's own work: decisions.json holds them.
+    assert "the instrument's author" in panel["profile"]
+    decisions = json.loads((REPO / "research/gen2/decisions.json").read_text(encoding="utf-8"))
+    assert decisions["instrument_author"] is True
+    authors = panel["authors_among_the_raters"]
+    assert authors["of"] == raters and authors["count"] == raters
+    assert "none of them the instrument's author" in authors["kind"]
+
+    # The promise that four co-authors made impossible to compute, and the
+    # narrower record that replaced it.
+    independence = panel["independence_to_record_per_rater"]
+    assert "three who are not authors" not in independence
+    shaped = panel["wordings_a_rater_shaped"]
+    assert set(shaped["criteria"]) == {"K13", "K24", "K33"}
+
+    # A conflict recorded against a row the panel never sees is a conflict
+    # nobody can act on, and the denominator is the sheet's own length.
+    asked = panel_sheet.asked(czech, codes)
+    assert not set(shaped["criteria"]) - set(asked)
+    assert shaped["of_how_many_criteria"] == len(asked)
+
+
 def test_what_the_protocol_quotes_is_in_the_file_that_read_it():
     """The protocol said for weeks that neither primary source had been retrieved.
 

@@ -1,6 +1,6 @@
 {
   "id": "therapy-note-construct-review",
-  "version": "2.29.0",
+  "version": "2.30.0",
   "status": "protocol_amended_before_pilot_search_partially_executed",
   "recorded_date": "2026-10-14",
   "design": "Instrument development informed by a systematic scoping review, expert proposals and empirical observations",
@@ -319,14 +319,28 @@
     "review_completion": "Only executed searches and verified decisions count as completed; blocked sources remain named gaps",
     "scope": "Report selected and required methods, planned/applicable/assessed units, and incomplete critical-error assessment even in public aggregates"
   },
-  "supersedes": "2.28.0",
-  "amendment_reason": "D38: the first rater's notes applied before any answer exists. Two criteria leave the sheet, the sheet splits into content and language, K22 becomes pilot item P15, two definitions change to his wording, and he is recorded as a co-author.",
+  "supersedes": "2.29.0",
+  "amendment_reason": "D39: all four raters will be co-authors of the paper and the panel is preregistered externally before the first answer. None of them is the instrument's author, so the rater profile stands; the promise of a proportion over non-author raters is replaced by a per-criterion index for the three criteria one rater worded.",
   "retrieval_gaps": "Record reports not retrieved separately from full-text eligibility exclusions; unavailable databases remain named gaps",
   "expert_inputs": "May enter throughout development. Later support does not rewrite historical origin; author or colleague proposals do not imply consensus.",
   "registration": {
     "status": "not_registered",
     "local_timestamp_is_registration": false,
-    "confirmatory_preregistration": "required before confirmatory judgments"
+    "confirmatory_preregistration": "required before confirmatory judgments",
+    "panel_preregistration": {
+      "decided_on": "2026-11-02",
+      "decided_by": "the investigator",
+      "status": "to be written here and uploaded by the investigator; not uploaded",
+      "must_precede": "the first rating answer, not the sharing of a sheet",
+      "why_it_is_still_open": "No rating exists, so the window is open. It closes on the first answer, and a sheet shared for comment does not close it: the first rater has had his workbook since 2026-11-02 and answered no criterion.",
+      "must_disclose_in_the_body": [
+        "that all four raters are co-authors of the paper",
+        "that three of the forty-five criteria carry one rater's own wording, named",
+        "that the panel is four, at the low end of the range S12 calls typical",
+        "that the round is a screening of the pool, not established content validity"
+      ],
+      "what_it_does_not_cover": "Any measurement. The sheet asks for relevance, a note and a duplicate, and shows no measurement rule, so the measures are not what this registration is about. The confirmatory study preregisters its own, against a frozen instrument."
+    }
   },
   "recorded_before_use": true,
   "query_amendments": "review-2026-09-13/amendments.json remains the recorded query ledger; this revision changes no query",
@@ -902,6 +916,26 @@
       "k22_and_the_objection_it_revives": "He wrote that K22 cannot be scored automatically and the catalog agreed, carrying it out_of_scope because a laboratory pilot has no therapist working with the draft. The investigator's own objection, recorded earlier and still open in decisions.json, said the same: edits by a professional would not be available. On 2026-11-02 he said the mechanism exists after all, because therapists can change a generated note and mark it finished. His doubt moved rather than vanished: 'nevim, jestli to budou delat'. P15 carries that as its risk and the denominator is the notes somebody edited. An unedited note is not a note that needed no edits, so the outcome is reported as not measured with that count beside it, never as a zero.",
       "returned_to_him_unanswered": "K13. He asks whether to name the reader as the therapist or to drop the criterion as redundant beside K24, and that is the round's own duplicate question. Answering it here would answer it on the panel's behalf. It is also the first pair the panel has named, and the catalog records no overlap between K13 and K24, so the pair is his.",
       "not_decided_here": "Whether the catalog needs a field for a tension, where satisfying one criterion makes another worse. He raised it as the reason the set cannot all be demanded at once: 'pokud by zapis mel splnovat vsechna kriteria, tak by musel byt hodne dlouhy, vsechno dolozeno citacemi'. The catalog records overlaps and nothing for this. Proposed for the meeting."
+    },
+    {
+      "id": "D39",
+      "date": "2026-11-02",
+      "origin": "investigator",
+      "decision": "All four panel raters will be co-authors of the paper, and the panel is preregistered externally before the first rating answer. `panel.profile` is met and unchanged, because it excludes the instrument's author and the criteria were formulated by the investigator alone. The promise of a proportion over the raters who are not authors is replaced by a per-criterion index for the three criteria whose wording a rater shaped.",
+      "replaces": "A record of one author among four raters; a field that called a paper's co-author a judge who is not independent; a promise of a proportion over three non-author raters, which four co-authors makes impossible to compute; and a panel size sentence that said three while the panel had been four since protocol 2.14.0",
+      "affects": [
+        "content_validity.panel.authors_among_the_raters, now four of four",
+        "content_validity.panel.independence_to_record_per_rater, rewritten",
+        "content_validity.panel.wordings_a_rater_shaped, new",
+        "content_validity.panel.below_the_typical_range, which said three",
+        "content_validity.retention_rule.supported_by, which cites the three-expert row",
+        "registration.panel_preregistration, new"
+      ],
+      "why": "His words: 'spoluautori budou asi vsichni ctyri hodnotitele', and on whether that is a problem, 'fakticky ty kriteria jsme formuloval jen ja a nikdo jiny'. The second is the one that settles it. The assistant had written that the panel no longer met its own profile and that the risk had the shape of generation 1's self-preference finding; both were wrong, and wrong in the direction of overstating a limitation.",
+      "what_it_does_not_change": "`panel.profile`, which stands as written. Lynn's floor of three, which four clears. The retention rule's arithmetic, which already counts the proportion of four. And the standing report of this round as a screening of the pool rather than established content validity, which follows from the panel being four and not from who is on the paper.",
+      "what_was_withdrawn": "Two sentences the assistant wrote earlier the same day: that a rater who will be an author is not an independent judge, and that the exposure has the shape of the 0.018 and 0.017 self-preference figures from generation 1. A judge scoring its own vendor's output and a therapist rating a criterion somebody else wrote are not the same exposure, and saying they are inflates a limitation instead of measuring it.",
+      "what_is_still_not_read": "Lynn (1986) Table 2's row for four experts. Only the three-expert row was read, on 2026-10-22. The rule in force asks for all four, which no threshold can exceed, so this is recorded rather than resolved.",
+      "not_decided_here": "Whether to add a rater who will not be a co-author. The profile does not require it and the investigator was told so; it remains the only way to have a judge with no wording of his own on the three criteria above, and no sheet has been answered, so it stays open."
     }
   ],
   "content_validity": {
@@ -921,15 +955,30 @@
       "raters": 4,
       "profile": "psychotherapy researchers or practising therapists, none of them the instrument's author and none the assistant",
       "identities": "held locally; a rater is named in the paper only with their consent",
-      "independence_to_record_per_rater": "Recorded per rater as the rule requires. The first of the four is a co-author, confirmed by the investigator on 2026-11-02: he proposes changes to the instrument, argues the cut and called the meeting about the design, and his answers will not be an outside judgement of it. The other three are not authors on today's information. What this costs is stated rather than absorbed: the retention rule counts four of four and Lynn (1986) requires all of three of three, so a threshold met with his answer among them is met by three independent judges and one of the instrument's authors. Every figure the round publishes carries that, and a proportion computed over the three who are not authors is published beside it.",
-      "below_the_typical_range": "S12 calls five to seven typical and this panel is three. Lynn (1986), the source S12 cites for the content validity index, names three as the floor: 'in content/domain areas of sufficient restriction to preclude large numbers of experts, a minimum of three experts should be used', and calls two 'not only statistically unjustifiable' but a risk of concluding that content validity is absent when it is not. Three is therefore a floor this project meets rather than simply fewer than typical -- on a condition it has to argue rather than assume, that the domain precludes more. The arithmetic is coarse at three either way, and the round is still reported as a screening of the pool and not as established content validity.",
+      "independence_to_record_per_rater": "Recorded per rater as the rule requires. All four will be co-authors of the paper, confirmed by the investigator on 2026-11-02, and none of them is the instrument's author: the criteria were formulated by the investigator alone, which decisions.json holds as his own decisions on the constructs. So `panel.profile`, which excludes the instrument's author and the assistant and says nothing about the paper's co-authors, is met. It was read on 2026-11-02 and not assumed.\n\nCo-authorship is recorded as what it is: a stake in the paper's result, disclosed in the body of the text and of the registration rather than in a limitations paragraph. What it is not is knowledge of the answer the instrument wants, because a rater who did not write a criterion cannot know what it was built to reward. An earlier version of this field, written hours before on 2026-11-02, said a rater who will be an author is not an independent judge, which conflated the paper with the instrument; the claim that this has the shape of generation 1's self-preference finding was withdrawn with it, because there a judge scored its own vendor's output.\n\nThe one item-level conflict is in `wordings_a_rater_shaped` and is reported per criterion. This field used to promise a proportion computed over the three raters who are not authors, which cannot be computed once all four are co-authors; the per-criterion index replaces it, and is narrower and actually computable.",
+      "below_the_typical_range": "S12 calls five to seven typical and this panel is four, and has been since protocol 2.14.0 while this sentence said three until 2026-11-02. Lynn (1986), the source S12 cites for the content validity index, names three as the floor: 'in content/domain areas of sufficient restriction to preclude large numbers of experts, a minimum of three experts should be used', and calls two 'not only statistically unjustifiable' but a risk of concluding that content validity is absent when it is not. Three is therefore a floor this project clears rather than simply fewer than typical -- on a condition it has to argue rather than assume, that the domain precludes more. The arithmetic is coarse at four either way, and the round is still reported as a screening of the pool and not as established content validity.",
       "independence_of_the_ratings": "each rater answers on their own copy and sees no other rater's answers; a shared sheet would make the second and third answer a reaction to the first",
       "design": "Four raters, each rating every criterion twice: once for a progress note and once for a therapeutic note, on separate tabs rather than in two columns, because an answer made beside the previous one is an answer about it. Which tab comes first alternates between raters, two and two, so that fatigue does not accumulate on the same note type and read as a difference between them. Lynn (1986) requires all four of four in the same table that requires all three of three, so the rule is unchanged in kind by the extra rater and stricter in effect.",
       "authors_among_the_raters": {
         "recorded_on": "2026-11-02",
-        "count": 1,
+        "count": 4,
         "of": 4,
-        "why_it_is_recorded": "A rater who will be an author is not an independent judge. The rule asked for this from the start and nothing had answered it for anybody."
+        "kind": "co-authors of the paper; none of them the instrument's author",
+        "why_it_is_recorded": "The rule asked for this from the start and nothing had answered it for anybody. The answer is that all four will be on the paper and none of them wrote a criterion, which are two different facts and were one field until 2026-11-02.",
+        "supersedes": "count 1, recorded earlier on 2026-11-02 when only the first rater had confirmed and the other three were described as not authors on that day's information"
+      },
+      "wordings_a_rater_shaped": {
+        "recorded_on": "2026-11-02",
+        "rater": "the first rater",
+        "of_how_many_criteria": 45,
+        "criteria": {
+          "K24": "definition changed to his wording (D38)",
+          "K33": "definition changed to his wording (D38)",
+          "K13": "renamed and redefined on his objection that the definition never said who the reader is; the objection is his, the wording the assistant's"
+        },
+        "how_it_is_reported": "For these three criteria only, the index is published over all four raters and again without him, side by side. Nothing is withheld and nothing is merged.",
+        "why_not_a_blanket_caveat": "A caveat printed over forty-five rows for three of them tells a reader the whole panel is compromised, which is a larger claim than the record supports.",
+        "what_this_does_not_cover": "Criteria he argued about without writing: he asked for the two blocks, for K26 and K27 to leave the sheet and for K22 to leave the round. Those are decisions about the instrument's shape, recorded in D38 and D39, and they are not wordings he will rate."
       }
     },
     "what_is_rated": {
@@ -1009,7 +1058,7 @@
       "agreement": "Krippendorff's alpha on the ordinal four-point answers over all three raters, with the three pairwise Cohen's kappas beside it. The rule used to name Cohen's kappa alone, which is defined for two raters and could not report the panel it described; S12 recommends kappa over the content validity ratio and index and does not say how to apply it to three. Both are published, with the caveat that three raters over a pool this size give an imprecise estimate, and alpha is the one quoted in prose.",
       "why_the_cut_is_shown_to_the_raters": "The sheet already told them what happens to their answers, and a rater who is not told where the line falls guesses. The cost is named rather than avoided: a rater who knows the cut can answer at the extremes to push an item in or out, which is a risk the alternative does not remove, it only hides.",
       "what_the_rule_does_not_do": "it does not decide whether an item is measurable, only whether the panel judges it relevant. A relevant item with no operational rule stays unmeasured for that reason and the two reasons are reported apart.",
-      "supported_by": "Lynn (1986) Table 2, 'Proportion of Experts (Above the Line) Whose Endorsement Is Required to Establish Content Validity Beyond the .05 Level of Significance', whose row for three experts is 1.00. Read on 2026-10-22, the day after this rule was adopted from the chance levels above; the dates are kept so that the agreement can be read as agreement and not as the rule's derivation. See research/gen2/panel-scale-sources.json.",
+      "supported_by": "Lynn (1986) Table 2, 'Proportion of Experts (Above the Line) Whose Endorsement Is Required to Establish Content Validity Beyond the .05 Level of Significance', whose row for three experts is 1.00. Read on 2026-10-22, the day after this rule was adopted from the chance levels above; the dates are kept so that the agreement can be read as agreement and not as the rule's derivation. See research/gen2/panel-scale-sources.json. The row read is the one for three experts and this panel is four. The row for four was not read, which panel-scale-sources.json records under what it did not read, and the gap binds nothing in force: `4_of_4` asks for every rater, the largest proportion any such table can require, so no unread row can make the rule insufficient. It would bind on any attempt to relax the rule, which would have to read that row first.",
       "agreement_the_field_expects": "Davis (1992) expects of a new instrument that 'investigators should seek 80% or better agreement among reviewers', and counts agreement at both ends of the cut: items both raters put at 1 or 2, plus items both put at 3 or 4. This project reports Krippendorff's alpha over the four ordinal answers, which is stricter and not the same quantity, so the 80% is named as the expectation the field has and not as a threshold this panel is measured against. A percentage agreement computed Davis's way is published beside alpha so that the comparison a reader wants is available.",
       "modified_kappa": "Polit, Beck and Owen (2007) proposed a modified kappa that corrects the content validity index for chance agreement, which is the fault this project found in its own rule on 2026-10-21. It is computed and published beside Krippendorff's alpha and the pairwise Cohen's kappas. Its assumption is named wherever it appears: it treats chance endorsement as a coin flip, the same null as the chance levels above, and three raters who share a training and a professional culture are not three coins.",
       "4_of_4": "retained for measurement where an operational rule exists",

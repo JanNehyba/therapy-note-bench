@@ -1,6 +1,6 @@
 # Gen-2: traceable research and versioned measurement
 
-**Software: experimental v0.3.0 / protocol gen2-v3. Research protocol: 2.29.0, amended
+**Software: experimental v0.3.0 / protocol gen2-v3. Research protocol: 2.30.0, amended
 on 2026-11-02 before any pilot run; 2.28.0 to 1.0.0 are retained in history. The newly specified
 review, human pilot and clinical validation are not complete.**
 
