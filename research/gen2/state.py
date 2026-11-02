@@ -362,7 +362,13 @@ def main() -> int:
         f"catalog: {cat['candidates']} candidates, {cat['with_a_rule_in_this_round']} with a rule, "
         f"{cat['pilot_entries']} pilot entries, purposes served {cat['purposes_this_round_serves']}"
     )
-    print(f"panel: {state['panel']['raters']} raters, no sheet sent, no answer collected")
+    # Typed in until 2026-11-02, when it still read 'no sheet sent, no answer
+    # collected' after the first rater had spent a day writing comments into his
+    # workbook. The line said it whatever the file held, which is the one thing
+    # this file exists to stop. It is quoted now, like everything above it.
+    panel = state["panel"]
+    quoted = panel["registration_status_as_the_protocol_states_it"]
+    print(f"panel: {panel['raters']} raters | {quoted.split('. ')[0]}")
     return 0
 
 

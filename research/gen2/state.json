@@ -189,7 +189,7 @@
   },
   "panel": {
     "raters": 4,
-    "registration_status_as_the_protocol_states_it": "registered before any rating exists; no answer has been collected and no sheet has been sent. The pool was 34 items when the rule was registered and is larger now; catalog/catalog.json holds the list the sheet is built from, and the sheet takes its count from that list rather than stating one.",
+    "registration_status_as_the_protocol_states_it": "registered before any rating exists; no rating has been collected. The sheet was shared with one of the four raters on 2026-11-02, who returned comments on its wording and answered no criterion; D38 records what the comments changed. It has not been sent to the panel to be rated. Until 2026-11-02 this field read 'no sheet has been sent', which was true of the dispatch and false of the file, and it is the field state.json quotes as the answer to whether a sheet has left the building. No version is bumped for this: the method did not change, a fact about its conduct did, and the event itself is in the ledger. The pool was 34 items when the rule was registered and is larger now; catalog/catalog.json holds the list the sheet is built from, and the sheet takes its count from that list rather than stating one.",
     "retention_rule_declared_before_any_answer": true,
     "note": "Nothing here is read from local/panel/, where the sheets are built. That directory is gitignored, so what it holds differs between machines and a state file that reported it would not be the same file twice. Whether a sheet has been sent and whether an answer exists are quoted from the protocol's own registration above, which is tracked and is the one place to correct if it is wrong."
   }

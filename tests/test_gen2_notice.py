@@ -71,6 +71,14 @@ def test_what_the_notice_says_about_people_matches_the_record():
     -- that somebody did accept entries, and that the independent panel still has
     not rated any -- because the second is the one a reader would otherwise read
     into the first.
+
+    What the status field has to say changed on 2026-11-02 and the assertion
+    changed with it. It read 'no sheet has been sent' while the first rater had
+    his workbook open and was writing comments into it: true of the dispatch to
+    the panel, false of the file, and state.json quotes this field as the answer
+    to which of the two it means. What the notice needs is the rating claim, so
+    that is what is pinned here, and a sheet shared for comment no longer
+    falsifies it.
     """
     decisions = json.loads((REPO / "research/gen2/decisions.json").read_text(encoding="utf-8"))
     assert decisions["instrument_author"] is True, "the notice names him as the author"
@@ -79,7 +87,10 @@ def test_what_the_notice_says_about_people_matches_the_record():
 
     protocol = json.loads((REPO / "research/gen2/protocol.json").read_text(encoding="utf-8"))
     status = protocol["content_validity"]["status"]
-    assert "no sheet has been sent" in status, "the notice says no panel has rated the pool"
+    assert "no rating has been collected" in status, "the notice says no panel has rated"
+    assert "not been sent to the panel to be rated" in status, (
+        "and the field says which kind of sending it means"
+    )
     assert protocol["content_validity"]["retention_rule"]["declared_before_any_answer"] is True
 
 
