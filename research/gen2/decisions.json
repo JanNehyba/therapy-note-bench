@@ -400,8 +400,10 @@
       "his_words": "dobře ale tto přepdkládá, že mám k dispozici zurpavy od dobronka a to nebudu mít aspon ne hned nebo později ano...",
       "claim": "It presumes edits by a professional, which will not be available, at least not soon.",
       "bears_on": "state_note",
-      "catalog_says": "Needs a real workflow in which a therapist works with the draft; a laboratory pilot has none.",
-      "status": "reflected"
+      "catalog_says": "Was out_of_scope until 2026-11-02, on the investigator's own objection that edits by a professional would not be available. The mechanism now exists: a therapist can change the generated note and mark it finished, so the pair of versions can be captured. Whether they will do it is unknown, and he said so: 'budeme mit to, ze terapeuti budou moci menit zapis (...) ale nevim, jestli to budou delat'. So the criterion is measurable only on the notes somebody actually edited. If nobody edits, the result is not a zero and not a full mark: it is reported as not measured, with the count of notes that were edited beside it. Entered as pilot item P15, a human-use outcome like P10 and P11.",
+      "status": "reflected",
+      "reflected_again_on": "2026-11-02",
+      "how_it_is_reflected_now": "He objected that professional edits would not be available, and that is why the criterion was out of scope. On 2026-11-02 he said the mechanism exists after all: a therapist can change the generated note and mark it finished. His doubt did not disappear, it moved, from whether the data can exist to whether anybody will produce it, and he said that too: 'nevim, jestli to budou delat'. Pilot item P15 carries that doubt as its stated risk, and the rule for the absent answer is this project's own: an unedited note is not a note that needed no edits, so the outcome is reported as not measured with the count of edited notes beside it, never as a zero."
     },
     {
       "subject": "construct:K24",

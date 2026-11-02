@@ -1,0 +1,87 @@
+{
+ "marker": "AUTHORED-INSTRUMENT-TEXT",
+ "what_this_is": "The notes Tomas Rihacek left in the note column of his progress-note tab, read out of the live workbook on 2026-11-02 before the sheet was rebuilt.",
+ "why_it_exists": "The note column is written from czech.json, which holds none of his words, so a rebuild overwrites it. These are the first thing the panel has produced and they would have been lost by a command nobody thought twice about.",
+ "what_it_is_not": "Not a rating. Nobody has filled in a single answer in the essential column, in any of the four workbooks; this was checked in all four on 2026-11-02. So the round has not started and the pool may still change, which is what content_validity.what_is_rated.pool_changes_before_the_panel permits until an answer exists.",
+ "date": "2026-11-02",
+ "rater": "the first of the four; named in local/panel/raters.json, which is gitignored",
+ "where_they_were": "the note column of the progress-note tab, his workbook only",
+ "counts": {
+  "comments": 7,
+  "withdrawn_as_not_applicable_to_one_session": 2,
+  "changed_the_pilot_rather_than_the_criterion": 1,
+  "definitions_changed": 2,
+  "questions_returned_to_him": 1,
+  "kept_with_a_test_to_run": 1
+ },
+ "comments": [
+  {
+   "candidate": "K26",
+   "verbatim": "není použitelné na úrovni zápisu z jehnodo sezení",
+   "kind": "not applicable to one session",
+   "reading": "The criterion asks whether the note contradicts earlier notes of the same case. Its unit_of_analysis is already case_series, so the sheet was asking a question that cannot be answered from what the rater is given.",
+   "disposition": "withdrawn from the round on 2026-11-02 (decision D38)"
+  },
+  {
+   "candidate": "K27",
+   "verbatim": "Nejde aplikovat na hodnocení jednoho sezení",
+   "kind": "not applicable to one session",
+   "reading": "Evenness of quality across client groups is measured over a model's whole output; its unit_of_analysis is model_over_cases. Same fault as K26.",
+   "disposition": "withdrawn from the round on 2026-11-02 (decision D38)"
+  },
+  {
+   "candidate": "K22",
+   "verbatim": "podle mě není použitelné pro automatické hodnocení v našem případě",
+   "kind": "not measurable as the pilot stood; the pilot changed",
+   "reading": "Extent of the edits a professional would make before signing the note off. The catalog's mode for it is a typology of edits plus a count, which needs somebody to make the edits.",
+   "disposition": "Kept, and the pilot changes instead (decision D38, 2026-11-02). He was right about the state of things: the catalog had K22 out_of_scope with the note 'needs a real workflow in which a therapist works with the draft; a laboratory pilot has none', and its inputs are the note before and after editing. The investigator's answer was that the criterion is planned and will be run, because where therapists most often change things is one of the questions worth asking. So the pilot gains the step his note said was missing: a therapist edits the note and both versions are kept. The cost is human hours, from a budget of eight to twelve that is already full."
+  },
+  {
+   "candidate": "K24",
+   "verbatim": "Vzhledem k tomu, že to nebudeme dávat skutečnému klientovi - co to omezit na to, že to je pro klienta bezpečné a srozumitelné?",
+   "kind": "proposed narrowing of the definition",
+   "reading": "Understanding and acceptance by the client cannot be measured without a client, and no note goes to one. What a rater can judge is whether the text would be safe and comprehensible for a client to read.",
+   "disposition": "definition narrowed to his wording on 2026-11-02 (decision D38)"
+  },
+  {
+   "candidate": "K33",
+   "verbatim": "Ale sdělení klienta může být samo o sobě kontradiktorní. Je potřeba kritérium nějak upravit? Třeba do nej doplnit, že případné kontradikce na úrovni samotného obsahu sezení jsou explicitně takto pojmenovány?",
+   "kind": "proposed clarification of the definition",
+   "reading": "Internal consistency punished a note for a contradiction the session itself contained. A faithful note of a contradictory account has to be able to say so.",
+   "disposition": "his clause added to the definition on 2026-11-02 (decision D38)"
+  },
+  {
+   "candidate": "K13",
+   "verbatim": "není jasné, kdo je čtenář. Výáše už je srozumitelnost pro klienta. Specifikovat zde pro terapeuta? Nebo už je to nadbytečné a může pryč?",
+   "kind": "answer to the duplicate question, and a question back",
+   "reading": "He names K13 and K24 as the same thing, which is the round's duplicate question answered in prose. The catalog records K13 overlapping K24 nowhere; it records K30 and K41. So this pair is his, not ours, and it is the first pair the panel has named.",
+   "disposition": "Left unchanged and returned to him as a question: name the reader as the therapist, or drop it as redundant beside K24. Deciding it here would answer the duplicate question on the panel's behalf."
+  },
+  {
+   "candidate": "K32",
+   "verbatim": "hm. takové americké - asi použitelné pro anglické přepisy, ale vlastně nvím, jak pro české. Ale dalo by se zkusmo ověřit, co to háže na českých, a podle toho se rozhodnout",
+   "kind": "doubt about transfer to Czech, with a test proposed",
+   "reading": "Cultural competence evidenced in the note comes from a US instrument. He does not reject it; he proposes running it on Czech material and deciding from what comes out.",
+   "disposition": "Kept. His test is recorded as an open task: run the criterion over Czech notes in the pilot and decide from the output. Cheaper than arguing about it."
+  }
+ ],
+ "his_general_points": [
+  {
+   "verbatim": "některá nejsou relevantní pro situaci, kdy budeme hodnotit vždy pouze jedno sezení (tj. bez kontextu)",
+   "disposition": "This is the hard rule the round narrowed on. He stated it again later: 'v této fázi můžeme třídit, jen pokud máme jasné a tvrdé kritérium. Což ta aplikovatelnost na jedno sezení (s absencí kontextu zbytku terapie) je.' Two criteria withdrawn under it."
+  },
+  {
+   "verbatim": "jak moc přitom záleží na promptu - kritérium má smyls použít, pokud to bude v promtu",
+   "disposition": "Answered by decision D28 of 2026-10-22, which he has not seen: where the panel calls a criterion essential and the generation task asks nothing about it, the task gains the instruction and the check that it was followed is reported beside the score and never counted into it."
+  },
+  {
+   "verbatim": "Pokud by zápis měl splňovat všechna kritéria, tak by musel být hodně dlouhý, všechno doloženo citacemi atd.",
+   "disposition": "Open. The catalog records `overlaps` and has no field for a tension, where satisfying one criterion makes another worse: economy against coverage, traceability against length. Proposed for the meeting, not decided here."
+  },
+  {
+   "verbatim": "máš nějaký důvod, proč jsi zamíchal formální (jazyková) a obsahová kritéria? Mně by se to asi líp hodnotilo, kdyby to bylo oddělené",
+   "disposition": "Applied on 2026-11-02: the sheet is in two blocks, content and language with form. The cut follows what a rater needs in front of them to answer."
+  }
+ ],
+ "what_is_still_open": "K13, which he asked back about, and the tension field. Both are for the meeting he proposed with the other two."
+}

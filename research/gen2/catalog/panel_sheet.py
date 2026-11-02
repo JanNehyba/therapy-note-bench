@@ -212,9 +212,24 @@ def rows(czech: dict, codes: list[str], catalog: dict, purpose: str = None) -> l
         c["id"]: units[overrides.get(c["id"], {}).get("unit", c["unit_of_analysis"])]
         for c in catalog["candidates"]
     }
-    for code in order(codes):
-        entry = czech["candidates"][code]
-        # One example, and it is the failing one. A pair of them -- this way,
+    # Two blocks since 2026-11-02, content first, language and form second. The
+    # first rater asked for the split and the cut is what he needs in front of
+    # him to answer: content needs the transcript, language needs the note. The
+    # order inside a block is the seed's and is not redrawn, so this only cuts
+    # the one list in two. `blocks_note` in czech.json records the five places
+    # where the cut differs from family F4 and why each of them was decided.
+    blocks = sheet["blocks"]
+    withdrawn = set(sheet.get("withdrawn", {}))
+    asked = [code for code in order(codes) if code not in withdrawn]
+    missing = [code for code in asked if code not in blocks["of"]]
+    if missing:
+        raise SystemExit(f"no block for {' '.join(missing)}")
+    for block in blocks["order"]:
+        out.append([])
+        out.append([blocks["names"][block], "", "", "", "", "", ""])
+        for code in [c for c in asked if blocks["of"][c] == block]:
+            entry = czech["candidates"][code]
+            # One example, and it is the failing one. A pair of them -- this way,
         # not that way -- was two cells of reading for every criterion and the
         # investigator cut it. The failing case is the informative half: a
         # criterion written as the absence of a fault has a positive example
@@ -222,8 +237,10 @@ def rows(czech: dict, codes: list[str], catalog: dict, purpose: str = None) -> l
         # being asked. The cost is recorded rather than hidden: a column of
         # nothing but failures makes every property look like a live problem,
         # which can only push an answer up, and the protocol says so.
-        example = entry["example"]
-        out.append([code, entry["name"], entry["statement"], example, judged_over[code], "", ""])
+            example = entry["example"]
+            out.append(
+                [code, entry["name"], entry["statement"], example, judged_over[code], "", ""]
+            )
     # Nothing follows the last candidate. Three open questions stood here with
     # blank rows under each until 2026-10-23, and on a phone the tab stopped
     # looking like a table twenty rows before it ended. Two of them are about a
@@ -267,7 +284,10 @@ def overview(czech: dict, codes: list[str]) -> list[list[str]]:
     """
     sheet = czech["panel_sheet"]
     out = [[sheet["overview_intro"]], [], list(sheet["overview_header"])]
+    withdrawn = set(sheet.get("withdrawn", {}))
     for code in order(codes):
+        if code in withdrawn:
+            continue
         entry = czech["candidates"][code]
         out.append([code, entry["name"], entry["statement"], "", ""])
     # The question about what the list is missing sits under the list. It was on

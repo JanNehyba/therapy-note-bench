@@ -336,6 +336,10 @@
     {
       "entry": "P14",
       "why": "derived from P01 under a length-controlled condition; defined with the pilot plan"
+    },
+    {
+      "entry": "P15",
+      "why": "human-use outcome read from the pair of notes a therapist edited, not a note measurement; entered 2026-11-02 and conditional on anybody editing"
     }
   ],
   "language_note": "The Czech wording is written by the assistant for the investigator's decision. It is instrument text, not corpus text, and is the only Czech a tracked catalog file may carry.",

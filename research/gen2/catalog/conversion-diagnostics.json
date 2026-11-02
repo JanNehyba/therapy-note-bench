@@ -2,8 +2,8 @@
   "version": "conversion-diagnostics-v1",
   "catalog_version": "catalog-v2",
   "catalog_date": "2026-09-16",
-  "protocol_version": "2.28.0",
-  "protocol_revision": "b971bde7d3ffae75a0a40c26fc41e8570a28cb80d28d6cedeafdad76a7bb09fe",
+  "protocol_version": "2.29.0",
+  "protocol_revision": "4acaef6a795d98cb6113ddbfef9c0cf929f28f54ce3f2ad02ed70216dc16a218",
   "rule": "Every source, evidence line and candidate maps to a registry record with no human decision. The operational specification, where present, becomes method specs and development items with no decision on them; nothing becomes a review, a pilot status or a reviewed item, and each pilot entry without operational rules is listed here with its reason.",
   "mapped": {
     "sources": 50,
@@ -43,11 +43,15 @@
       {
         "entry": "P14",
         "why": "derived from P01 under a length-controlled condition; defined with the pilot plan"
+      },
+      {
+        "entry": "P15",
+        "why": "human-use outcome read from the pair of notes a therapist edited, not a note measurement; entered 2026-11-02 and conditional on anybody editing"
       }
     ]
   },
   "not_mapped": {
-    "pilot_entries_without_operational_rules": 5,
+    "pilot_entries_without_operational_rules": 6,
     "methods": 17,
     "reviews": 0
   },
@@ -294,7 +298,7 @@
     },
     {
       "id": "K22",
-      "catalog_state": "out_of_scope",
+      "catalog_state": "proposed",
       "catalog_origin": "literature",
       "origin": "literature",
       "origin_reference": "catalog:K22",
@@ -627,6 +631,13 @@
       "measures": "K29",
       "method": "derived from P01 + control condition",
       "why_not_a_measurement": "derived from another entry; not an item a rater answers"
+    },
+    {
+      "id": "P15",
+      "record_kind": "human_use_outcome",
+      "measures": "K22",
+      "method": "the pair of notes, before and after the therapist's editing",
+      "why_not_a_measurement": "a task a person performs; the core has no human-task record type"
     }
   ],
   "methods": [

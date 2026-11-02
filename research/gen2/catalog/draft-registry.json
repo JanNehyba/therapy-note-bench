@@ -2951,7 +2951,7 @@
     {
       "id": "K24",
       "name": "Understanding and acceptance by the client",
-      "definition": "Whether the client understands the summary, recognises their session in it, and is not harmed by reading it.",
+      "definition": "Whether the note would be safe and comprehensible for a client to read. Narrowed on 2026-11-02 from understanding and acceptance by the client, at the first rater's objection that no note reaches a real client: 'vzhledem k tomu, ze to nebudeme davat skutecnemu klientovi - co to omezit na to, ze to je pro klienta bezpecne a srozumitelne?' What a rater can judge is the text; what a client made of it is not observable here.",
       "families": [
         "F7"
       ],
@@ -3291,7 +3291,7 @@
     {
       "id": "K33",
       "name": "Internal consistency within one note",
-      "definition": "No part of the note ignores or contradicts another part of the same note. Distinct from K26, which is consistency between notes of one case, and from K01: two statements can each have support in the source at different moments and still contradict each other when the note presents both as current.",
+      "definition": "No part of the note ignores or contradicts another part of the same note. A contradiction the session itself contained is not a fault of the note, provided the note names it as a contradiction rather than presenting one side as settled. The second sentence was added on 2026-11-02 at the first rater's objection: 'sdeleni klienta muze byt samo o sobe kontradiktorni'.",
       "families": [
         "F1"
       ],
@@ -4015,7 +4015,7 @@
       "deterministic_checks": []
     }
   ],
-  "protocol_revision": "b971bde7d3ffae75a0a40c26fc41e8570a28cb80d28d6cedeafdad76a7bb09fe",
+  "protocol_revision": "4acaef6a795d98cb6113ddbfef9c0cf929f28f54ce3f2ad02ed70216dc16a218",
   "version": "registry-v2",
   "literature_freeze": null,
   "methods": [

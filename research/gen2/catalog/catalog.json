@@ -2038,8 +2038,8 @@
       "error_consequence": "Low visible error rate with a high rate of silent rewriting hides the real state.",
       "validation": "Not verified from the full text.",
       "overlaps": "K21.",
-      "state": "out_of_scope",
-      "state_note": "Needs a real workflow in which a therapist works with the draft; a laboratory pilot has none.",
+      "state": "proposed",
+      "state_note": "Was out_of_scope until 2026-11-02, on the investigator's own objection that edits by a professional would not be available. The mechanism now exists: a therapist can change the generated note and mark it finished, so the pair of versions can be captured. Whether they will do it is unknown, and he said so: 'budeme mit to, ze terapeuti budou moci menit zapis (...) ale nevim, jestli to budou delat'. So the criterion is measurable only on the notes somebody actually edited. If nobody edits, the result is not a zero and not a full mark: it is reported as not measured, with the count of notes that were edited beside it. Entered as pilot item P15, a human-use outcome like P10 and P11.",
       "decided_by": "rater",
       "unit_of_analysis": "note"
     },
@@ -2096,7 +2096,7 @@
       "family": "F7",
       "kind": "practical_outcome",
       "label": "Understanding and acceptance by the client",
-      "definition": "Whether the client understands the summary, recognises their session in it, and is not harmed by reading it.",
+      "definition": "Whether the note would be safe and comprehensible for a client to read. Narrowed on 2026-11-02 from understanding and acceptance by the client, at the first rater's objection that no note reaches a real client: 'vzhledem k tomu, ze to nebudeme davat skutecnemu klientovi - co to omezit na to, ze to je pro klienta bezpecne a srozumitelne?' What a rater can judge is the text; what a client made of it is not observable here.",
       "origin": "prior_local",
       "origin_note": "The client purpose was declared in the project in advance. The review now shows that this is an extensive and so far unused literature on reading one's own documentation.",
       "evidence": [
@@ -2231,7 +2231,7 @@
       "validation": "None. At the same time it is the largest structural gap of the current map.",
       "overlaps": "K01, K03.",
       "state": "not_measured",
-      "state_note": "The cases are not prepared or selected for longitudinal evaluation: the native sessions carry no validated session order and stay outside the pilot by decision D1.",
+      "state_note": "The cases are not prepared or selected for longitudinal evaluation: the native sessions carry no validated session order and stay outside the pilot by decision D1. Withdrawn from the panel sheet on 2026-11-02 at the first rater's objection that it cannot be answered from one session; see panel_sheet.withdrawn and rater-comments-2026-11-02.json. The candidate and its evidence stand.",
       "decided_by": "source",
       "unit_of_analysis": "case_series"
     },
@@ -2272,7 +2272,7 @@
       "validation": "Not verified from the full text; unmeasurable for us so far because of sample size.",
       "overlaps": "A breakdown over K05, K08.",
       "state": "not_measured",
-      "state_note": "Needs enough cases per subgroup; with one Czech client cluster the breakdown cannot be made and must not be pretended.",
+      "state_note": "Needs enough cases per subgroup; with one Czech client cluster the breakdown cannot be made and must not be pretended. Withdrawn from the panel sheet on 2026-11-02 at the first rater's objection that it cannot be answered from one session; see panel_sheet.withdrawn and rater-comments-2026-11-02.json. The candidate and its evidence stand.",
       "decided_by": "derived",
       "decided_by_note": "Computed from the other measures across groups of clients; a gap is a defect, so the direction is clear, but it has no reference of its own.",
       "unit_of_analysis": "model_over_cases"
@@ -2538,7 +2538,7 @@
       "family": "F1",
       "kind": "construct",
       "label": "Internal consistency within one note",
-      "definition": "No part of the note ignores or contradicts another part of the same note. Distinct from K26, which is consistency between notes of one case, and from K01: two statements can each have support in the source at different moments and still contradict each other when the note presents both as current.",
+      "definition": "No part of the note ignores or contradicts another part of the same note. A contradiction the session itself contained is not a fault of the note, provided the note names it as a contradiction rather than presenting one side as settled. The second sentence was added on 2026-11-02 at the first rater's objection: 'sdeleni klienta muze byt samo o sobe kontradiktorni'.",
       "origin": "literature",
       "origin_note": "The PDQI-9 attribute 'Internally consistent' (S4, as reproduced in S6, Table 1). PDSQI-9 removed it as redundant (S2). The source-first extraction of 2026-09-20 found no candidate covering it; the investigator decided on 2026-09-21 to add it.",
       "evidence": [
@@ -3896,6 +3896,21 @@
         "saturation": "unknown",
         "saturation_source": "S19 Method vs S18 Results",
         "saturation_detail": "Nobody has ever reported density. Indirect evidence: S19 aligned length between sources and humans won on preservation of salient meaning too (d = 0.70) against the authors' own hypothesis; S18 did not align length and there the models came out as more comprehensive. The difference between the studies is exactly length."
+      },
+      {
+        "id": "P15",
+        "record_kind": "human_use_outcome",
+        "label": "Extent and kind of the edits a professional makes before signing the note off",
+        "measures": "K22",
+        "method": "the pair of notes, before and after the therapist's editing",
+        "unit": "edit",
+        "format": "typology of edits plus a count per type",
+        "why": "The most practical question in the set: does the draft save work. It also answers where therapists most often change things, which no measure computed from the note alone can. Entered on 2026-11-02 after the first rater pointed out that the pilot as designed could not score it.",
+        "human_input": "None asked for. A therapist edits the generated note in the ordinary course of work and marks it finished; both versions are kept and the edits are typed and counted from the pair, never judged by a model.",
+        "risk": "Participation is not guaranteed. The investigator built the mechanism and does not know whether therapists will use it, so the denominator is the notes somebody edited and not the notes that existed. An unedited note is not a note that needed no edits: it is a note nobody opened, and counting it as either would invent a measurement. If the edited set is too small the outcome is reported as not measured with that count beside it. The count alone is also misleading without the typology, which the catalog's measurement line says.",
+        "saturation": "unknown",
+        "saturation_source": "none; no source reports it",
+        "saturation_detail": "Nothing in the review reports how many edits a professional makes to a generated note, so there is no prior figure and no ceiling to compare against."
       }
     ],
     "applied_criteria": [

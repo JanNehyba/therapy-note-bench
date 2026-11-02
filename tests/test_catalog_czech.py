@@ -247,8 +247,16 @@ def codes(catalog) -> list[str]:
 def test_the_sheet_has_one_row_per_candidate(catalog, czech, codes):
     table = panel_sheet.rows(czech, codes, catalog)
     items = [row for row in table if row and re.fullmatch(r"K\d\d", row[0])]
-    assert len(items) == len(codes) == 48
-    assert {row[0] for row in items} == set(codes)
+    # Two candidates left the sheet on 2026-11-02 and stayed in the catalog. The
+    # first rater objected that neither can be answered from one session, which
+    # is true of both: K26 compares the note with earlier notes of the same case
+    # and K27 is judged over a model's output across clients. The catalog still
+    # holds them, because a round with that data can measure them.
+    withdrawn = set(czech["panel_sheet"]["withdrawn"])
+    assert withdrawn == {"K26", "K27"}
+    asked = [c for c in codes if c not in withdrawn]
+    assert len(items) == len(asked) == 46
+    assert {row[0] for row in items} == set(asked)
     units = czech["vocabulary"]["unit_of_analysis"]
     # The column names the unit of the property, which for one candidate is not
     # the unit its measurement is computed over; the test above holds that
@@ -279,7 +287,13 @@ def test_the_sheet_has_one_row_per_candidate(catalog, czech, codes):
         # table: thirty-nine cells of which thirty-eight stay empty is a lot of
         # attention for a question most rows have no answer to.
         assert answers == ["", ""], code
-    assert len({judged[code] for code in codes}) == 3, "all three units reach the sheet"
+    # One label reaches the sheet now, and that is a finding rather than a
+    # detail. Several-sessions left with K26 and model-across-clients left with
+    # K27; K28 is the only other candidate whose measurement unit is not one
+    # note, and judged_over_overrides already prints it as one note because
+    # that is what a rater judges. So every row of the sheet now says "jednoho
+    # zapisu" and the column separates nothing.
+    assert len({judged[code] for code in asked}) == 1
 
 
 def test_no_text_on_the_sheet_states_how_many_criteria_it_holds(catalog, czech, codes):
@@ -295,8 +309,9 @@ def test_no_text_on_the_sheet_states_how_many_criteria_it_holds(catalog, czech, 
     """
     table = panel_sheet.rows(czech, list(codes), catalog)
     # The sheet carries blank separator rows, so a row may be empty.
-    items = [row for row in table if row and row[0] in set(codes)]
-    assert len(items) == len(codes)
+    asked = set(codes) - set(czech["panel_sheet"]["withdrawn"])
+    items = [row for row in table if row and row[0] in asked]
+    assert len(items) == len(asked)
 
     everything = [
         cell
@@ -378,15 +393,38 @@ def test_the_rating_tab_is_the_table_and_the_questions_are_on_the_legend(catalog
     header = sheet["header"]
     assert len(header) == 7, "code, name, statement, example, unit, answer, note"
     assert table[0] == list(header)
-    rows_of_criteria = table[1 : len(codes) + 1]
-    assert {row[0] for row in rows_of_criteria} == set(codes)
+    # Two blocks since 2026-11-02, at the first rater's request to separate the
+    # formal criteria from the ones about content. Each block opens with a blank
+    # row and its name, so the criteria are no longer one contiguous run.
+    blocks = sheet["blocks"]
+    # In the seed's order, not the catalog's: the sheet is shuffled from seed
+    # 20261007 and the blocks only cut that one list in two.
+    asked = [c for c in panel_sheet.order(codes) if c not in set(sheet["withdrawn"])]
+    rows_of_criteria = [row for row in table if row and row[0] in set(asked)]
+    assert {row[0] for row in rows_of_criteria} == set(asked)
+    headings = [row[0] for row in table if row and row[0] in set(blocks["names"].values())]
+    assert headings == [blocks["names"][b] for b in blocks["order"]]
+    # Every criterion sits under its own block's heading and in the seed's order
+    # within it, because the protocol does not redraw the order.
+    seen: list[str] = []
+    current = None
+    for row in table:
+        if not row:
+            continue
+        if row[0] in set(blocks["names"].values()):
+            current = next(b for b, n in blocks["names"].items() if n == row[0])
+        elif row[0] in set(asked):
+            assert blocks["of"][row[0]] == current, row[0]
+            seen.append(row[0])
+    assert seen == [c for b in blocks["order"] for c in asked if blocks["of"][c] == b]
     # Under them, the one question that has no row to attach to, and nothing
     # else. It returned there on 2026-10-26 with a rating: a rater who names a
     # missing property says how essential it is, in the same four steps and the
     # same column as every row above, which the tab that held the question for
     # part of that day does not have. The guard is on length, because what the
     # investigator refused on 2026-10-23 was twenty rows of prose.
-    tail = table[len(codes) + 1 :]
+    last = max(i for i, row in enumerate(table) if row and row[0] in set(asked))
+    tail = table[last + 1 :]
     assert tail[0] == [], "a blank row separates the table from the question"
     assert [row[0] for row in tail[1:3]] == [line[0] for line in sheet["tail"]]
     assert len(sheet["tail"]) <= 2, "a heading and one instruction"
@@ -454,6 +492,9 @@ def test_the_column_says_what_the_property_is_about_not_what_measures_it(catalog
     table = panel_sheet.rows(czech, codes, catalog)
     shown = {row[0]: row[4] for row in table if row and row[0] in set(codes)}
     for code, candidate in by_id.items():
+        if code not in shown:  # withdrawn from the sheet on 2026-11-02
+            assert code in czech["panel_sheet"]["withdrawn"], code
+            continue
         expected = overrides.get(code, {}).get("unit", candidate["unit_of_analysis"])
         assert shown[code] == units[expected], code
 

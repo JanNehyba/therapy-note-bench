@@ -114,9 +114,9 @@
     }
   },
   "protocol": {
-    "version": "2.28.0",
+    "version": "2.29.0",
     "recorded_date": "2026-10-14",
-    "supersedes": "2.27.0",
+    "supersedes": "2.28.0",
     "archived": [
       "1.0.0",
       "2.0.0",
@@ -146,7 +146,8 @@
       "2.24.0",
       "2.25.0",
       "2.26.0",
-      "2.27.0"
+      "2.27.0",
+      "2.28.0"
     ],
     "status": "protocol_amended_before_pilot_search_partially_executed",
     "pilot_status": "not_run",
@@ -159,8 +160,8 @@
       "lacking_evidence": 1,
       "not_measured": 6,
       "not_yet_operationalized": 19,
-      "out_of_scope": 5,
-      "proposed": 16
+      "out_of_scope": 4,
+      "proposed": 17
     },
     "by_unit_of_analysis": {
       "case_series": 1,
@@ -169,7 +170,7 @@
     },
     "with_a_rule_in_this_round": 12,
     "with_a_rule_written_for_a_later_round": 7,
-    "pilot_entries": 13,
+    "pilot_entries": 14,
     "purposes_declared": [
       "continuity",
       "supervision",

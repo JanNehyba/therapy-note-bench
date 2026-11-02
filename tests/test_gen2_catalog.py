@@ -104,7 +104,8 @@ def test_the_catalog_holds_what_the_review_proposed(catalog):
     # inductive half of the language layer.
     assert len(catalog["sources"]) == 44
     assert len(catalog["abstract_sources"]) == 6
-    assert len(catalog["pilot_proposal"]["entries"]) == 13
+    # Fourteen since 2026-11-02: P15 entered when K22 stopped being out of scope.
+    assert len(catalog["pilot_proposal"]["entries"]) == 14
     assert len(catalog["comparison"]) == 37
     assert catalog_mod.ids(catalog, "candidates") == [f"K{n:02d}" for n in range(1, 49)]
     assert catalog_mod.ids(catalog, "methods") == [f"ME{n:02d}" for n in range(1, 18)]
@@ -131,7 +132,13 @@ def test_every_candidate_carries_a_state_and_a_reason(catalog):
     assert states["K13"] == "awaiting_raters"
     assert states["K24"] == states["K25"] == "out_of_scope"
     assert states["K26"] == states["K27"] == "not_measured"
-    assert states["K20"] == states["K22"] == "out_of_scope"
+    assert states["K20"] == "out_of_scope"
+    # K22 left out_of_scope on 2026-11-02. The first rater said it could not be scored
+    # automatically and the catalog agreed with him; the investigator's answer was that
+    # therapists can edit a generated note and mark it finished, so the pair of versions
+    # can be captured after all. It is pilot item P15, a human-use outcome, and whether
+    # anybody edits is its stated risk rather than an assumption.
+    assert states["K22"] == "proposed"
     assert "measurement_failed" not in states.values()
     for c in catalog["candidates"]:
         assert c["state_note"], c["id"]
@@ -255,7 +262,8 @@ def test_nothing_is_measured_on_its_origin_alone(catalog):
     origin, decides what may be measured, and the validator says so."""
     full_text = {s["id"] for s in catalog["sources"]}
     proposed = [c for c in catalog["candidates"] if c["state"] == "proposed"]
-    assert len(proposed) == 16
+    # Seventeen since 2026-11-02, when K22 gained pilot item P15.
+    assert len(proposed) == 17
     for candidate in proposed:
         assert any(e["source"] in full_text for e in candidate["evidence"]), candidate["id"]
     assert {c["origin"] for c in proposed} > {"literature"}, "the pool is mixed by design"
@@ -390,7 +398,9 @@ def test_every_candidate_says_what_makes_an_answer_correct(catalog):
     counts: dict[str, int] = {}
     for c in measured:
         counts[c["decided_by"]] = counts.get(c["decided_by"], 0) + 1
-    assert counts == {"source": 10, "norm": 1, "rater": 3, "indicator": 2}
+    # rater went from three to four on 2026-11-02 with K22, which a rater decides
+    # by editing the note rather than by scoring it.
+    assert counts == {"source": 10, "norm": 1, "rater": 4, "indicator": 2}
     # An indicator may never be carried into the round as an ordinary measure.
     doctored = json.loads(json.dumps(catalog))
     entry = next(p for p in doctored["pilot_proposal"]["entries"] if p["id"] == "P13")
@@ -734,7 +744,9 @@ def test_the_operational_rules_are_bilingual_and_name_only_registry_records(
     without_rules = {e["entry"] for e in operational["not_operationalised_here"]}
     assert without_rules <= entries, "an entry without rules that is not an entry"
     assert without_rules == entries - set(covered)
-    assert without_rules == {f"P{i:02d}" for i in range(10, 15)}
+    # P10 to P15, with P09 absent because it was removed with K19 on 2026-10-05 and the
+    # number was not reused. P15 joined on 2026-11-02.
+    assert without_rules == {f"P{i:02d}" for i in range(10, 16)}
     for x in operational["measurements"]:
         assert x["construct_id"] in constructs and set(x["sources"]) <= evidence
         assert set(x["cs"]["anchors"]) == set(x["labels"])
@@ -783,7 +795,9 @@ def test_every_unmapped_entry_has_a_diagnostic(catalog, diagnostics):
         assert c["origin_reference"].startswith(("proposal:", "catalog:"))
         if c["origin_reference"].startswith("catalog:"):
             assert "placeholder" in c["note"]
-    assert diagnostics["not_mapped"]["pilot_entries_without_operational_rules"] == 5
+    # Six since 2026-11-02: P15 joined P10 and P11 as a human-use outcome, read from
+    # the pair of notes a therapist edited rather than computed from one note.
+    assert diagnostics["not_mapped"]["pilot_entries_without_operational_rules"] == 6
     assert diagnostics["operational"]["measurements"] == ["M06", "M07", "M08"]
 
 
