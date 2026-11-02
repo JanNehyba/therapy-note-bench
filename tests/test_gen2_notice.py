@@ -61,6 +61,39 @@ def test_the_notice_says_what_gen2_is_not():
     assert not re.search(r"(?<![\w-])\d", re.sub(r"Gen-2|Generation 2", "", flat))
 
 
+def test_the_protocol_does_not_call_itself_registered_while_it_is_not():
+    """Two keys of one file said the opposite of each other for nineteen days.
+
+    `registration.status` has read not_registered for as long as the block has
+    existed. `content_validity.status` opened with "registered before any rating
+    exists" from 2026-10-14 until 2026-11-02, and that is the sentence state.json
+    quotes as the whole answer about the panel, so the file built to be the one
+    place that says what has been run said the panel was registered somewhere.
+    Nothing failed: each key was read by different code and no test compared
+    them. The investigator read the word in a report and refused it.
+
+    The order of events is still worth something -- a rule written before the
+    answers cannot have been chosen after seeing them -- and it is worth nothing
+    to a reader who has only our word for the date. The protocol says that
+    itself, two keys from where it was being contradicted.
+
+    An actual registration must change this test, which is the point of pinning
+    it: the sentence and the block have to move together or neither moves.
+    """
+    protocol = json.loads((REPO / "research/gen2/protocol.json").read_text(encoding="utf-8"))
+    registration = protocol["registration"]
+    status = protocol["content_validity"]["status"]
+    assert registration["status"] == "not_registered"
+    assert registration["local_timestamp_is_registration"] is False
+    assert not re.match(r"\s*registered", status), "nothing is registered anywhere"
+    assert "not registered" in status, "and the quoted sentence says so first"
+
+    # state.json carries both now, so one of them cannot be quoted alone.
+    state = json.loads((REPO / "research/gen2/state.json").read_text(encoding="utf-8"))
+    assert state["panel"]["external_registration"] == registration
+    assert state["panel"]["registration_status_as_the_protocol_states_it"] == status
+
+
 def test_what_the_notice_says_about_people_matches_the_record():
     """Two claims about people, both read from the files that hold them.
 

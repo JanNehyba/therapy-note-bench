@@ -191,9 +191,17 @@ def panel_state() -> dict:
     it is quoted here from the protocol's own registration rather than declared,
     so there is one place to be wrong instead of two.
     """
-    content = load("research/gen2/protocol.json")["content_validity"]
+    protocol = load("research/gen2/protocol.json")
+    content = protocol["content_validity"]
     return {
         "raters": content["panel"]["raters"],
+        # Both, since the two contradicted each other for nineteen days. This
+        # file quoted the sentence below, which opened with the word
+        # "registered", while the block beside it said not_registered. The
+        # investigator read it here and refused the word. Quoting one of the two
+        # is how a reader of the file that answers what has been run was told the
+        # panel was registered somewhere.
+        "external_registration": protocol["registration"],
         "registration_status_as_the_protocol_states_it": content["status"],
         "retention_rule_declared_before_any_answer": content["retention_rule"][
             "declared_before_any_answer"
