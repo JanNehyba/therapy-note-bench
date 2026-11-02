@@ -104,8 +104,10 @@ def test_the_catalog_holds_what_the_review_proposed(catalog):
     # inductive half of the language layer.
     assert len(catalog["sources"]) == 44
     assert len(catalog["abstract_sources"]) == 6
-    # Fourteen since 2026-11-02: P15 entered when K22 stopped being out of scope.
-    assert len(catalog["pilot_proposal"]["entries"]) == 14
+    # Back to thirteen the same day: P15 entered when K22 left out_of_scope in the
+    # morning and was withdrawn with it in the evening, when the first rater read the
+    # round as a machine comparison and the investigator agreed.
+    assert len(catalog["pilot_proposal"]["entries"]) == 13
     assert len(catalog["comparison"]) == 37
     assert catalog_mod.ids(catalog, "candidates") == [f"K{n:02d}" for n in range(1, 49)]
     assert catalog_mod.ids(catalog, "methods") == [f"ME{n:02d}" for n in range(1, 18)]
@@ -129,16 +131,17 @@ def test_every_candidate_carries_a_state_and_a_reason(catalog):
     # K13 still waits for a reader the pilot has not got. K24 and K25 waited for
     # one too until decision D8 of 2026-09-16 put their purposes out of scope,
     # which is a different reason and has to read as one.
-    assert states["K13"] == "awaiting_raters"
+    # K13 left awaiting_raters on 2026-11-02: it was waiting for a reader the pilot does
+    # not have, and naming the reader as the professional who receives the note settles
+    # that. What is missing now is a rule, not a reader.
+    assert states["K13"] == "not_yet_operationalized"
     assert states["K24"] == states["K25"] == "out_of_scope"
     assert states["K26"] == states["K27"] == "not_measured"
     assert states["K20"] == "out_of_scope"
-    # K22 left out_of_scope on 2026-11-02. The first rater said it could not be scored
-    # automatically and the catalog agreed with him; the investigator's answer was that
-    # therapists can edit a generated note and mark it finished, so the pair of versions
-    # can be captured after all. It is pilot item P15, a human-use outcome, and whether
-    # anybody edits is its stated risk rather than an assumption.
-    assert states["K22"] == "proposed"
+    # K22 was briefly proposed on 2026-11-02 and is out of scope again the same day: the
+    # round is a machine comparison of models, and the extent of a therapist's edits is
+    # an event rather than a property of the note, so no judge model can stand in.
+    assert states["K22"] == "out_of_scope"
     assert "measurement_failed" not in states.values()
     for c in catalog["candidates"]:
         assert c["state_note"], c["id"]
@@ -262,8 +265,7 @@ def test_nothing_is_measured_on_its_origin_alone(catalog):
     origin, decides what may be measured, and the validator says so."""
     full_text = {s["id"] for s in catalog["sources"]}
     proposed = [c for c in catalog["candidates"] if c["state"] == "proposed"]
-    # Seventeen since 2026-11-02, when K22 gained pilot item P15.
-    assert len(proposed) == 17
+    assert len(proposed) == 16
     for candidate in proposed:
         assert any(e["source"] in full_text for e in candidate["evidence"]), candidate["id"]
     assert {c["origin"] for c in proposed} > {"literature"}, "the pool is mixed by design"
@@ -398,9 +400,7 @@ def test_every_candidate_says_what_makes_an_answer_correct(catalog):
     counts: dict[str, int] = {}
     for c in measured:
         counts[c["decided_by"]] = counts.get(c["decided_by"], 0) + 1
-    # rater went from three to four on 2026-11-02 with K22, which a rater decides
-    # by editing the note rather than by scoring it.
-    assert counts == {"source": 10, "norm": 1, "rater": 4, "indicator": 2}
+    assert counts == {"source": 10, "norm": 1, "rater": 3, "indicator": 2}
     # An indicator may never be carried into the round as an ordinary measure.
     doctored = json.loads(json.dumps(catalog))
     entry = next(p for p in doctored["pilot_proposal"]["entries"] if p["id"] == "P13")
@@ -696,6 +696,11 @@ def test_a_criterion_without_a_rule_now_has_one_written_and_not_yet_adopted(oper
         "K46",
         "K47",
         "K48",
+        # K13, which left awaiting_raters on 2026-11-02 when the reader was named
+        # as the professional who receives the note. It was exempt before by its
+        # state and is exempt now by name: the reader was the blocker, the rule
+        # has still to be written, and writing it costs the same budget.
+        "K13",
     }
     assert covered == without - accepted_later, (
         "every criterion without a rule, except the three accepted on 2026-10-14, "
@@ -744,9 +749,9 @@ def test_the_operational_rules_are_bilingual_and_name_only_registry_records(
     without_rules = {e["entry"] for e in operational["not_operationalised_here"]}
     assert without_rules <= entries, "an entry without rules that is not an entry"
     assert without_rules == entries - set(covered)
-    # P10 to P15, with P09 absent because it was removed with K19 on 2026-10-05 and the
-    # number was not reused. P15 joined on 2026-11-02.
-    assert without_rules == {f"P{i:02d}" for i in range(10, 16)}
+    # P10 to P14. P09 was removed with K19 on 2026-10-05 and its number was not reused;
+    # P15 came and went on 2026-11-02 with K22.
+    assert without_rules == {f"P{i:02d}" for i in range(10, 15)}
     for x in operational["measurements"]:
         assert x["construct_id"] in constructs and set(x["sources"]) <= evidence
         assert set(x["cs"]["anchors"]) == set(x["labels"])
@@ -795,9 +800,7 @@ def test_every_unmapped_entry_has_a_diagnostic(catalog, diagnostics):
         assert c["origin_reference"].startswith(("proposal:", "catalog:"))
         if c["origin_reference"].startswith("catalog:"):
             assert "placeholder" in c["note"]
-    # Six since 2026-11-02: P15 joined P10 and P11 as a human-use outcome, read from
-    # the pair of notes a therapist edited rather than computed from one note.
-    assert diagnostics["not_mapped"]["pilot_entries_without_operational_rules"] == 6
+    assert diagnostics["not_mapped"]["pilot_entries_without_operational_rules"] == 5
     assert diagnostics["operational"]["measurements"] == ["M06", "M07", "M08"]
 
 

@@ -43,15 +43,11 @@
       {
         "entry": "P14",
         "why": "derived from P01 under a length-controlled condition; defined with the pilot plan"
-      },
-      {
-        "entry": "P15",
-        "why": "human-use outcome read from the pair of notes a therapist edited, not a note measurement; entered 2026-11-02 and conditional on anybody editing"
       }
     ]
   },
   "not_mapped": {
-    "pilot_entries_without_operational_rules": 6,
+    "pilot_entries_without_operational_rules": 5,
     "methods": 17,
     "reviews": 0
   },
@@ -217,7 +213,7 @@
     },
     {
       "id": "K13",
-      "catalog_state": "awaiting_raters",
+      "catalog_state": "not_yet_operationalized",
       "catalog_origin": "prior_local",
       "origin": "prior_proposal",
       "origin_reference": "catalog:K13",
@@ -298,7 +294,7 @@
     },
     {
       "id": "K22",
-      "catalog_state": "proposed",
+      "catalog_state": "out_of_scope",
       "catalog_origin": "literature",
       "origin": "literature",
       "origin_reference": "catalog:K22",
@@ -631,13 +627,6 @@
       "measures": "K29",
       "method": "derived from P01 + control condition",
       "why_not_a_measurement": "derived from another entry; not an item a rater answers"
-    },
-    {
-      "id": "P15",
-      "record_kind": "human_use_outcome",
-      "measures": "K22",
-      "method": "the pair of notes, before and after the therapist's editing",
-      "why_not_a_measurement": "a task a person performs; the core has no human-task record type"
     }
   ],
   "methods": [

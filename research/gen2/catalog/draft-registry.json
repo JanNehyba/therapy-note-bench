@@ -2536,7 +2536,7 @@
     {
       "id": "K13",
       "name": "Comprehensibility for the given reader",
-      "definition": "The note is linguistically comprehensible to the person it is meant for. For a client that means a different language than for a colleague.",
+      "definition": "Whether the note is linguistically comprehensible to the professional who receives it: the team taking over care for a progress note, the author for a therapeutic note. Abbreviations, terms and references are either current in the profession or explained where they stand. The reader was named on 2026-11-02 at the first rater's objection that the definition said only 'the person it is meant for' and never who that is, and that a criterion this vague cannot be voted on: a panel asked about it answers that it needs defining and the vote has to be run again. Comprehensibility for a client is K24, narrowed to the safety and readability of the text for a client earlier the same day, so the two no longer share a question.",
       "families": [
         "F4"
       ],

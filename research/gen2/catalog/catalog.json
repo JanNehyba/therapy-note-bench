@@ -1633,7 +1633,7 @@
       "family": "F4",
       "kind": "construct",
       "label": "Comprehensibility for the given reader",
-      "definition": "The note is linguistically comprehensible to the person it is meant for. For a client that means a different language than for a colleague.",
+      "definition": "Whether the note is linguistically comprehensible to the professional who receives it: the team taking over care for a progress note, the author for a therapeutic note. Abbreviations, terms and references are either current in the profession or explained where they stand. The reader was named on 2026-11-02 at the first rater's objection that the definition said only 'the person it is meant for' and never who that is, and that a criterion this vague cannot be voted on: a panel asked about it answers that it needs defining and the vote has to be run again. Comprehensibility for a client is K24, narrowed to the safety and readability of the text for a client earlier the same day, so the two no longer share a question.",
       "origin": "prior_local",
       "origin_note": "Locally from PDSQI Comprehensible. The review shows it is a separate factor.",
       "evidence": [
@@ -1664,8 +1664,8 @@
       "error_consequence": "An incomprehensible client summary fails its only purpose.",
       "validation": "Factor support from S2 on a different population. No Czech readability verification.",
       "overlaps": "K12, K29.",
-      "state": "awaiting_raters",
-      "state_note": "Measurable only against a specific reader; the pilot has no client readers, and readability indices are a stand-in, not evidence.",
+      "state": "not_yet_operationalized",
+      "state_note": "Was awaiting_raters until 2026-11-02 because it was measurable only against a specific reader and the pilot has no client readers. Naming the reader as the professional who receives the note dissolves that: the pilot's human anchor is two Czech psychologists, who are that reader. What is still missing is a rule, not a reader, so the state is now the one for a defensible construct without an applicable definition.",
       "decided_by": "rater",
       "unit_of_analysis": "note"
     },
@@ -2112,8 +2112,8 @@
       "error_consequence": "Low visible error rate with a high rate of silent rewriting hides the real state.",
       "validation": "Not verified from the full text.",
       "overlaps": "K21.",
-      "state": "proposed",
-      "state_note": "Was out_of_scope until 2026-11-02, on the investigator's own objection that edits by a professional would not be available. The mechanism now exists: a therapist can change the generated note and mark it finished, so the pair of versions can be captured. Whether they will do it is unknown, and he said so: 'budeme mit to, ze terapeuti budou moci menit zapis (...) ale nevim, jestli to budou delat'. So the criterion is measurable only on the notes somebody actually edited. If nobody edits, the result is not a zero and not a full mark: it is reported as not measured, with the count of notes that were edited beside it. Entered as pilot item P15, a human-use outcome like P10 and P11.",
+      "state": "out_of_scope",
+      "state_note": "Out of scope again from 2026-11-02, the day it briefly was not. The investigator's own objection, recorded earlier, said professional edits would not be available; it was answered that morning by the fact that therapists can edit a generated note and mark it finished, and the criterion became pilot item P15. The first rater then read the round's purpose differently and the investigator agreed with him: this round is a machine comparison of models, run to decide what to deploy and what to collect therapist feedback on afterwards, so a measure taken from therapists' edits belongs to the round that has them. It is also the only criterion in the catalog that no judge model can stand in for even in principle, because it measures an event and not a property of the note: a model asked how much a therapist would have rewritten is answering a different question. P15 is withdrawn with it.",
       "decided_by": "rater",
       "unit_of_analysis": "note"
     },
@@ -3994,21 +3994,6 @@
         "saturation": "unknown",
         "saturation_source": "S19 Method vs S18 Results",
         "saturation_detail": "Nobody has ever reported density. Indirect evidence: S19 aligned length between sources and humans won on preservation of salient meaning too (d = 0.70) against the authors' own hypothesis; S18 did not align length and there the models came out as more comprehensive. The difference between the studies is exactly length."
-      },
-      {
-        "id": "P15",
-        "record_kind": "human_use_outcome",
-        "label": "Extent and kind of the edits a professional makes before signing the note off",
-        "measures": "K22",
-        "method": "the pair of notes, before and after the therapist's editing",
-        "unit": "edit",
-        "format": "typology of edits plus a count per type",
-        "why": "The most practical question in the set: does the draft save work. It also answers where therapists most often change things, which no measure computed from the note alone can. Entered on 2026-11-02 after the first rater pointed out that the pilot as designed could not score it.",
-        "human_input": "None asked for. A therapist edits the generated note in the ordinary course of work and marks it finished; both versions are kept and the edits are typed and counted from the pair, never judged by a model.",
-        "risk": "Participation is not guaranteed. The investigator built the mechanism and does not know whether therapists will use it, so the denominator is the notes somebody edited and not the notes that existed. An unedited note is not a note that needed no edits: it is a note nobody opened, and counting it as either would invent a measurement. If the edited set is too small the outcome is reported as not measured with that count beside it. The count alone is also misleading without the typology, which the catalog's measurement line says.",
-        "saturation": "unknown",
-        "saturation_source": "none; no source reports it",
-        "saturation_detail": "Nothing in the review reports how many edits a professional makes to a generated note, so there is no prior figure and no ceiling to compare against."
       }
     ],
     "applied_criteria": [

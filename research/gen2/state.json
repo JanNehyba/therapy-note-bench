@@ -156,12 +156,11 @@
   "catalog": {
     "candidates": 48,
     "by_state": {
-      "awaiting_raters": 1,
       "lacking_evidence": 1,
       "not_measured": 6,
-      "not_yet_operationalized": 19,
-      "out_of_scope": 4,
-      "proposed": 17
+      "not_yet_operationalized": 20,
+      "out_of_scope": 5,
+      "proposed": 16
     },
     "by_unit_of_analysis": {
       "case_series": 1,
@@ -170,7 +169,7 @@
     },
     "with_a_rule_in_this_round": 12,
     "with_a_rule_written_for_a_later_round": 7,
-    "pilot_entries": 14,
+    "pilot_entries": 13,
     "purposes_declared": [
       "continuity",
       "supervision",

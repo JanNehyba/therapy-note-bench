@@ -253,9 +253,13 @@ def test_the_sheet_has_one_row_per_candidate(catalog, czech, codes):
     # and K27 is judged over a model's output across clients. The catalog still
     # holds them, because a round with that data can measure them.
     withdrawn = set(czech["panel_sheet"]["withdrawn"])
-    assert withdrawn == {"K26", "K27"}
+    # K22 joined the two on the evening of 2026-11-02, when the first rater read the
+    # round as a machine comparison of models and the investigator agreed: the extent
+    # of a therapist's edits is an event, not a property of the note, so no judge
+    # model can stand in for it even in principle.
+    assert withdrawn == {"K22", "K26", "K27"}
     asked = [c for c in codes if c not in withdrawn]
-    assert len(items) == len(asked) == 46
+    assert len(items) == len(asked) == 45
     assert {row[0] for row in items} == set(asked)
     units = czech["vocabulary"]["unit_of_analysis"]
     # The column names the unit of the property, which for one candidate is not

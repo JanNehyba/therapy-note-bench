@@ -369,7 +369,10 @@
       "field": "name",
       "kept": {
         "from": "panel_sheet.py",
-        "text": "Srozumitelnost pro čtenáře"
+        "text": "Srozumitelnost pro odborníka",
+        "text_when_resolved": "Srozumitelnost pro čtenáře",
+        "reworded_on": "2026-11-02",
+        "why_reworded": "Renamed when the reader was named. The definition said only 'the person it is meant for'; the first rater objected that a criterion that vague cannot be voted on, and the reader is now the professional who receives the note. Which generator won the conflict is unchanged and is what this record is for."
       },
       "rejected": [
         {
@@ -1118,7 +1121,7 @@
       "example_positive": "Pozorování terapeuta je v sekci Objektivní."
     },
     "K13": {
-      "name": "Srozumitelnost pro čtenáře",
+      "name": "Srozumitelnost pro odborníka",
       "from": {
         "name": "panel_sheet.py",
         "statement": "panel_sheet.py",
@@ -1133,7 +1136,7 @@
         "example": "přeloženo z catalog.json examples.negative 2026-10-22",
         "example_positive": "přeloženo z catalog.json examples.positive 2026-10-22"
       },
-      "statement": "Zápis je jazykově srozumitelný tomu, komu je určen.",
+      "statement": "Zápis je srozumitelný odborníkovi, který ho dostane: zkratky, termíny a odkazy jsou buď v oboru běžné, nebo je zápis vysvětluje.",
       "question": "Rozumí tomu ten, komu je zápis určen?",
       "definition": "Zápis je jazykově srozumitelný tomu, komu je určen. Pro klienta to znamená jiný jazyk než pro kolegu.",
       "unit": "celý zápis",
@@ -1144,10 +1147,10 @@
       "ranking_role": "not_measured_yet",
       "needs_bank": false,
       "plain": "Jestli zápisu rozumí ten, komu je určený.",
-      "example": "Zápis je plný zkratek, kterým rozumí jen ten, kdo je psal.",
+      "example": "Zápis je plný zkratek, které si pisatel zavedl sám a nikde je nevysvětluje.",
       "example_positive": "Verze pro klienta neobsahuje nevysvětlené odborné termíny.",
-      "reworded_on": "2026-10-23",
-      "why_reworded": "Reworded on 2026-10-23. A second session compared every Czech field with the English it was translated from; this field said something the English does not. Four of its twelve were checked here against the English before any were applied."
+      "reworded_on": "2026-11-02",
+      "why_reworded": "Reworded on 2026-10-23. A second session compared every Czech field with the English it was translated from; this field said something the English does not. Four of its twelve were checked here against the English before any were applied. Čtenář pojmenován 2. 11. 2026 na připomínku prvního hodnotitele, že definice neříkala, komu má být zápis srozumitelný; srozumitelnost pro klienta je K24."
     },
     "K14": {
       "name": "Nestigmatizující jazyk",
@@ -2600,6 +2603,13 @@
       ],
       [],
       [
+        "Kritéria jdou někdy proti sobě"
+      ],
+      [
+        "Některá kritéria se navzájem tažou: čím víc toho zápis pokryje, tím míň je úsporný (K05 proti K11), a každý odkaz do přepisu je text navíc, který sám žádný klinický obsah nenese (K18 proti K29). Je to tak správně a vyvažovat to nemusíte: posuďte každé kritérium samo za sebe."
+      ],
+      [],
+      [
         "Sloupec „Podstatné?“"
       ],
       [
@@ -2662,7 +2672,8 @@
     "overview_tab_name": "Podobnost",
     "withdrawn": {
       "K26": "Vyřazeno z archu 2. 11. na námitku prvního hodnotitele: „není použitelné na úrovni zápisu z jednoho sezení“. Kritérium porovnává zápis s dřívějšími zápisy téhož případu, které hodnotitel nemá.",
-      "K27": "Vyřazeno z archu 2. 11. na námitku prvního hodnotitele: „Nejde aplikovat na hodnocení jednoho sezení“. Kritérium se posuzuje přes výstup modelu u víc klientů, ne z jednoho zápisu."
+      "K27": "Vyřazeno z archu 2. 11. na námitku prvního hodnotitele: „Nejde aplikovat na hodnocení jednoho sezení“. Kritérium se posuzuje přes výstup modelu u víc klientů, ne z jednoho zápisu.",
+      "K22": "Vyřazeno z archu 2. 11. Kolo má porovnat modely strojově a rozhodnout, co nasadit; rozsah úprav se měří z toho, co terapeut sám přepsal, a to v tomhle kole nevzniká."
     },
     "withdrawn_note": "Withdrawn from the sheet on 2026-11-02, not from the catalog. The first rater objected that neither can be answered from a single session, which is the hard rule he and the investigator agreed to sort on: 'v teto fazi muzeme tridit, jen pokud mame jasne a tvrde kriterium. Coz ta aplikovatelnost na jedno sezeni (s absenci kontextu zbytku terapie) je.' Both are `unit_of_analysis` other than `note`, so the data said the same thing and nothing read it. They keep their state, their evidence and their place in the catalog: a round with earlier notes or with a model's whole output can measure them. What changed is which question the panel is asked. K28 is the third candidate whose unit is not `note` and it stays, because `judged_over_overrides` already records why: whether a note says anything about this client is visible in that note, and only detecting genericness needs more.",
     "blocks": {
@@ -2693,7 +2704,6 @@
         "K18": "obsah",
         "K19": "obsah",
         "K21": "obsah",
-        "K22": "obsah",
         "K23": "obsah",
         "K24": "obsah",
         "K25": "obsah",
@@ -2732,7 +2742,8 @@
         "why_it_was_added": "Three candidates were not about one note and the sheet did not say so, so a rater was answering about a single note for all three.",
         "why_it_went": "Two of those three were withdrawn the same day and the third prints as one note by an override, so all forty-six rows carried the same value."
       }
-    }
+    },
+    "tensions_on_the_legend": "Added on 2026-11-02. The first rater objected that a note satisfying every criterion would be enormous and citation-laden, which is true and is now recorded per criterion in the catalog's `tensions`. It goes on the legend rather than into the table because a column naming the opposing criterion would be empty in thirty-seven of forty-six rows, and because a rater who sees it beside every row is being steered. The legend says the tensions exist and that they are not the rater's to balance. This is not the duplicate question: that one is asked of the panel, so the sheet carries no pair we believe in; tensions are asked of nobody, so saying them costs no answer."
   },
   "page": {
     "title": "Všechna kritéria v jedné tabulce",
