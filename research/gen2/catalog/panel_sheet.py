@@ -195,23 +195,12 @@ def rows(czech: dict, codes: list[str], catalog: dict, purpose: str = None) -> l
     if purpose not in purposes:
         raise SystemExit(f"unknown purpose {purpose!r}")
     out = [list(sheet["header"])]
-    # What the property is judged over. Thirty-six of the thirty-nine are about
-    # one note, one is about several sessions with a client and two about a model
-    # across clients, and until 2026-10-21 the sheet did not say so -- so for
-    # those three a rater was answering a question about a single note that
-    # nobody had asked. The Czech label lives in czech.json like every other
-    # word on the sheet; the catalog holds which label applies.
-    units = czech["vocabulary"]["unit_of_analysis"]
-    # What the column tells a rater is what the property is about, which is not
-    # always the unit the measurement is computed over. K28 is the case: whether
-    # a note says anything specific about this client is a property of that one
-    # note, and only detecting genericness needs a system's whole output. The
-    # catalog keeps the measurement unit; the override is named and reasoned.
-    overrides = sheet.get("judged_over_overrides", {})
-    judged_over = {
-        c["id"]: units[overrides.get(c["id"], {}).get("unit", c["unit_of_analysis"])]
-        for c in catalog["candidates"]
-    }
+    # The column that said what the property is judged over was removed on
+    # 2026-11-02: two of the three candidates it existed for left the sheet and
+    # the third prints as one note by an override, so all forty-six rows carried
+    # the same value. `header_note` and `removed_columns` in czech.json keep why,
+    # and the vocabulary and the override stay there because they still say what
+    # each measurement is computed over.
     # Two blocks since 2026-11-02, content first, language and form second. The
     # first rater asked for the split and the cut is what he needs in front of
     # him to answer: content needs the transcript, language needs the note. The
@@ -226,7 +215,7 @@ def rows(czech: dict, codes: list[str], catalog: dict, purpose: str = None) -> l
         raise SystemExit(f"no block for {' '.join(missing)}")
     for block in blocks["order"]:
         out.append([])
-        out.append([blocks["names"][block], "", "", "", "", "", ""])
+        out.append([blocks["names"][block]] + [""] * (len(sheet["header"]) - 1))
         for code in [c for c in asked if blocks["of"][c] == block]:
             entry = czech["candidates"][code]
             # One example, and it is the failing one. A pair of them -- this way,
@@ -238,9 +227,7 @@ def rows(czech: dict, codes: list[str], catalog: dict, purpose: str = None) -> l
         # nothing but failures makes every property look like a live problem,
         # which can only push an answer up, and the protocol says so.
             example = entry["example"]
-            out.append(
-                [code, entry["name"], entry["statement"], example, judged_over[code], "", ""]
-            )
+            out.append([code, entry["name"], entry["statement"], example, "", ""])
     # Nothing follows the last candidate. Three open questions stood here with
     # blank rows under each until 2026-10-23, and on a phone the tab stopped
     # looking like a table twenty rows before it ended. Two of them are about a
@@ -257,10 +244,11 @@ def rows(czech: dict, codes: list[str], catalog: dict, purpose: str = None) -> l
         raise SystemExit("the rating tab is the table; the tail is a heading and one line")
     if sheet["tail"]:
         out.append([])
+        width = len(sheet["header"])
         for line in sheet["tail"]:
-            out.append([line[0], "", "", "", "", "", ""])
+            out.append([line[0]] + [""] * (width - 1))
         for _ in range(TAIL_BLANKS):
-            out.append(["", "", "", "", "", "", ""])
+            out.append([""] * width)
     return out
 
 

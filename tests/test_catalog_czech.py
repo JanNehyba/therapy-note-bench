@@ -266,7 +266,7 @@ def test_the_sheet_has_one_row_per_candidate(catalog, czech, codes):
         c["id"]: units[overrides.get(c["id"], {}).get("unit", c["unit_of_analysis"])]
         for c in catalog["candidates"]
     }
-    for code, name, statement, example, over, *answers in items:
+    for code, name, statement, example, *answers in items:
         assert name == czech["candidates"][code]["name"]
         assert statement == czech["candidates"][code]["statement"]
         # One example, and the failing one. A pair of them -- this way, not
@@ -277,11 +277,6 @@ def test_the_sheet_has_one_row_per_candidate(catalog, czech, codes):
         # language.
         entry = czech["candidates"][code]
         assert example == entry["example"], code
-        # What the property is judged over. The sheet did not say until
-        # 2026-10-21, and three of the thirty-nine are not about one note at
-        # all, so for those three the rater was answering about a single note,
-        # which is a question nobody had asked.
-        assert over == judged[code], code
         # Two cells to fill: the relevance answer and an optional note. The
         # harm question was a third until 2026-10-22, when it moved under the
         # table: thirty-nine cells of which thirty-eight stay empty is a lot of
@@ -391,7 +386,10 @@ def test_the_rating_tab_is_the_table_and_the_questions_are_on_the_legend(catalog
     sheet = czech["panel_sheet"]
     table = panel_sheet.rows(czech, codes, catalog)
     header = sheet["header"]
-    assert len(header) == 7, "code, name, statement, example, unit, answer, note"
+    # Six since 2026-11-02, when the unit column went: every remaining row carried
+    # the same value, because two of the three candidates it existed for left the
+    # sheet and the third prints as one note by an override.
+    assert len(header) == 6, "code, name, statement, example, answer, note"
     assert table[0] == list(header)
     # Two blocks since 2026-11-02, at the first rater's request to separate the
     # formal criteria from the ones about content. Each block opens with a blank
@@ -446,7 +444,7 @@ def test_the_rating_tab_is_the_table_and_the_questions_are_on_the_legend(catalog
     # flag was weakened to match, so that rule reads prose.
     assert header[0].lower() in asked.lower()
     # Both row-attached questions name the column their answer goes in.
-    assert sum(header[6].lower() in line.lower() for line in legend) >= 2
+    assert sum(header[5].lower() in line.lower() for line in legend) >= 2
     retired = [
         record
         for record in sheet["superseded_instructions"]
@@ -466,37 +464,48 @@ def test_the_rating_tab_is_the_table_and_the_questions_are_on_the_legend(catalog
         assert record["text"] not in everything
 
 
-def test_the_column_says_what_the_property_is_about_not_what_measures_it(catalog, czech, codes):
-    """K28 told a rater its property was about a model across clients.
+def test_the_unit_column_is_gone_and_what_it_recorded_is_not(catalog, czech, codes):
+    """The column that said what a property is judged over left on 2026-11-02.
 
-    Whether a note says anything specific about this client is a property of
-    that one note. Only detecting genericness needs a system's whole output,
-    because it is found by comparing a model's notes with each other, and
-    `catalog.unit_of_analysis` records that measurement unit. The column is for
-    the rater, so it names the property's unit; where the two differ the
-    override says which candidate, which unit and why, and nothing else moves.
+    It was added on 2026-10-21 for a real fault: three candidates were not about
+    one note and the sheet did not say so, so for those three a rater was
+    answering a question nobody had asked. Two of the three were withdrawn from
+    the sheet on 2026-11-02, and the third, K28, printed as one note through an
+    override because that is what a rater judges. Every remaining row then
+    carried the same five words, and a column with one value in forty-six rows
+    separates nothing.
+
+    What the column reported must not leave with it. `unit_of_analysis` still
+    says what each measurement is computed over, the override still says where
+    that differs from what a rater judges, and both are facts about the
+    measurement rather than about the sheet.
     """
     sheet = czech["panel_sheet"]
-    overrides = sheet["judged_over_overrides"]
     units = czech["vocabulary"]["unit_of_analysis"]
     by_id = {c["id"]: c for c in catalog["candidates"]}
+
+    # Gone from the sheet, with the reason kept where a rebuild will find it.
+    removed = sheet["removed_columns"]
+    assert len(removed) == 1
+    label, record = next(iter(removed.items()))
+    assert label not in sheet["header"]
+    assert record["on"] == "2026-11-02"
+    assert len(record["why_it_was_added"].split()) >= 15
+    assert len(record["why_it_went"].split()) >= 10
+    table = panel_sheet.rows(czech, codes, catalog)
+    assert all(label not in row for row in table if row)
+    assert all(units[u] not in row for row in table if row for u in units)
+
+    # And kept in the data, because the measurement unit is still a fact.
+    overrides = sheet["judged_over_overrides"]
     assert overrides
     for code, override in overrides.items():
         assert code in by_id
         assert override["unit"] in units
-        # An override that agrees with the catalog is not an override; it is a
-        # way to make the column stop tracking anything.
+        # An override that agrees with the catalog is not an override.
         assert override["unit"] != by_id[code]["unit_of_analysis"], code
         assert len(override["why"].split()) >= 15, code
-
-    table = panel_sheet.rows(czech, codes, catalog)
-    shown = {row[0]: row[4] for row in table if row and row[0] in set(codes)}
-    for code, candidate in by_id.items():
-        if code not in shown:  # withdrawn from the sheet on 2026-11-02
-            assert code in czech["panel_sheet"]["withdrawn"], code
-            continue
-        expected = overrides.get(code, {}).get("unit", candidate["unit_of_analysis"])
-        assert shown[code] == units[expected], code
+    assert {c["unit_of_analysis"] for c in catalog["candidates"]} == set(units)
 
 
 def test_the_note_type_is_said_once_and_on_the_legend(catalog, czech, codes):

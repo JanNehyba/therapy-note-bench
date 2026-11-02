@@ -46,6 +46,9 @@ META = (
     "pilot_record_kinds",
     "candidate_states",
     "families_policy",
+    # Pairs that pull against each other, added 2026-11-02 after the first
+    # rater asked how a note could satisfy every criterion at once.
+    "tensions_policy",
     "method",
     "decision_basis",
     "units_of_analysis",

@@ -2135,7 +2135,6 @@
       "Kritérium",
       "Jednou větou",
       "Příklad chyby",
-      "Čeho se to týká",
       "Podstatné?",
       "Poznámka"
     ],
@@ -2724,7 +2723,16 @@
         "K48": "jazyk"
       }
     },
-    "blocks_note": "Two blocks since 2026-11-02, at the first rater's request: 'mas nejaky duvod, proc jsi zamichal formalni (jazykova) a obsahova kriteria? Mne by se to asi lip hodnotilo, kdyby to bylo oddelene.' The cut is what a rater needs in front of them to answer. Content needs the transcript or a clinical judgement; language and form need the note and, for K20, the task. It is close to family F4, which the catalog has carried from the start, and differs from it in five places, each decided rather than left on the fence: economy (K11), information density (K29) and redundancy (K31) are about content, because judging them means knowing what the session held; professional terminology (K34) is content too, because its definition forbids a term without support in the session; and compliance with the task's format (K20) is purely formal although F4 does not hold it. The order inside a block is unchanged, because it comes from seed 20261007 and the protocol does not redraw it."
+    "blocks_note": "Two blocks since 2026-11-02, at the first rater's request: 'mas nejaky duvod, proc jsi zamichal formalni (jazykova) a obsahova kriteria? Mne by se to asi lip hodnotilo, kdyby to bylo oddelene.' The cut is what a rater needs in front of them to answer. Content needs the transcript or a clinical judgement; language and form need the note and, for K20, the task. It is close to family F4, which the catalog has carried from the start, and differs from it in five places, each decided rather than left on the fence: economy (K11), information density (K29) and redundancy (K31) are about content, because judging them means knowing what the session held; professional terminology (K34) is content too, because its definition forbids a term without support in the session; and compliance with the task's format (K20) is purely formal although F4 does not hold it. The order inside a block is unchanged, because it comes from seed 20261007 and the protocol does not redraw it.",
+    "header_note": "Six columns since 2026-11-02. The fifth used to say what the property is judged over and it was added on 2026-10-21 for a good reason: three candidates were not about one note and the sheet did not say so, so for those three a rater was answering a question nobody had asked. Two of the three left the sheet on 2026-11-02 at the first rater's objection that they cannot be answered from one session, and the third, K28, prints as one note through judged_over_overrides because that is what a rater judges. Every remaining row therefore said the same five words, and a column with one value in forty-six rows is a column that separates nothing. The vocabulary and the override stay in the data: they still say what each measurement is computed over, which is a fact about the measurement and not about what the sheet asks.",
+    "removed_columns": {
+      "Čeho se to týká": {
+        "on": "2026-11-02",
+        "lived": "2026-10-21 to 2026-11-02",
+        "why_it_was_added": "Three candidates were not about one note and the sheet did not say so, so a rater was answering about a single note for all three.",
+        "why_it_went": "Two of those three were withdrawn the same day and the third prints as one note by an override, so all forty-six rows carried the same value."
+      }
+    }
   },
   "page": {
     "title": "Všechna kritéria v jedné tabulce",

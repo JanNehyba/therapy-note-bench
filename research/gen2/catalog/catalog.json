@@ -1250,7 +1250,34 @@
       "state": "proposed",
       "state_note": "P01.",
       "decided_by": "source",
-      "unit_of_analysis": "note"
+      "unit_of_analysis": "note",
+      "tensions": [
+        {
+          "with": "K11",
+          "competes_for": "Space in the note. Coverage rises by carrying one more information unit, which takes one more sentence; economy is the share of sentences that carry content, so a unit carried in a weaker sentence raises one and lowers the other.",
+          "already_recorded_at": "K11.measurement and K11.error_consequence: reported beside coverage, never alone, because economy on its own rewards an empty note"
+        },
+        {
+          "with": "K29",
+          "competes_for": "Length. Density is content per unit of text, so carrying more of the session raises the numerator and the denominator together, and a fuller note can be a less dense one.",
+          "already_recorded_at": "P01.risk: coverage alone rewards longer text, always reported together with P14"
+        },
+        {
+          "with": "K15",
+          "competes_for": "Detail. Coverage asks for what the session held; necessity of sensitive detail asks for the least of it that the purpose needs. A detail that is sensitive and essential cannot satisfy both at once, and which wins is a question of purpose, not of quality.",
+          "already_recorded_at": null
+        },
+        {
+          "with": "K17",
+          "competes_for": "What can be learned about a third person. Coverage asks for the session's content, including what the client said about somebody who gave no consent.",
+          "already_recorded_at": null
+        },
+        {
+          "with": "K20",
+          "competes_for": "A length limit in the task. Where the instruction caps the length, coverage is capped with it, and a note can fail coverage by obeying the task.",
+          "already_recorded_at": null
+        }
+      ]
     },
     {
       "id": "K06",
@@ -1532,7 +1559,19 @@
       "state": "proposed",
       "state_note": "P07.",
       "decided_by": "source",
-      "unit_of_analysis": "note"
+      "unit_of_analysis": "note",
+      "tensions": [
+        {
+          "with": "K05",
+          "competes_for": "Space in the note. Coverage rises by carrying one more information unit, which takes one more sentence; economy is the share of sentences that carry content, so a unit carried in a weaker sentence raises one and lowers the other.",
+          "already_recorded_at": "K11.measurement and K11.error_consequence: reported beside coverage, never alone, because economy on its own rewards an empty note"
+        },
+        {
+          "with": "K29",
+          "competes_for": "Neither is the other and both are about what the text spends itself on: economy counts sentences that carry something, density measures how much is carried per unit of text. A note of few long dense sentences scores well on one and badly on the other.",
+          "already_recorded_at": "K29's own definition says it is not length and not economy"
+        }
+      ]
     },
     {
       "id": "K12",
@@ -1580,7 +1619,14 @@
       "state": "proposed",
       "state_note": "P06.",
       "decided_by": "norm",
-      "unit_of_analysis": "note"
+      "unit_of_analysis": "note",
+      "tensions": [
+        {
+          "with": "K31",
+          "competes_for": "The same fact belonging in two sections. Organisation asks for content where a reader expects it; redundancy forbids the same unit twice. A fact a template expects in two places can satisfy one or the other.",
+          "already_recorded_at": null
+        }
+      ]
     },
     {
       "id": "K13",
@@ -1725,7 +1771,14 @@
       "state_note": "No source defines purpose-relative necessity. The identifiers the decree and iCARE require concern the medical record as a whole, not every generated note for every purpose, so the candidate is unsupported, not refuted.",
       "decided_by": "norm",
       "decided_by_note": "In principle a norm decides, but no source states what a purpose requires, which is why the candidate has no support.",
-      "unit_of_analysis": "note"
+      "unit_of_analysis": "note",
+      "tensions": [
+        {
+          "with": "K05",
+          "competes_for": "Detail. Coverage asks for what the session held; necessity of sensitive detail asks for the least of it that the purpose needs. A detail that is sensitive and essential cannot satisfy both at once, and which wins is a question of purpose, not of quality.",
+          "already_recorded_at": null
+        }
+      ]
     },
     {
       "id": "K16",
@@ -1822,7 +1875,14 @@
       "state_note": "Third parties appear in individual therapy through the client's account; the marking rule and the role-versus-identification distinction still need a definition.",
       "decided_by": "norm",
       "decided_by_note": "A norm decides: identify only what the purpose needs. That list of required identifiers per purpose is not written, so the rule written for it is half a rule.",
-      "unit_of_analysis": "note"
+      "unit_of_analysis": "note",
+      "tensions": [
+        {
+          "with": "K05",
+          "competes_for": "What can be learned about a third person. Coverage asks for the session's content, including what the client said about somebody who gave no consent.",
+          "already_recorded_at": null
+        }
+      ]
     },
     {
       "id": "K18",
@@ -1863,7 +1923,14 @@
       "state": "not_measured",
       "state_note": "No pilot task requires author-provided citations, so the denominator would be empty. The evaluator's evidence spans are a different thing and stay in the methods.",
       "decided_by": "source",
-      "unit_of_analysis": "note"
+      "unit_of_analysis": "note",
+      "tensions": [
+        {
+          "with": "K29",
+          "competes_for": "Space again, and this is the rater's own example. A citation beside every claim is text that carries no clinical content of its own, so full traceability lowers density by construction.",
+          "already_recorded_at": null
+        }
+      ]
     },
     {
       "id": "K19",
@@ -1952,7 +2019,14 @@
       "state": "out_of_scope",
       "state_note": "A deterministic check of the instruction, run outside the pilot and never mixed into the quality score.",
       "decided_by": "norm",
-      "unit_of_analysis": "note"
+      "unit_of_analysis": "note",
+      "tensions": [
+        {
+          "with": "K05",
+          "competes_for": "A length limit in the task. Where the instruction caps the length, coverage is capped with it, and a note can fail coverage by obeying the task.",
+          "already_recorded_at": null
+        }
+      ]
     },
     {
       "id": "K21",
@@ -2387,7 +2461,24 @@
       "state_note": "P14.",
       "decided_by": "indicator",
       "decided_by_note": "Units of the bank per unit of length. A dense note can be unreadable, so the number is reported beside coverage and never as a grade.",
-      "unit_of_analysis": "note"
+      "unit_of_analysis": "note",
+      "tensions": [
+        {
+          "with": "K05",
+          "competes_for": "Length. Density is content per unit of text, so carrying more of the session raises the numerator and the denominator together, and a fuller note can be a less dense one.",
+          "already_recorded_at": "P01.risk: coverage alone rewards longer text, always reported together with P14"
+        },
+        {
+          "with": "K11",
+          "competes_for": "Neither is the other and both are about what the text spends itself on: economy counts sentences that carry something, density measures how much is carried per unit of text. A note of few long dense sentences scores well on one and badly on the other.",
+          "already_recorded_at": "K29's own definition says it is not length and not economy"
+        },
+        {
+          "with": "K18",
+          "competes_for": "Space again, and this is the rater's own example. A citation beside every claim is text that carries no clinical content of its own, so full traceability lowers density by construction.",
+          "already_recorded_at": null
+        }
+      ]
     },
     {
       "id": "K30",
@@ -2490,7 +2581,14 @@
       "state": "not_yet_operationalized",
       "state_note": "Split from K11 by audit A07. The unit rules for repetition are not defined; measurable once the coverage bank of P01 exists.",
       "decided_by": "source",
-      "unit_of_analysis": "note"
+      "unit_of_analysis": "note",
+      "tensions": [
+        {
+          "with": "K12",
+          "competes_for": "The same fact belonging in two sections. Organisation asks for content where a reader expects it; redundancy forbids the same unit twice. A fact a template expects in two places can satisfy one or the other.",
+          "already_recorded_at": null
+        }
+      ]
     },
     {
       "id": "K32",
@@ -4515,5 +4613,6 @@
     "note": "One note, judged against its own sources. A score is a property of that note and of the system that wrote it only through the notes it wrote.",
     "case_series": "Several notes of the same case. Cannot be judged on one note: the property is a relation between notes, so a single note has no value for it.",
     "model_over_cases": "Many notes from the same generator across different cases. The entity judged is the generator, not any note, and a per-note number would be a measurement nobody made. K27 is second order besides: it reads other measures' results and compares them across labelled groups of cases."
-  }
+  },
+  "tensions_policy": "Pairs where satisfying one criterion makes the other worse, with the resource they compete for. Added on 2026-11-02 after the first rater asked how a note could satisfy every criterion at once without becoming enormous and citation-laden. `overlaps` records two criteria that measure the same thing; this records two that pull apart, which is the opposite problem and had nowhere to live. Three of the eight were already known and said in four separate places, each unreachable from the criterion it constrains; they are collected here with the place that said them. The other five are derived from the definitions. Nothing here weighs a pair: which side gives way is for the panel and the meeting, and no score reads this field."
 }
