@@ -688,6 +688,48 @@ def test_the_order_is_the_recorded_seed_and_does_not_move(codes):
     assert panel_sheet.order(codes, seed=1) != panel_sheet.order(codes)
 
 
+def test_both_tabs_print_one_order(czech, codes, catalog):
+    """The Podobnost tab prints the rating tab's order, as D34 registered.
+
+    It stopped doing so on 2026-11-02 and nothing said a word. The rating tab
+    was cut into two blocks at the first rater's request and the order was
+    computed in two places; only the rating tab's copy was cut. So the tab that
+    asks which two criteria are the same thing listed forty-five criteria in a
+    sequence the rater had not just read, and the two files could not be told
+    apart by reading either one: each was internally consistent. It reached all
+    four workbooks and sat there for a day.
+
+    What this pins is not the order itself -- the test above pins that -- but
+    that one sequence feeds both tabs. A rater hunting for a duplicate in an
+    order the previous tab did not use is being asked a harder question than
+    the one the protocol registered.
+    """
+    sequence = panel_sheet.asked(czech, codes)
+    withdrawn = set(czech["panel_sheet"].get("withdrawn", {}))
+    assert sorted(sequence) == sorted(set(codes) - withdrawn)
+
+    rating = [
+        row[0]
+        for row in panel_sheet.rows(czech, codes, catalog)
+        if row and re.fullmatch(r"K[0-9][0-9]", row[0])
+    ]
+    overview = [
+        row[0]
+        for row in panel_sheet.overview(czech, codes)
+        if row and re.fullmatch(r"K[0-9][0-9]", row[0])
+    ]
+    assert rating == sequence
+    assert overview == sequence
+    assert overview == rating
+
+    # And the blocks are whole: the second block never starts before the first
+    # has ended, on either tab. A sequence that interleaved them would pass the
+    # equality above and still print a list no block heading describes.
+    blocks = czech["panel_sheet"]["blocks"]
+    seen = [blocks["of"][code] for code in sequence]
+    assert [b for i, b in enumerate(seen) if i == 0 or b != seen[i - 1]] == blocks["order"]
+
+
 def test_every_rater_gets_their_own_file_for_each_purpose(tmp_path, monkeypatch):
     """One file per rater and note type, and no name from this machine in it.
 

@@ -139,6 +139,33 @@ def order(codes: list[str], seed: int = SEED) -> list[str]:
     return shuffled
 
 
+def asked(czech: dict, codes: list[str]) -> list[str]:
+    """Every code the sheet asks about, in the order both tabs print it.
+
+    One function, because two of them had drifted. D34 registered that the
+    Podobnost tab prints the rating tab's order, and on 2026-11-02 the rating
+    tab was cut into two blocks while this order was computed in two places.
+    Only one of them was cut, so the tab that asks which two criteria are the
+    same thing listed them in a different order from the tab the rater had
+    just read. Neither file could show it: each was consistent with itself,
+    and the four workbooks carried the divergence for a day.
+
+    The order is the seed's shuffle cut into the blocks, content first. `rows`
+    prints a heading before each block and `overview` prints this sequence
+    flat, which is what "no grouping and no suggestion" means after the split:
+    the grouping is the rating tab's, and this tab follows it rather than
+    inventing a second one.
+    """
+    sheet = czech["panel_sheet"]
+    blocks = sheet["blocks"]
+    withdrawn = set(sheet.get("withdrawn", {}))
+    shuffled = [code for code in order(codes) if code not in withdrawn]
+    missing = [code for code in shuffled if code not in blocks["of"]]
+    if missing:
+        raise SystemExit(f"no block for {' '.join(missing)}")
+    return [c for b in blocks["order"] for c in shuffled if blocks["of"][c] == b]
+
+
 def legend(czech: dict, codes: list[str]) -> list[list[str]]:
     """The tab a rater reads while answering, and the only place the method goes.
 
@@ -208,15 +235,11 @@ def rows(czech: dict, codes: list[str], catalog: dict, purpose: str = None) -> l
     # the one list in two. `blocks_note` in czech.json records the five places
     # where the cut differs from family F4 and why each of them was decided.
     blocks = sheet["blocks"]
-    withdrawn = set(sheet.get("withdrawn", {}))
-    asked = [code for code in order(codes) if code not in withdrawn]
-    missing = [code for code in asked if code not in blocks["of"]]
-    if missing:
-        raise SystemExit(f"no block for {' '.join(missing)}")
+    sequence = asked(czech, codes)
     for block in blocks["order"]:
         out.append([])
         out.append([blocks["names"][block]] + [""] * (len(sheet["header"]) - 1))
-        for code in [c for c in asked if blocks["of"][c] == block]:
+        for code in [c for c in sequence if blocks["of"][c] == block]:
             entry = czech["candidates"][code]
             # One example, and it is the failing one. A pair of them -- this way,
         # not that way -- was two cells of reading for every criterion and the
@@ -261,21 +284,23 @@ def overview(czech: dict, codes: list[str]) -> list[list[str]]:
     investigator's own proposal was to print our candidate pairs beside them,
     which would have asked the panel to agree with us rather than to answer.
 
-    So this carries no grouping and no suggestion: the same order as the rating
-    tab, the code, the name, the one sentence, and two empty columns, one for
-    the other code and one for what makes the pair alike. The second one arrived
-    on 2026-10-26: the reason had been going into the rating tab's note column,
-    which split one answer across two tabs and put half of it in a column meant
-    for something else. The order is
-    deliberate. Sorting by code would put the nine criteria of the language layer
-    together, because they were added together, and that grouping is a claim.
+    So this prints no pair and no suggestion: the rating tab's order, the code,
+    the name, the one sentence, and two empty columns, one for the other code
+    and one for what makes the pair alike. The second one arrived on 2026-10-26:
+    the reason had been going into the rating tab's note column, which split one
+    answer across two tabs and put half of it in a column meant for something
+    else.
+
+    The order comes from `asked`, which is where the rating tab's comes from too,
+    so a rater meets the criteria here in the sequence they have just read.
+    Sorting by code would stand the nine criteria of the language layer side by
+    side because they were added together, and that is a claim nobody made. The
+    blocks are a claim as well, but one the first rater asked for and one the
+    rating tab already makes on the screen before this one.
     """
     sheet = czech["panel_sheet"]
     out = [[sheet["overview_intro"]], [], list(sheet["overview_header"])]
-    withdrawn = set(sheet.get("withdrawn", {}))
-    for code in order(codes):
-        if code in withdrawn:
-            continue
+    for code in asked(czech, codes):
         entry = czech["candidates"][code]
         out.append([code, entry["name"], entry["statement"], "", ""])
     # The question about what the list is missing sits under the list. It was on
