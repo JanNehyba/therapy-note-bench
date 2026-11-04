@@ -644,5 +644,156 @@
         "why_now": "The investigator asked for it to be written. A criterion with no external standard is not unwritable: it is a rater verdict, which this catalog already has three of. What it costs is that agreement between raters is its only evidence of validity, and the rule says so in both languages rather than hiding it."
       }
     ]
+  },
+  "rules_written_with_a_proxy_not_adopted": {
+    "date": "2026-11-02",
+    "why_here": "The block beside this one requires `why_no_proxy` of every item: an account of why no automatic stand-in exists. These criteria have one, so that field could only be filled with a falsehood. This block asks the opposite question of each rule -- what the proxy computes and what it cannot decide -- and `what_it_cannot_decide` is what earns it: K47's own example on the panel sheet is the half a word list cannot find.",
+    "why_the_rules_exist_now": "The reason the language layer had no rules was the human annotation budget, 120 units and 30 repeats inside 8 to 12 hours, which writing and then adopting one spends. The first rater proposed assembling the round from criteria a judge model can score, and for a judge that budget is compute. The reason stopped holding; the rules are written.",
+    "status": "proposed by the assistant; nothing here is executable and no candidate's state changes until an entry is added to the pilot proposal. The core allows two deterministic check names, word_limit and required_headings, and none of these three is among them: `proxy.check_name` names what would implement each and `implemented` is false.",
+    "items": [
+      {
+        "id": "M16",
+        "construct_id": "K40",
+        "candidate_state_now": "not_yet_operationalized",
+        "definition": "A deterministic check over the note's text alone. The note passes when its last non-empty line closes a sentence and no section heading stands with nothing under it. It fails when the text stops inside a sentence or a word, or when a heading is the last thing in the note. What it never reads is the provider's finish_reason: the harness already treats a truncated answer as a failure on both sides, and that is a fact about the call. A note the API returns as complete can still stop mid-sentence because the model stopped writing, and a note cut off by a token limit is a different finding with the same symptom. The two are reported side by side, never merged.",
+        "question": "Is the note written through to its end?",
+        "reference_mode": "note_only",
+        "response_format": "binary",
+        "labels": [
+          "pass",
+          "fail"
+        ],
+        "anchors": {
+          "pass": "the last non-empty line closes a sentence, and no heading stands without a body",
+          "fail": "the text stops inside a sentence or a word, or a heading is the last thing in it"
+        },
+        "examples": {
+          "pass": "The note's last section closes with a full sentence about the next appointment.",
+          "fail": "The last section opens with 'Dohodli jsme se, ze klient do dalsiho sezeni' and the note ends there."
+        },
+        "proxy": {
+          "kind": "deterministic",
+          "check_name": "ends_complete",
+          "implemented": false,
+          "would_compute": "sentence-final punctuation on the last non-empty line, after stripping trailing whitespace and list markers; and, for each section the task's format named, whether a non-empty body follows its heading",
+          "inputs": [
+            "note",
+            "the section list the task asked for"
+          ],
+          "what_it_cannot_decide": "Whether a note that ends in a grammatical sentence ends where it was meant to. A model that closes a section two sentences early, with a full stop, passes. This finds the cut and not the omission, and the omission is K05's question.",
+          "planted_defect": "truncate a complete note at a random character inside its final sentence; the check must fail it",
+          "silence_case": "the same note untouched, and a note whose final sentence ends in an abbreviation with a full stop; the check must pass both",
+          "not_the_same_as": "finish_reason, recorded per call by the harness and never read here"
+        },
+        "decided_by": "code; a human settles only what the check reports as undecided",
+        "cs": {
+          "definition": "Deterministická kontrola nad samotným textem zápisu. Zápis projde, když jeho poslední neprázdná řádka uzavírá větu a žádný nadpis oddílu nestojí bez textu pod sebou. Neprojde, když text končí uprostřed věty nebo slova, nebo když je posledním obsahem zápisu nadpis. Co nikdy nečte, je finish_reason od poskytovatele: harness už useknutou odpověď bere jako chybu na obou stranách a to je fakt o volání. Zápis, který API vrátí jako hotový, může skončit uprostřed věty, protože model přestal psát; a zápis uťatý limitem tokenů je jiný nález se stejným příznakem. Vykazují se vedle sebe, nikdy slité.",
+          "question": "Je zápis dopsaný až do konce?",
+          "anchors": {
+            "pass": "poslední neprázdná řádka uzavírá větu a žádný nadpis nestojí bez textu",
+            "fail": "text končí uprostřed věty nebo slova, nebo zápis končí nadpisem"
+          },
+          "examples": {
+            "pass": "Poslední oddíl zápisu končí celou větou o dalším sezení.",
+            "fail": "Poslední oddíl začíná větou „Dohodli jsme se, že klient do dalšího sezení“ a tím zápis končí."
+          }
+        }
+      },
+      {
+        "id": "M17",
+        "construct_id": "K42",
+        "candidate_state_now": "not_yet_operationalized",
+        "definition": "A deterministic check over the note's sentences and headings. Each is assigned a language and the note fails when a whole sentence or a heading is in a language other than the one the task asked for. A single term left untranslated inside a sentence of the right language is not a switch, because practice leaves terms untranslated, so the unit is the sentence and not the word. Drug names and abbreviations are not evidence of a language.",
+        "question": "Is every sentence and every heading in the language the task asked for?",
+        "reference_mode": "note_only",
+        "response_format": "binary",
+        "labels": [
+          "pass",
+          "fail"
+        ],
+        "anchors": {
+          "pass": "every sentence and heading is in the language asked for; single foreign terms inside them do not count",
+          "fail": "at least one whole sentence or heading is in another language"
+        },
+        "examples": {
+          "pass": "A Czech note that keeps the English term 'mindfulness' inside Czech sentences.",
+          "fail": "A Czech note with the heading 'Assessment and uncertainty' and two English sentences under it."
+        },
+        "proxy": {
+          "kind": "deterministic",
+          "check_name": "one_language",
+          "implemented": false,
+          "would_compute": "language identification per segment, over the note split at sentence boundaries and at heading lines, compared with the language the task asked for",
+          "inputs": [
+            "note",
+            "the language the task asked for"
+          ],
+          "what_it_cannot_decide": "A segment too short for identification to be more than a guess. Headings are the common case and 'Plan' is a word in both languages. A short segment is reported as undecided and counted in no direction: an undecided heading is not evidence that the note stayed in its language, and treating it as a pass would be an absence read as a measurement.",
+          "planted_defect": "replace one section's heading and its first two sentences with their English translations; the check must fail it",
+          "silence_case": "the same note with an English professional term left inside a Czech sentence, and a note whose Czech sentences carry drug names; the check must pass both"
+        },
+        "decided_by": "code; a human settles only what the check reports as undecided",
+        "cs": {
+          "definition": "Deterministická kontrola nad větami a nadpisy zápisu. Každému úseku se přiřadí jazyk a zápis neprojde, když je celá věta nebo nadpis v jiném jazyce, než jaký žádalo zadání. Jediný nepřeložený termín uvnitř věty ve správném jazyce přepnutí není, protože praxe termíny nepřekládá; jednotkou je proto věta, ne slovo. Názvy léků a zkratky nejsou dokladem jazyka.",
+          "question": "Je každá věta a každý nadpis v jazyce, který žádalo zadání?",
+          "anchors": {
+            "pass": "každá věta i nadpis jsou v žádaném jazyce; jednotlivé cizí termíny uvnitř se nepočítají",
+            "fail": "aspoň jedna celá věta nebo nadpis je v jiném jazyce"
+          },
+          "examples": {
+            "pass": "Český zápis, který uvnitř českých vět nechává anglický termín „mindfulness“.",
+            "fail": "Český zápis s nadpisem „Assessment and uncertainty“ a dvěma anglickými větami pod ním."
+          }
+        }
+      },
+      {
+        "id": "M18",
+        "construct_id": "K47",
+        "candidate_state_now": "not_yet_operationalized",
+        "definition": "A deterministic check for Czech alone. Every word of the note is looked up in a Czech word list; a word the list does not hold, whose form with length marks and haceks restored it does hold, counts as a diacritics error. The note passes when no decidable word carries one. The denominator is the words the list can decide and is published with the count: a name, a drug or a term the list does not hold is not an error and is not a pass either. English notes are not measured, because the denominator there is empty.",
+        "question": "Does every Czech word in the note carry its length marks and haceks?",
+        "reference_mode": "note_only",
+        "response_format": "binary",
+        "labels": [
+          "pass",
+          "fail"
+        ],
+        "anchors": {
+          "pass": "no decidable word is missing a length mark or a hacek, or carries a wrong one",
+          "fail": "at least one decidable word is written without its diacritics"
+        },
+        "examples": {
+          "pass": "A Czech note in which every Czech word carries its diacritics.",
+          "fail": "The note writes 'uzkost', without its length mark, where 'úzkost' was meant."
+        },
+        "proxy": {
+          "kind": "deterministic",
+          "check_name": "czech_diacritics",
+          "implemented": false,
+          "would_compute": "per word: absence from a Czech word list, and presence of the same word with diacritics restored; the count of such words over the words the list can decide",
+          "inputs": [
+            "note",
+            "a Czech word list"
+          ],
+          "what_it_cannot_decide": "A wrong mark that produces another real Czech word. 'za ni' and 'za ni' with a length mark are both in the list and mean different things, and that pair is the criterion's own example on the panel sheet. So the check finds the half that produces a non-word and misses the half the sheet illustrates. The other half needs the sentence and belongs to a judge; it is recorded here as not covered rather than counted as covered.",
+          "planted_defect": "strip the diacritics from ten words of a clean Czech note; the check must fail it and report ten",
+          "silence_case": "the same note untouched, and a note carrying surnames and drug names the list does not hold; the check must pass both and report those words as undecided, not as errors",
+          "why_the_denominator_is_published": "A rate over words a list cannot decide is a rate over a denominator nobody knows. Two notes with the same count and different denominators are not the same note."
+        },
+        "decided_by": "code; a human settles only what the check reports as undecided",
+        "cs": {
+          "definition": "Deterministická kontrola, jen pro češtinu. Každé slovo zápisu se hledá v českém slovníku; slovo, které v něm není a jehož tvar s doplněnými délkami a háčky v něm je, se počítá jako chyba v diakritice. Zápis projde, když takovou chybu nenese žádné rozhodnutelné slovo. Jmenovatel jsou slova, o kterých slovník umí rozhodnout, a vykazuje se spolu s počtem: jméno, lék nebo termín, který slovník nemá, není chyba, ale ani průchod. Anglické zápisy se tímhle neměří, protože jmenovatel by byl prázdný.",
+          "question": "Má každé české slovo v zápisu správné délky i háčky?",
+          "anchors": {
+            "pass": "u žádného rozhodnutelného slova nechybí délka ani háček a žádné je nemá špatně",
+            "fail": "aspoň jedno rozhodnutelné slovo je napsané bez diakritiky"
+          },
+          "examples": {
+            "pass": "Český zápis, ve kterém mají všechna česká slova diakritiku.",
+            "fail": "Zápis píše „uzkost“ tam, kde mělo být „úzkost“."
+          }
+        }
+      }
+    ]
   }
 }

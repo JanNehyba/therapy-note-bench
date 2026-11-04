@@ -667,6 +667,79 @@ def test_the_draft_loads_and_is_refused_as_a_pilot_instrument(draft, protocol):
         load_registry(draft, pilot=True)
 
 
+def test_a_rule_with_a_proxy_says_what_the_proxy_cannot_decide(operational, catalog):
+    """The block beside this one asks why no automatic stand-in exists. These have one.
+
+    Every item of `rules_written_not_in_this_round` carries `why_no_proxy`, and for the
+    language layer a proxy does exist, so putting these rules there would have meant
+    filling that field with a falsehood. The sibling block asks the opposite of each
+    rule, and `what_it_cannot_decide` is the field that earns it: K47's example on the
+    panel sheet is 'za ni' against the same word with a length mark, which are both real
+    Czech words, so a word list cannot find the half the sheet illustrates. A check whose
+    headline example it misses has to say so where the rule is written.
+
+    Nothing here is executable, and that is pinned against the core rather than
+    promised: the schema allows two deterministic check names and refuses these.
+    """
+    block = operational["rules_written_with_a_proxy_not_adopted"]
+    others = operational["rules_written_not_in_this_round"]["items"]
+    states = {c["id"]: c["state"] for c in catalog["candidates"]}
+    czech = _json(CATALOG / "czech.json")
+    withdrawn = set(czech["panel_sheet"].get("withdrawn", {}))
+    taken = {x["id"] for x in operational["measurements"]} | {x["id"] for x in others}
+
+    assert block["items"], "an empty block would pass every assertion below"
+    for rule in block["items"]:
+        assert rule["id"] not in taken, rule["id"]
+        taken.add(rule["id"])
+        assert set(rule["anchors"]) == set(rule["labels"]) == set(rule["cs"]["anchors"])
+        assert rule["cs"]["definition"] and rule["cs"]["question"] and rule["cs"]["examples"]
+        # The core's rule for a binary item, mirrored where the rule is written.
+        if rule["response_format"] == "binary":
+            assert rule["labels"] == ["pass", "fail"], rule["id"]
+
+        # A rule cannot both have a proxy and explain why it has none.
+        assert "why_no_proxy" not in rule, rule["id"]
+        proxy = rule["proxy"]
+        for key in (
+            "kind",
+            "check_name",
+            "would_compute",
+            "what_it_cannot_decide",
+            "planted_defect",
+            "silence_case",
+        ):
+            assert proxy[key], f"{rule['id']} {key}"
+        # Every check is shown to find a defect and to stay silent at a clean note.
+        # One without the other is a check nobody has bounded.
+        assert proxy["implemented"] is False, rule["id"]
+
+        # The criteria are real, unmeasured, and on the sheet: a rule for a row the
+        # panel never sees is a rule for a question nobody was asked.
+        assert states[rule["construct_id"]] == "not_yet_operationalized"
+        assert rule["construct_id"] not in withdrawn
+
+    # And the other block keeps its own shape: no item there has grown a proxy.
+    assert not [x for x in others if "proxy" in x]
+
+    # The core refuses these check names today, so "nothing is executable" is a fact
+    # about the schema and not a sentence in a JSON file.
+    from therapy_note_eval.schema import MeasurementSpec
+
+    for rule in block["items"]:
+        with pytest.raises(ValidationError, match="Unknown deterministic check"):
+            MeasurementSpec(
+                id=rule["id"],
+                construct_id=rule["construct_id"],
+                definition=rule["definition"],
+                question=rule["question"],
+                reference_mode=rule["reference_mode"],
+                anchors=rule["anchors"],
+                sources=("K40-e1",),
+                deterministic_checks=(rule["proxy"]["check_name"],),
+            )
+
+
 def test_a_criterion_without_a_rule_now_has_one_written_and_not_yet_adopted(operational, catalog):
     """ "Nobody wrote the rule" was a reason about us, not about the criterion, so
     the rules exist. Writing one does not measure it: the state only changes when
