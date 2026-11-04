@@ -64,6 +64,60 @@ def test_doubling_a_column_can_change_who_is_first_and_the_page_is_told():
     assert -1.0 <= doubled_y["rho"] <= 1.0
 
 
+def test_a_column_that_says_nothing_is_not_an_order_that_survives_weighting():
+    """Doubling a dead column moves nobody, which used to read as robustness.
+
+    Here y is the same figure for every system, so every system shares one place
+    on it and the column adds a constant. The order is decided by x alone, and
+    the sensitivity block reported that doubling y changed nothing -- true, and
+    the opposite of what a reader took from it. Three of PDSQI-9's eight columns
+    are this under one of the two judges.
+    """
+    scores = _scores(a=(0.9, 5.0), b=(0.6, 5.0), c=(0.3, 5.0))
+    found = composite.sensitivity(scores, COLUMNS)
+    assert found["inert_columns"] == ["y"]
+    dead = next(r for r in found["columns"] if r["column"] == "y")
+    assert dead["inert"] is True
+    assert dead["distinct_as_printed"] == 1 and dead["spread"] == 0.0
+    assert dead["tied_share"] == 1.0 and dead["tied_pairs"] == dead["pairs"] == 3
+
+    # The variant still moves nobody. What changed is that it says why.
+    doubled = next(v for v in found["variants"] if v["name"] == "double:y")
+    assert doubled["moved"] == 0 and doubled["column_inert"] is True
+
+    # And the column that does the work is not accused of being dead.
+    live = next(r for r in found["columns"] if r["column"] == "x")
+    assert live["inert"] is False
+    assert live["distinct_as_printed"] == 3 and live["tied_share"] == 0.0
+    doubled_x = next(v for v in found["variants"] if v["name"] == "double:x")
+    assert doubled_x["column_inert"] is False
+
+
+def test_a_ceiling_column_marks_down_only_the_human_and_says_so():
+    """The case this measure exists for, and the reason it keeps them apart.
+
+    Every model prints the top of the scale and the therapist does not. A mean
+    of places then puts every model above a therapist on a column that separated
+    nothing between the models, which is a published claim about a person made
+    out of a column at its ceiling. The reference row is reported beside the
+    models rather than inside them, so the two cannot be confused: `inert` is
+    about the models, `side` is about the human.
+    """
+    scores = _scores(a=(0.9, 5.0), b=(0.6, 5.0), c=(0.3, 5.0), therapist=(0.5, 4.4))
+    found = composite.discrimination(scores, COLUMNS, reference=("therapist",))
+    ceiling = next(r for r in found if r["column"] == "y")
+    assert ceiling["inert"] is True and ceiling["models"] == 3
+    assert ceiling["reference"] == [
+        {"system": "therapist", "value": 4.4, "side": "below all models"}
+    ]
+
+    # The human sits inside the models on the column that discriminates, and the
+    # therapist's own row never enters `inert`, `spread` or `tied_share`.
+    live = next(r for r in found if r["column"] == "x")
+    assert live["reference"][0]["side"] == "inside the models"
+    assert live["models"] == 3 and live["spread"] == 0.6
+
+
 def test_removing_a_system_that_is_last_everywhere_reverses_nothing():
     """Places have no scale to be rescaled by: the row at the bottom of every
     column lifts every place above it by one and changes no pair's order. The

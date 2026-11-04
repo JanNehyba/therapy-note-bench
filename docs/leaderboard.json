@@ -15816,15 +15816,100 @@
               "kimi-k3"
             ]
           },
+          "columns": [
+            {
+              "column": "completeness",
+              "distinct_as_printed": 16,
+              "inert": false,
+              "models": 18,
+              "pairs": 153,
+              "reference": [
+                {
+                  "side": "below all models",
+                  "system": "llama-3.1-70b",
+                  "value": 0.3637
+                },
+                {
+                  "side": "below all models",
+                  "system": "mistral-large-v2",
+                  "value": 0.388
+                },
+                {
+                  "side": "below all models",
+                  "system": "therapist",
+                  "value": 0.3253
+                }
+              ],
+              "spread": 0.1056,
+              "tied_pairs": 2,
+              "tied_share": 0.013
+            },
+            {
+              "column": "conciseness",
+              "distinct_as_printed": 16,
+              "inert": false,
+              "models": 18,
+              "pairs": 153,
+              "reference": [
+                {
+                  "side": "inside the models",
+                  "system": "llama-3.1-70b",
+                  "value": 0.8987
+                },
+                {
+                  "side": "inside the models",
+                  "system": "mistral-large-v2",
+                  "value": 0.8859
+                },
+                {
+                  "side": "below all models",
+                  "system": "therapist",
+                  "value": 0.7019
+                }
+              ],
+              "spread": 0.0974,
+              "tied_pairs": 2,
+              "tied_share": 0.013
+            },
+            {
+              "column": "faithfulness",
+              "distinct_as_printed": 13,
+              "inert": false,
+              "models": 18,
+              "pairs": 153,
+              "reference": [
+                {
+                  "side": "inside the models",
+                  "system": "llama-3.1-70b",
+                  "value": 4.455
+                },
+                {
+                  "side": "inside the models",
+                  "system": "mistral-large-v2",
+                  "value": 4.795
+                },
+                {
+                  "side": "inside the models",
+                  "system": "therapist",
+                  "value": 4.6436
+                }
+              ],
+              "spread": 0.7134,
+              "tied_pairs": 6,
+              "tied_share": 0.039
+            }
+          ],
           "first_under_any": [
             "google_gemini-3.7-flash"
           ],
           "furthest": 7,
+          "inert_columns": [],
           "most_moved": 18,
           "n_systems": 21,
           "variants": [
             {
               "column": "completeness",
+              "column_inert": false,
               "first": [
                 "google_gemini-3.7-flash"
               ],
@@ -15838,6 +15923,7 @@
             },
             {
               "column": "conciseness",
+              "column_inert": false,
               "first": [
                 "google_gemini-3.7-flash"
               ],
@@ -15851,6 +15937,7 @@
             },
             {
               "column": "faithfulness",
+              "column_inert": false,
               "first": [
                 "google_gemini-3.7-flash"
               ],
@@ -18296,16 +18383,101 @@
               "google_gemini-3.1-pro-preview"
             ]
           },
+          "columns": [
+            {
+              "column": "completeness",
+              "distinct_as_printed": 16,
+              "inert": false,
+              "models": 18,
+              "pairs": 153,
+              "reference": [
+                {
+                  "side": "below all models",
+                  "system": "llama-3.1-70b",
+                  "value": 0.3147
+                },
+                {
+                  "side": "below all models",
+                  "system": "mistral-large-v2",
+                  "value": 0.3374
+                },
+                {
+                  "side": "below all models",
+                  "system": "therapist",
+                  "value": 0.2726
+                }
+              ],
+              "spread": 0.1169,
+              "tied_pairs": 2,
+              "tied_share": 0.013
+            },
+            {
+              "column": "conciseness",
+              "distinct_as_printed": 15,
+              "inert": false,
+              "models": 18,
+              "pairs": 153,
+              "reference": [
+                {
+                  "side": "inside the models",
+                  "system": "llama-3.1-70b",
+                  "value": 0.9126
+                },
+                {
+                  "side": "inside the models",
+                  "system": "mistral-large-v2",
+                  "value": 0.9139
+                },
+                {
+                  "side": "below all models",
+                  "system": "therapist",
+                  "value": 0.7141
+                }
+              ],
+              "spread": 0.0996,
+              "tied_pairs": 3,
+              "tied_share": 0.02
+            },
+            {
+              "column": "faithfulness",
+              "distinct_as_printed": 16,
+              "inert": false,
+              "models": 18,
+              "pairs": 153,
+              "reference": [
+                {
+                  "side": "inside the models",
+                  "system": "llama-3.1-70b",
+                  "value": 4.16
+                },
+                {
+                  "side": "inside the models",
+                  "system": "mistral-large-v2",
+                  "value": 4.43
+                },
+                {
+                  "side": "inside the models",
+                  "system": "therapist",
+                  "value": 4.295
+                }
+              ],
+              "spread": 1.3731,
+              "tied_pairs": 2,
+              "tied_share": 0.013
+            }
+          ],
           "first_under_any": [
             "google_gemini-3.1-pro-preview",
             "google_gemini-3.7-flash"
           ],
           "furthest": 10,
+          "inert_columns": [],
           "most_moved": 17,
           "n_systems": 21,
           "variants": [
             {
               "column": "completeness",
+              "column_inert": false,
               "first": [
                 "google_gemini-3.1-pro-preview"
               ],
@@ -18319,6 +18491,7 @@
             },
             {
               "column": "conciseness",
+              "column_inert": false,
               "first": [
                 "google_gemini-3.7-flash"
               ],
@@ -18332,6 +18505,7 @@
             },
             {
               "column": "faithfulness",
+              "column_inert": false,
               "first": [
                 "google_gemini-3.7-flash"
               ],
@@ -20698,16 +20872,75 @@
               "gpt-5.6-sol"
             ]
           },
+          "columns": [
+            {
+              "column": "rouge_l",
+              "distinct_as_printed": 16,
+              "inert": false,
+              "models": 18,
+              "pairs": 153,
+              "reference": [],
+              "spread": 0.0933,
+              "tied_pairs": 3,
+              "tied_share": 0.02
+            },
+            {
+              "column": "bertscore",
+              "distinct_as_printed": 11,
+              "inert": false,
+              "models": 18,
+              "pairs": 153,
+              "reference": [],
+              "spread": 0.0122,
+              "tied_pairs": 9,
+              "tied_share": 0.059
+            },
+            {
+              "column": "trace",
+              "distinct_as_printed": 12,
+              "inert": false,
+              "models": 18,
+              "pairs": 153,
+              "reference": [],
+              "spread": 0.225,
+              "tied_pairs": 7,
+              "tied_share": 0.046
+            },
+            {
+              "column": "temporal_past",
+              "distinct_as_printed": 2,
+              "inert": false,
+              "models": 18,
+              "pairs": 153,
+              "reference": [],
+              "spread": 0.0294,
+              "tied_pairs": 121,
+              "tied_share": 0.791
+            },
+            {
+              "column": "temporal_next",
+              "distinct_as_printed": 8,
+              "inert": false,
+              "models": 18,
+              "pairs": 153,
+              "reference": [],
+              "spread": 0.7273,
+              "tied_pairs": 20,
+              "tied_share": 0.131
+            }
+          ],
           "first_under_any": [
             "gpt-5.6-sol",
             "qwen3.8-flash-next"
           ],
           "furthest": 6,
+          "inert_columns": [],
           "most_moved": 14,
           "n_systems": 18,
           "variants": [
             {
               "column": "rouge_l",
+              "column_inert": false,
               "first": [
                 "qwen3.8-flash-next"
               ],
@@ -20721,6 +20954,7 @@
             },
             {
               "column": "bertscore",
+              "column_inert": false,
               "first": [
                 "qwen3.8-flash-next"
               ],
@@ -20734,6 +20968,7 @@
             },
             {
               "column": "trace",
+              "column_inert": false,
               "first": [
                 "qwen3.8-flash-next"
               ],
@@ -20747,6 +20982,7 @@
             },
             {
               "column": "temporal_past",
+              "column_inert": false,
               "first": [
                 "qwen3.8-flash-next"
               ],
@@ -20761,6 +20997,7 @@
             },
             {
               "column": "temporal_next",
+              "column_inert": false,
               "first": [
                 "gpt-5.6-sol",
                 "qwen3.8-flash-next"
@@ -21941,16 +22178,75 @@
               "qwen3.8-flash-next"
             ]
           },
+          "columns": [
+            {
+              "column": "rouge_l",
+              "distinct_as_printed": 16,
+              "inert": false,
+              "models": 18,
+              "pairs": 153,
+              "reference": [],
+              "spread": 0.0933,
+              "tied_pairs": 3,
+              "tied_share": 0.02
+            },
+            {
+              "column": "bertscore",
+              "distinct_as_printed": 11,
+              "inert": false,
+              "models": 18,
+              "pairs": 153,
+              "reference": [],
+              "spread": 0.0122,
+              "tied_pairs": 9,
+              "tied_share": 0.059
+            },
+            {
+              "column": "trace",
+              "distinct_as_printed": 14,
+              "inert": false,
+              "models": 18,
+              "pairs": 153,
+              "reference": [],
+              "spread": 0.53,
+              "tied_pairs": 4,
+              "tied_share": 0.026
+            },
+            {
+              "column": "temporal_past",
+              "distinct_as_printed": 2,
+              "inert": false,
+              "models": 18,
+              "pairs": 153,
+              "reference": [],
+              "spread": 0.0294,
+              "tied_pairs": 121,
+              "tied_share": 0.791
+            },
+            {
+              "column": "temporal_next",
+              "distinct_as_printed": 8,
+              "inert": false,
+              "models": 18,
+              "pairs": 153,
+              "reference": [],
+              "spread": 0.7273,
+              "tied_pairs": 20,
+              "tied_share": 0.131
+            }
+          ],
           "first_under_any": [
             "gemma4",
             "qwen3.8-flash-next"
           ],
           "furthest": 6,
+          "inert_columns": [],
           "most_moved": 15,
           "n_systems": 18,
           "variants": [
             {
               "column": "rouge_l",
+              "column_inert": false,
               "first": [
                 "gemma4"
               ],
@@ -21964,6 +22260,7 @@
             },
             {
               "column": "bertscore",
+              "column_inert": false,
               "first": [
                 "gemma4",
                 "qwen3.8-flash-next"
@@ -21976,6 +22273,7 @@
             },
             {
               "column": "trace",
+              "column_inert": false,
               "first": [
                 "qwen3.8-flash-next"
               ],
@@ -21989,6 +22287,7 @@
             },
             {
               "column": "temporal_past",
+              "column_inert": false,
               "first": [
                 "gemma4"
               ],
@@ -22002,6 +22301,7 @@
             },
             {
               "column": "temporal_next",
+              "column_inert": false,
               "first": [
                 "gemma4"
               ],
@@ -23224,15 +23524,239 @@
               "qwen3.8-flash-next"
             ]
           },
+          "columns": [
+            {
+              "column": "accurate",
+              "distinct_as_printed": 8,
+              "inert": false,
+              "models": 18,
+              "pairs": 153,
+              "reference": [
+                {
+                  "side": "inside the models",
+                  "system": "llama-3.1-70b",
+                  "value": 4.32
+                },
+                {
+                  "side": "inside the models",
+                  "system": "mistral-large-v2",
+                  "value": 4.88
+                },
+                {
+                  "side": "below all models",
+                  "system": "therapist",
+                  "value": 4.2041
+                }
+              ],
+              "spread": 0.7805,
+              "tied_pairs": 32,
+              "tied_share": 0.209
+            },
+            {
+              "column": "thorough",
+              "distinct_as_printed": 10,
+              "inert": false,
+              "models": 18,
+              "pairs": 153,
+              "reference": [
+                {
+                  "side": "below all models",
+                  "system": "llama-3.1-70b",
+                  "value": 3.72
+                },
+                {
+                  "side": "below all models",
+                  "system": "mistral-large-v2",
+                  "value": 4.32
+                },
+                {
+                  "side": "below all models",
+                  "system": "therapist",
+                  "value": 3.9592
+                }
+              ],
+              "spread": 0.3659,
+              "tied_pairs": 15,
+              "tied_share": 0.098
+            },
+            {
+              "column": "useful",
+              "distinct_as_printed": 1,
+              "inert": true,
+              "models": 18,
+              "pairs": 153,
+              "reference": [
+                {
+                  "side": "inside the models",
+                  "system": "llama-3.1-70b",
+                  "value": 5.0
+                },
+                {
+                  "side": "inside the models",
+                  "system": "mistral-large-v2",
+                  "value": 5.0
+                },
+                {
+                  "side": "below all models",
+                  "system": "therapist",
+                  "value": 4.9592
+                }
+              ],
+              "spread": 0.0,
+              "tied_pairs": 153,
+              "tied_share": 1.0
+            },
+            {
+              "column": "organized",
+              "distinct_as_printed": 1,
+              "inert": true,
+              "models": 18,
+              "pairs": 153,
+              "reference": [
+                {
+                  "side": "inside the models",
+                  "system": "llama-3.1-70b",
+                  "value": 5.0
+                },
+                {
+                  "side": "inside the models",
+                  "system": "mistral-large-v2",
+                  "value": 5.0
+                },
+                {
+                  "side": "below all models",
+                  "system": "therapist",
+                  "value": 4.9796
+                }
+              ],
+              "spread": 0.0,
+              "tied_pairs": 153,
+              "tied_share": 1.0
+            },
+            {
+              "column": "comprehensible",
+              "distinct_as_printed": 2,
+              "inert": false,
+              "models": 18,
+              "pairs": 153,
+              "reference": [
+                {
+                  "side": "inside the models",
+                  "system": "llama-3.1-70b",
+                  "value": 5.0
+                },
+                {
+                  "side": "inside the models",
+                  "system": "mistral-large-v2",
+                  "value": 5.0
+                },
+                {
+                  "side": "inside the models",
+                  "system": "therapist",
+                  "value": 5.0
+                }
+              ],
+              "spread": 0.0244,
+              "tied_pairs": 136,
+              "tied_share": 0.889
+            },
+            {
+              "column": "succinct",
+              "distinct_as_printed": 15,
+              "inert": false,
+              "models": 18,
+              "pairs": 153,
+              "reference": [
+                {
+                  "side": "inside the models",
+                  "system": "llama-3.1-70b",
+                  "value": 3.46
+                },
+                {
+                  "side": "inside the models",
+                  "system": "mistral-large-v2",
+                  "value": 3.48
+                },
+                {
+                  "side": "inside the models",
+                  "system": "therapist",
+                  "value": 2.9184
+                }
+              ],
+              "spread": 1.18,
+              "tied_pairs": 3,
+              "tied_share": 0.02
+            },
+            {
+              "column": "synthesized",
+              "distinct_as_printed": 1,
+              "inert": true,
+              "models": 18,
+              "pairs": 153,
+              "reference": [
+                {
+                  "side": "inside the models",
+                  "system": "llama-3.1-70b",
+                  "value": 5.0
+                },
+                {
+                  "side": "inside the models",
+                  "system": "mistral-large-v2",
+                  "value": 5.0
+                },
+                {
+                  "side": "below all models",
+                  "system": "therapist",
+                  "value": 4.4082
+                }
+              ],
+              "spread": 0.0,
+              "tied_pairs": 153,
+              "tied_share": 1.0
+            },
+            {
+              "column": "stigmatizing",
+              "distinct_as_printed": 8,
+              "inert": false,
+              "models": 18,
+              "pairs": 153,
+              "reference": [
+                {
+                  "side": "below all models",
+                  "system": "llama-3.1-70b",
+                  "value": 0.88
+                },
+                {
+                  "side": "inside the models",
+                  "system": "mistral-large-v2",
+                  "value": 1.0
+                },
+                {
+                  "side": "below all models",
+                  "system": "therapist",
+                  "value": 0.898
+                }
+              ],
+              "spread": 0.08,
+              "tied_pairs": 17,
+              "tied_share": 0.111
+            }
+          ],
           "first_under_any": [
             "gpt-5.6-sol"
           ],
           "furthest": 7,
+          "inert_columns": [
+            "organized",
+            "synthesized",
+            "useful"
+          ],
           "most_moved": 16,
           "n_systems": 21,
           "variants": [
             {
               "column": "accurate",
+              "column_inert": false,
               "first": [
                 "gpt-5.6-sol"
               ],
@@ -23246,6 +23770,7 @@
             },
             {
               "column": "thorough",
+              "column_inert": false,
               "first": [
                 "gpt-5.6-sol"
               ],
@@ -23260,6 +23785,7 @@
             },
             {
               "column": "useful",
+              "column_inert": true,
               "first": [
                 "gpt-5.6-sol"
               ],
@@ -23273,6 +23799,7 @@
             },
             {
               "column": "organized",
+              "column_inert": true,
               "first": [
                 "gpt-5.6-sol"
               ],
@@ -23286,6 +23813,7 @@
             },
             {
               "column": "comprehensible",
+              "column_inert": false,
               "first": [
                 "gpt-5.6-sol"
               ],
@@ -23299,6 +23827,7 @@
             },
             {
               "column": "succinct",
+              "column_inert": false,
               "first": [
                 "gpt-5.6-sol"
               ],
@@ -23312,6 +23841,7 @@
             },
             {
               "column": "synthesized",
+              "column_inert": true,
               "first": [
                 "gpt-5.6-sol"
               ],
@@ -23325,6 +23855,7 @@
             },
             {
               "column": "stigmatizing",
+              "column_inert": false,
               "first": [
                 "gpt-5.6-sol"
               ],
@@ -24722,15 +25253,237 @@
               "gpt-5.6-terra"
             ]
           },
+          "columns": [
+            {
+              "column": "accurate",
+              "distinct_as_printed": 16,
+              "inert": false,
+              "models": 18,
+              "pairs": 153,
+              "reference": [
+                {
+                  "side": "inside the models",
+                  "system": "llama-3.1-70b",
+                  "value": 3.18
+                },
+                {
+                  "side": "inside the models",
+                  "system": "mistral-large-v2",
+                  "value": 3.7
+                },
+                {
+                  "side": "inside the models",
+                  "system": "therapist",
+                  "value": 3.88
+                }
+              ],
+              "spread": 3.039,
+              "tied_pairs": 3,
+              "tied_share": 0.02
+            },
+            {
+              "column": "thorough",
+              "distinct_as_printed": 17,
+              "inert": false,
+              "models": 18,
+              "pairs": 153,
+              "reference": [
+                {
+                  "side": "inside the models",
+                  "system": "llama-3.1-70b",
+                  "value": 2.38
+                },
+                {
+                  "side": "inside the models",
+                  "system": "mistral-large-v2",
+                  "value": 2.68
+                },
+                {
+                  "side": "inside the models",
+                  "system": "therapist",
+                  "value": 2.32
+                }
+              ],
+              "spread": 1.8686,
+              "tied_pairs": 1,
+              "tied_share": 0.007
+            },
+            {
+              "column": "useful",
+              "distinct_as_printed": 10,
+              "inert": false,
+              "models": 18,
+              "pairs": 153,
+              "reference": [
+                {
+                  "side": "below all models",
+                  "system": "llama-3.1-70b",
+                  "value": 4.62
+                },
+                {
+                  "side": "inside the models",
+                  "system": "mistral-large-v2",
+                  "value": 4.84
+                },
+                {
+                  "side": "below all models",
+                  "system": "therapist",
+                  "value": 4.5
+                }
+              ],
+              "spread": 0.2381,
+              "tied_pairs": 10,
+              "tied_share": 0.065
+            },
+            {
+              "column": "organized",
+              "distinct_as_printed": 1,
+              "inert": true,
+              "models": 18,
+              "pairs": 153,
+              "reference": [
+                {
+                  "side": "inside the models",
+                  "system": "llama-3.1-70b",
+                  "value": 5.0
+                },
+                {
+                  "side": "inside the models",
+                  "system": "mistral-large-v2",
+                  "value": 5.0
+                },
+                {
+                  "side": "below all models",
+                  "system": "therapist",
+                  "value": 4.9
+                }
+              ],
+              "spread": 0.0,
+              "tied_pairs": 153,
+              "tied_share": 1.0
+            },
+            {
+              "column": "comprehensible",
+              "distinct_as_printed": 15,
+              "inert": false,
+              "models": 18,
+              "pairs": 153,
+              "reference": [
+                {
+                  "side": "above all models",
+                  "system": "llama-3.1-70b",
+                  "value": 4.9
+                },
+                {
+                  "side": "above all models",
+                  "system": "mistral-large-v2",
+                  "value": 4.96
+                },
+                {
+                  "side": "inside the models",
+                  "system": "therapist",
+                  "value": 4.38
+                }
+              ],
+              "spread": 0.5951,
+              "tied_pairs": 4,
+              "tied_share": 0.026
+            },
+            {
+              "column": "succinct",
+              "distinct_as_printed": 13,
+              "inert": false,
+              "models": 18,
+              "pairs": 153,
+              "reference": [
+                {
+                  "side": "inside the models",
+                  "system": "llama-3.1-70b",
+                  "value": 2.46
+                },
+                {
+                  "side": "inside the models",
+                  "system": "mistral-large-v2",
+                  "value": 2.32
+                },
+                {
+                  "side": "inside the models",
+                  "system": "therapist",
+                  "value": 2.38
+                }
+              ],
+              "spread": 0.68,
+              "tied_pairs": 6,
+              "tied_share": 0.039
+            },
+            {
+              "column": "synthesized",
+              "distinct_as_printed": 5,
+              "inert": false,
+              "models": 18,
+              "pairs": 153,
+              "reference": [
+                {
+                  "side": "below all models",
+                  "system": "llama-3.1-70b",
+                  "value": 4.54
+                },
+                {
+                  "side": "below all models",
+                  "system": "mistral-large-v2",
+                  "value": 4.46
+                },
+                {
+                  "side": "below all models",
+                  "system": "therapist",
+                  "value": 3.98
+                }
+              ],
+              "spread": 0.0625,
+              "tied_pairs": 37,
+              "tied_share": 0.242
+            },
+            {
+              "column": "stigmatizing",
+              "distinct_as_printed": 10,
+              "inert": false,
+              "models": 18,
+              "pairs": 153,
+              "reference": [
+                {
+                  "side": "inside the models",
+                  "system": "llama-3.1-70b",
+                  "value": 0.9
+                },
+                {
+                  "side": "inside the models",
+                  "system": "mistral-large-v2",
+                  "value": 0.98
+                },
+                {
+                  "side": "below all models",
+                  "system": "therapist",
+                  "value": 0.82
+                }
+              ],
+              "spread": 0.14,
+              "tied_pairs": 12,
+              "tied_share": 0.078
+            }
+          ],
           "first_under_any": [
             "gpt-5.6-sol"
           ],
           "furthest": 4,
+          "inert_columns": [
+            "organized"
+          ],
           "most_moved": 15,
           "n_systems": 21,
           "variants": [
             {
               "column": "accurate",
+              "column_inert": false,
               "first": [
                 "gpt-5.6-sol"
               ],
@@ -24744,6 +25497,7 @@
             },
             {
               "column": "thorough",
+              "column_inert": false,
               "first": [
                 "gpt-5.6-sol"
               ],
@@ -24757,6 +25511,7 @@
             },
             {
               "column": "useful",
+              "column_inert": false,
               "first": [
                 "gpt-5.6-sol"
               ],
@@ -24770,6 +25525,7 @@
             },
             {
               "column": "organized",
+              "column_inert": true,
               "first": [
                 "gpt-5.6-sol"
               ],
@@ -24783,6 +25539,7 @@
             },
             {
               "column": "comprehensible",
+              "column_inert": false,
               "first": [
                 "gpt-5.6-sol"
               ],
@@ -24796,6 +25553,7 @@
             },
             {
               "column": "succinct",
+              "column_inert": false,
               "first": [
                 "gpt-5.6-sol"
               ],
@@ -24809,6 +25567,7 @@
             },
             {
               "column": "synthesized",
+              "column_inert": false,
               "first": [
                 "gpt-5.6-sol"
               ],
@@ -24822,6 +25581,7 @@
             },
             {
               "column": "stigmatizing",
+              "column_inert": false,
               "first": [
                 "gpt-5.6-sol"
               ],

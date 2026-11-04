@@ -166,6 +166,77 @@ def _rho(before: dict, after: dict) -> float | None:
     return None if rho is None else round(rho, 3)
 
 
+def discrimination(
+    scores: Scores,
+    columns: Sequence[tuple[str, int]],
+    *,
+    reference: Sequence[str] = (),
+) -> list[dict]:
+    """What each column can tell apart, at the precision the table prints.
+
+    The order is a mean of places, so a column where every model prints the same
+    figure gives every model the same place and adds a constant to all of them.
+    It cannot change the order, and until this existed it could not be seen not
+    to: `sensitivity` doubles each column in turn and reports that doubling this
+    one moved nobody, which reads as an order robust to weighting when what it
+    means is a column that says nothing. Measured on 2026-11-04 over the
+    published tables: three of PDSQI-9's eight columns print 5.00 for all twenty
+    models under one judge, and iCARE's BERTScore spans 0.0122 across eighteen.
+
+    Over the model rows alone. A reference row -- the therapist, a released
+    reference model -- is reported beside them and not mixed in, because the case
+    this exists for is a column at its ceiling: where every model prints the top
+    of the scale, the only row the judge marks down is the human one, and the
+    mean of places then puts twenty models above a therapist on a column that
+    separated nothing. `side` names that without computing a difference from it.
+
+    `inert` is the one verdict here and it carries no threshold: the column
+    prints a single figure for every model. `tied_share` is published beside it
+    for the columns that are nearly that and is left to the reader, because a
+    floor on it would be a number nobody measured.
+    """
+    models = sorted(set(scores) - set(reference))
+    out: list[dict] = []
+    for column, decimals in columns:
+        places = concordance.positions(scores, column, models, decimals)
+        values = [scores[s][column] for s in models if column in scores.get(s, {})]
+        pairs = len(places) * (len(places) - 1) // 2
+        tied = sum(
+            1
+            for i, a in enumerate(sorted(places))
+            for b in sorted(places)[i + 1 :]
+            if places[a] == places[b]
+        )
+        shown = {concordance.as_printed(v, decimals) for v in values}
+        beside = []
+        for row in sorted(set(reference) & set(scores)):
+            if column not in scores[row] or not values:
+                continue
+            value = scores[row][column]
+            side = (
+                "above all models"
+                if value > max(values)
+                else "below all models"
+                if value < min(values)
+                else "inside the models"
+            )
+            beside.append({"system": row, "value": value, "side": side})
+        out.append(
+            {
+                "column": column,
+                "models": len(places),
+                "distinct_as_printed": len(shown),
+                "spread": round(max(values) - min(values), decimals + 2) if values else None,
+                "tied_pairs": tied,
+                "pairs": pairs,
+                "tied_share": round(tied / pairs, 3) if pairs else None,
+                "inert": len(shown) <= 1,
+                "reference": beside,
+            }
+        )
+    return out
+
+
 def sensitivity(
     scores: Scores,
     columns: Sequence[tuple[str, int]],
@@ -182,6 +253,8 @@ def sensitivity(
     the set the page prints: the systems that lead under at least one variant.
     """
     baseline = order(scores, columns)
+    found = discrimination(scores, columns, reference=reference)
+    inert = {record["column"]: record["inert"] for record in found}
     variants: list[dict] = []
     for column, _ in columns:
         variant = order(scores, columns, weights={column: 2.0})
@@ -201,6 +274,10 @@ def sensitivity(
             {
                 "name": f"double:{column}",
                 "column": column,
+                # Nobody moving means one of two things, and they are not the same
+                # finding: the column agrees with the order, or the column has
+                # nothing to say. Without this the page printed only the first.
+                "column_inert": inert[column],
                 "first": _at(variant, 1),
                 "second": _at(variant, 2),
                 "moved": len(moved),
@@ -225,6 +302,8 @@ def sensitivity(
     first_under_any = sorted(set(_at(baseline, 1)).union(*(set(v["first"]) for v in variants)))
     return {
         "baseline": {"first": _at(baseline, 1), "second": _at(baseline, 2)},
+        "columns": found,
+        "inert_columns": sorted(c for c, dead in inert.items() if dead),
         "variants": variants,
         "first_under_any": first_under_any,
         "most_moved": max((v.get("moved", 0) for v in variants), default=0),
