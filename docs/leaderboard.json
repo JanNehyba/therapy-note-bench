@@ -15822,6 +15822,7 @@
               "distinct_as_printed": 16,
               "inert": false,
               "models": 18,
+              "one_figure": null,
               "pairs": 153,
               "reference": [
                 {
@@ -15849,6 +15850,7 @@
               "distinct_as_printed": 16,
               "inert": false,
               "models": 18,
+              "one_figure": null,
               "pairs": 153,
               "reference": [
                 {
@@ -15876,6 +15878,7 @@
               "distinct_as_printed": 13,
               "inert": false,
               "models": 18,
+              "one_figure": null,
               "pairs": 153,
               "reference": [
                 {
@@ -18389,6 +18392,7 @@
               "distinct_as_printed": 16,
               "inert": false,
               "models": 18,
+              "one_figure": null,
               "pairs": 153,
               "reference": [
                 {
@@ -18416,6 +18420,7 @@
               "distinct_as_printed": 15,
               "inert": false,
               "models": 18,
+              "one_figure": null,
               "pairs": 153,
               "reference": [
                 {
@@ -18443,6 +18448,7 @@
               "distinct_as_printed": 16,
               "inert": false,
               "models": 18,
+              "one_figure": null,
               "pairs": 153,
               "reference": [
                 {
@@ -20878,6 +20884,7 @@
               "distinct_as_printed": 16,
               "inert": false,
               "models": 18,
+              "one_figure": null,
               "pairs": 153,
               "reference": [],
               "spread": 0.0933,
@@ -20889,6 +20896,7 @@
               "distinct_as_printed": 11,
               "inert": false,
               "models": 18,
+              "one_figure": null,
               "pairs": 153,
               "reference": [],
               "spread": 0.0122,
@@ -20900,6 +20908,7 @@
               "distinct_as_printed": 12,
               "inert": false,
               "models": 18,
+              "one_figure": null,
               "pairs": 153,
               "reference": [],
               "spread": 0.225,
@@ -20911,6 +20920,7 @@
               "distinct_as_printed": 2,
               "inert": false,
               "models": 18,
+              "one_figure": null,
               "pairs": 153,
               "reference": [],
               "spread": 0.0294,
@@ -20922,6 +20932,7 @@
               "distinct_as_printed": 8,
               "inert": false,
               "models": 18,
+              "one_figure": null,
               "pairs": 153,
               "reference": [],
               "spread": 0.7273,
@@ -22184,6 +22195,7 @@
               "distinct_as_printed": 16,
               "inert": false,
               "models": 18,
+              "one_figure": null,
               "pairs": 153,
               "reference": [],
               "spread": 0.0933,
@@ -22195,6 +22207,7 @@
               "distinct_as_printed": 11,
               "inert": false,
               "models": 18,
+              "one_figure": null,
               "pairs": 153,
               "reference": [],
               "spread": 0.0122,
@@ -22206,6 +22219,7 @@
               "distinct_as_printed": 14,
               "inert": false,
               "models": 18,
+              "one_figure": null,
               "pairs": 153,
               "reference": [],
               "spread": 0.53,
@@ -22217,6 +22231,7 @@
               "distinct_as_printed": 2,
               "inert": false,
               "models": 18,
+              "one_figure": null,
               "pairs": 153,
               "reference": [],
               "spread": 0.0294,
@@ -22228,6 +22243,7 @@
               "distinct_as_printed": 8,
               "inert": false,
               "models": 18,
+              "one_figure": null,
               "pairs": 153,
               "reference": [],
               "spread": 0.7273,
@@ -23530,6 +23546,7 @@
               "distinct_as_printed": 8,
               "inert": false,
               "models": 18,
+              "one_figure": null,
               "pairs": 153,
               "reference": [
                 {
@@ -23557,6 +23574,7 @@
               "distinct_as_printed": 10,
               "inert": false,
               "models": 18,
+              "one_figure": null,
               "pairs": 153,
               "reference": [
                 {
@@ -23584,6 +23602,7 @@
               "distinct_as_printed": 1,
               "inert": true,
               "models": 18,
+              "one_figure": "5.00",
               "pairs": 153,
               "reference": [
                 {
@@ -23611,6 +23630,7 @@
               "distinct_as_printed": 1,
               "inert": true,
               "models": 18,
+              "one_figure": "5.00",
               "pairs": 153,
               "reference": [
                 {
@@ -23638,6 +23658,7 @@
               "distinct_as_printed": 2,
               "inert": false,
               "models": 18,
+              "one_figure": null,
               "pairs": 153,
               "reference": [
                 {
@@ -23665,6 +23686,7 @@
               "distinct_as_printed": 15,
               "inert": false,
               "models": 18,
+              "one_figure": null,
               "pairs": 153,
               "reference": [
                 {
@@ -23692,6 +23714,7 @@
               "distinct_as_printed": 1,
               "inert": true,
               "models": 18,
+              "one_figure": "5.00",
               "pairs": 153,
               "reference": [
                 {
@@ -23719,6 +23742,7 @@
               "distinct_as_printed": 8,
               "inert": false,
               "models": 18,
+              "one_figure": null,
               "pairs": 153,
               "reference": [
                 {
@@ -25259,6 +25283,7 @@
               "distinct_as_printed": 16,
               "inert": false,
               "models": 18,
+              "one_figure": null,
               "pairs": 153,
               "reference": [
                 {
@@ -25286,6 +25311,7 @@
               "distinct_as_printed": 17,
               "inert": false,
               "models": 18,
+              "one_figure": null,
               "pairs": 153,
               "reference": [
                 {
@@ -25313,6 +25339,7 @@
               "distinct_as_printed": 10,
               "inert": false,
               "models": 18,
+              "one_figure": null,
               "pairs": 153,
               "reference": [
                 {
@@ -25340,6 +25367,7 @@
               "distinct_as_printed": 1,
               "inert": true,
               "models": 18,
+              "one_figure": "5.00",
               "pairs": 153,
               "reference": [
                 {
@@ -25367,6 +25395,7 @@
               "distinct_as_printed": 15,
               "inert": false,
               "models": 18,
+              "one_figure": null,
               "pairs": 153,
               "reference": [
                 {
@@ -25394,6 +25423,7 @@
               "distinct_as_printed": 13,
               "inert": false,
               "models": 18,
+              "one_figure": null,
               "pairs": 153,
               "reference": [
                 {
@@ -25421,6 +25451,7 @@
               "distinct_as_printed": 5,
               "inert": false,
               "models": 18,
+              "one_figure": null,
               "pairs": 153,
               "reference": [
                 {
@@ -25448,6 +25479,7 @@
               "distinct_as_printed": 10,
               "inert": false,
               "models": 18,
+              "one_figure": null,
               "pairs": 153,
               "reference": [
                 {

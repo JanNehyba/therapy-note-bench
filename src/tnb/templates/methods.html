@@ -1241,7 +1241,9 @@ function renderOrdering(data) {
     weight is the one convention the order embeds. The rows below recompute the order with
     each column counted twice and with the reference rows removed, and say who is first under
     each, how many systems change place, the furthest any moves, and Spearman against the
-    equal-weight order.`}</p>`];
+    equal-weight order. A doubled column marked <em>one figure for every model</em> places every
+    model equally, whatever weight it carries, so its <em>Moved</em> of 0 is arithmetic and not a
+    reweighting the order survived.`}</p>`];
   const shown = new Set();
   tables.forEach(table => {
     const ordering = table.ordering, sens = ordering.sensitivity;
@@ -1252,9 +1254,14 @@ function renderOrdering(data) {
       `<tr><td>${T`every column once`}</td><td>${names(sens.baseline.first)}</td>` +
       `<td>${names(sens.baseline.second)}</td><td>—</td><td>—</td><td>—</td></tr>`,
     ].concat(sens.variants.map(v => {
-      const what = v.name === 'models_only'
+      const what = (v.name === 'models_only'
         ? T`reference rows removed (${v.dropped.length})`
-        : T`${esc(labelIn(table, v.column))} counted twice`;
+        : T`${esc(labelIn(table, v.column))} counted twice`)
+        // A doubled column that prints one figure for every model places them
+        // all equally, so the Moved cell beside it is 0 by arithmetic and is
+        // not evidence that the order held.
+        + (v.column_inert
+          ? ` <span class="pending-mark">${T`one figure for every model`}</span>` : '');
       const moved = v.name === 'models_only'
         ? T`${v.reversed_pairs} pair(s) reversed`
         : `${v.moved}`;

@@ -52,6 +52,58 @@ def _scored(system_id: str, completeness: float, **overrides) -> Row:
     return _row(system_id=system_id, **{**judged, **overrides})
 
 
+def test_the_order_caveat_names_a_flat_column_where_the_table_prints_it():
+    """And names every one of them, in the instrument's order, not sorted.
+
+    A column every model prints one figure on cannot move a row under any
+    weighting, so the movement figures beside it are arithmetic; the clause
+    saying so is checked by a reader against the cells in front of them, and
+    `sensitivity.inert_columns` is alphabetical. PDSQI-9's order is Useful,
+    Organized, Synthesized -- three of the eight that are exactly this under
+    `gemini-3.1-pro-preview` on the published table.
+    """
+    from tnb.scoring import pdsqi
+
+    def row(system_id: str, flat: float, varying: float, **overrides) -> Row:
+        # Every attribute answered, so the row is placed on all eight columns.
+        # Three of them carry one figure for every model and the rest vary.
+        headline = {key: varying for key in pdsqi.ATTRIBUTE_KEYS}
+        for key in ("useful", "organized", "synthesized"):
+            headline[key] = flat
+        return _row(
+            system_id=system_id,
+            track=results.TRACK_PDSQI,
+            judge_model="claude-opus-5",
+            judge_prompt_version="pdsqi9-note-v1",
+            judge_settings={"model": "claude-opus-5", "thinking_budget": 256},
+            n_sessions_scored=50,
+            metrics=Metrics(headline=headline),
+            **overrides,
+        )
+
+    data = report.build(
+        [
+            row("gemma4", 5.0, 4.8),
+            row("glm-5.2", 5.0, 4.2),
+            row("therapist", 4.4, 4.5, system_type="reference-human"),
+        ]
+    )
+    table = data["tables"][0]
+    assert table["ordering"]["sensitivity"]["inert_columns"] == [
+        "organized",
+        "synthesized",
+        "useful",
+    ], "the fixture no longer plants three flat columns, or the sort order changed"
+
+    section = report.render_readme_section(data)
+    heads = {column["key"]: column["label"] for column in table["columns"]}
+    wanted = ", ".join(f"**{heads[key]}**" for key in ("useful", "organized", "synthesized"))
+    assert f"3 of those columns print one figure for every model ({wanted})" in section, (
+        "the README clause does not name the flat columns in the instrument's own order: "
+        f"{section[-900:]}"
+    )
+
+
 # --- what may share a table -------------------------------------------------
 
 

@@ -2186,3 +2186,87 @@ def test_a_link_to_one_table_is_left_alone(tmp_path):
 
     assert wrote["hashSets"] == []
     assert wrote["replaced"] == [], "the address was rewritten for a link that named a table"
+
+
+def test_a_column_every_model_prints_one_figure_on_is_marked_as_that(tmp_path):
+    """The order is a mean of places, so such a column places everybody equally.
+
+    It adds the same place to every mean and cannot move a row, and the
+    weighting panel then reports 0 moved -- which reads as an order that
+    survived a reweighting when it means a column with nothing to say. Measured
+    on the published tables on 2026-11-04: three of PDSQI-9's eight columns
+    print 5.00 for all twenty models under one judge, dropping all three moves
+    0 of 18 models, and on each of them the only row the judge marks down is
+    the therapist's. So the table said twenty models are better organised than
+    a therapist on a column that separated no two models. What this holds is
+    the label, not the order: the order is untouched on purpose.
+    """
+    from tnb import report
+
+    def rows(faithfulness):
+        return [
+            _row(
+                system,
+                "a-judge",
+                completeness,
+                system_type=kind,
+                metrics=Metrics(
+                    headline={
+                        "completeness": completeness,
+                        "conciseness": completeness,
+                        "faithfulness": faithfulness(system),
+                    },
+                    by_section={"subjective": {"completeness": completeness}},
+                    detail={"subjective-symptoms": completeness},
+                ),
+            )
+            for system, completeness, kind in (
+                ("x", 0.9, "model"),
+                ("y", 0.5, "model"),
+                ("z", 0.1, "model"),
+                ("therapist", 0.4, "reference-human"),
+            )
+        ]
+
+    # Every model at the ceiling of one column, the therapist alone below it:
+    # the shape the published PDSQI table has, planted small enough to read.
+    data = report.build(rows(lambda system: 4.4 if system == "therapist" else 5.0))
+    table = data["tables"][0]
+    sens = table["ordering"]["sensitivity"]
+    found = next(c for c in sens["columns"] if c["column"] == "faithfulness")
+    assert found["inert"] and found["one_figure"] == "5.00" and found["models"] == 3, found
+    assert sens["inert_columns"] == ["faithfulness"], sens["inert_columns"]
+
+    label = next(c["label"] for c in table["columns"] if c["key"] == "faithfulness")
+    human = next(r["label"] for r in table["rows"] if r["system_id"] == "therapist")
+    drawn = _flat(_run(report.render_page(data), tmp_path, panel="table-host"))
+
+    assert "same for every model" in drawn, (
+        "the column is not marked; a reader sees a column of identical figures and no reason "
+        "to read it as anything but a measurement"
+    )
+    assert "All 3 models here print <strong>5.00</strong>" in drawn, (
+        f"the legend does not say what every model prints: {drawn[-600:]}"
+    )
+    assert f"The only row it tells apart is <code>{human}</code> (below all models)" in drawn, (
+        "the legend does not name the one row this column separates, which is the published "
+        f"claim it carries: {drawn[-600:]}"
+    )
+    assert "One of those columns prints one figure for every model" in drawn, (
+        "the sentence under the table still offers its movement figures without saying which "
+        "column no weighting could have moved"
+    )
+    assert f"<strong>{label}</strong>), so no weighting of it could move a row" in drawn, (
+        f"the clause does not name the column: {drawn[-600:]}"
+    )
+
+    # And none of it where every column tells the models apart. Without this the
+    # label could be printed unconditionally and the test would still pass.
+    varied = report.build(
+        rows(lambda system: {"x": 5.0, "y": 4.5, "z": 4.0, "therapist": 4.4}[system])
+    )
+    assert varied["tables"][0]["ordering"]["sensitivity"]["inert_columns"] == []
+    quiet = _flat(_run(report.render_page(varied), tmp_path, panel="table-host"))
+
+    assert "same for every model" not in quiet, "a column that tells the models apart is marked"
+    assert "one figure for every model" not in quiet, "the clause is drawn with nothing to report"

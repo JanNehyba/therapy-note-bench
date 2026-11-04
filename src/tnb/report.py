@@ -1961,13 +1961,37 @@ def _order_caveat(table: dict) -> str:
     sens = ordering["sensitivity"]
     labels = {row["system_id"]: row["label"] for row in table["rows"]}
     first = ", ".join(f"`{labels.get(s, s)}`" for s in sens["first_under_any"])
+    # The same clause the page draws, in the same sentence: a column every
+    # model prints one figure on places them all equally, so no weighting of
+    # it could have moved anybody and the movement figures are not evidence
+    # about it. Three of PDSQI-9's eight columns under one judge, 2026-11-04.
+    # In the table's own column order, as the page names them: `inert_columns` is
+    # sorted, and a reader checks the clause against the cells in front of them.
+    dead = set(sens.get("inert_columns") or [])
+    flat = [column["key"] for column in table["columns"] if column["key"] in dead]
+    heads = {column["key"]: column["label"] for column in table["columns"]}
+    named = ", ".join(f"**{heads[key]}**" for key in flat)
+    if not flat:
+        flat_clause = ""
+    elif len(flat) == 1:
+        flat_clause = (
+            f" One of those columns prints one figure for every model ({named}), so no "
+            f"weighting of it could move a row: the figures just given say nothing about it."
+        )
+    else:
+        flat_clause = (
+            f" {len(flat)} of those columns print one figure for every model ({named}), so "
+            f"no weighting of them could move a row: the figures just given say nothing "
+            f"about them."
+        )
     parts = [
         f"*Ordered by **mean place** over the {len(ordering['columns'])} columns of this "
         f"instrument, every column counting once — a convention, not a measurement: the columns "
         f"do not predict each other. Under the other weightings tried (each column counted twice, "
         f"and the reference rows removed) first place is held by {first}; at most "
         f"{sens['most_moved']} of {sens['n_systems']} systems change place and none by more than "
-        f"{sens['furthest']} ([how the order was built]({SITE_URL}methods.html#ordering)). Places "
+        f"{sens['furthest']} ([how the order was built]({SITE_URL}methods.html#ordering))."
+        f"{flat_clause} Places "
         f"are among all {len(table['rows'])} rows of the table, the reference systems included, "
         f"so the models' places can have gaps.*"
     ]

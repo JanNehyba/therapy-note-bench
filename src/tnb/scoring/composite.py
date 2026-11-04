@@ -191,9 +191,11 @@ def discrimination(
     separated nothing. `side` names that without computing a difference from it.
 
     `inert` is the one verdict here and it carries no threshold: the column
-    prints a single figure for every model. `tied_share` is published beside it
-    for the columns that are nearly that and is left to the reader, because a
-    floor on it would be a number nobody measured.
+    prints a single figure for every model, and `one_figure` is that figure so
+    the label a page draws cannot round it differently from the table.
+    `tied_share` is published beside it for the columns that are nearly that and
+    is left to the reader, because a floor on it would be a number nobody
+    measured.
     """
     models = sorted(set(scores) - set(reference))
     out: list[dict] = []
@@ -226,11 +228,20 @@ def discrimination(
                 "column": column,
                 "models": len(places),
                 "distinct_as_printed": len(shown),
+                # The figure itself, where there is exactly one, so a page can
+                # say "every model prints 5.00" without repeating the rounding
+                # the table printed. None otherwise: twenty figures are the
+                # column, not a fact about it.
+                "one_figure": sorted(shown)[0] if len(shown) == 1 else None,
                 "spread": round(max(values) - min(values), decimals + 2) if values else None,
                 "tied_pairs": tied,
                 "pairs": pairs,
                 "tied_share": round(tied / pairs, 3) if pairs else None,
-                "inert": len(shown) <= 1,
+                # Exactly one figure, not at most one. A column no model has at
+                # all places nobody, so every row of it is unplaced and the order
+                # never reaches it -- and "all 0 models print null" is a label
+                # that would lie about a column nobody measured.
+                "inert": len(shown) == 1,
                 "reference": beside,
             }
         )

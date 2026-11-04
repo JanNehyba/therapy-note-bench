@@ -632,6 +632,39 @@ function renderTable(table, index) {
     const all = byInstrument[name];
     if (all.length > 1 && all.every(one => one === all[0])) shared[name] = all[0];
   });
+  // What each column tells apart, read off the order's own sensitivity payload
+  // and not recomputed here. A column where every model prints the same figure
+  // gives all of them the same place, so it adds a constant to every mean and no
+  // weighting of it can move a row. Measured on the published tables on
+  // 2026-11-04: three of PDSQI-9's eight columns are that under one judge, and
+  // on each of them the only row the judge marks down is the therapist's -- so
+  // the table said twenty models are better organised than a therapist on a
+  // column that separated no two models.
+  const tellsApart = {};
+  ((table.ordering.sensitivity || {}).columns || []).forEach(found => {
+    tellsApart[found.column] = found;
+  });
+  // Its own name lookup: the one this function builds for the ordering note is
+  // declared further down, and reaching it from here is a dead page.
+  const rowLabel = id => {
+    const row = (table.rows || []).find(r => r.system_id === id);
+    return esc((row && row.label) || id);
+  };
+  const flatNote = key => {
+    const found = tellsApart[key];
+    if (!found || !found.inert || !found.one_figure) return '';
+    const apart = (found.reference || []).filter(r => r.side !== 'inside the models');
+    const which = apart.map(r => `<code>${rowLabel(r.system)}</code> (${esc(r.side)})`).join(', ');
+    const all = found.models === 1
+      ? T`The one model here prints`
+      : T`All ${found.models} models here print`;
+    return ` <em>${T`${all} <strong>${esc(found.one_figure)}</strong>, so this column places them
+      equally and no weighting of it can change their order.`} ${apart.length === 1
+      ? T`The only row it tells apart is ${which}.`
+      : apart.length
+      ? T`The rows it tells apart are ${which}.`
+      : T`It tells no row of this table apart.`}</em>`;
+  };
   const said = {};
   const legend = table.columns.map(c => {
     let head = '';
@@ -643,9 +676,12 @@ function renderTable(table, index) {
     return head +
       `<div class="measure"><dt>${esc(tr(c.label))} <span class="scale">${esc(c.scale)}</span>` +
       (c.anchored ? `<span class="ranks">${T`checked against people`}</span>` : '') +
+      ((tellsApart[c.key] || {}).inert
+        ? `<span class="inert">${T`same for every model`}</span>` : '') +
       `</dt><dd>${esc(tr(c.definition))}` +
       (c.caveat && shared[c.instrument] !== c.caveat
         ? ` <em>${esc(tr(c.caveat))}</em>` : '') +
+      flatNote(c.key) +
       (c.key === 'completeness' ? denominatorNote(table) : '') + `</dd></div>`;
   }).join('') + extraLegend(table);
   // Said under the table either way. Where the comparisons have been tested
@@ -763,13 +799,32 @@ function renderTable(table, index) {
     ? ''
     : T` (${rankable.filter(t => t.agrees).length} of ${rankable.length} rankable column pairs
         move together under both judges)`;
+  // Said where the movement figures are said. "At most 2 of 21 systems change
+  // place" is read as an order that holds under another weighting, and for a
+  // column every model prints the same figure on, no weighting of it could have
+  // moved anybody: that figure is arithmetic, not evidence.
+  // In the table's own column order. `inert_columns` is sorted, and a clause that
+  // names three columns in an order the table does not use is checked against the
+  // wrong three cells first.
+  const flatColumns = table.columns
+    .map(c => c.key).filter(key => (tellsApart[key] || {}).inert);
+  const flatNamed = flatColumns
+    .map(key => `<strong>${esc(colLabel(table, key))}</strong>`).join(', ');
+  const flatClause = !flatColumns.length
+    ? ''
+    : flatColumns.length === 1
+    ? ' ' + T`One of those columns prints one figure for every model (${flatNamed}), so no
+        weighting of it could move a row: the figures just given say nothing about it.`
+    : ' ' + T`${flatColumns.length} of those columns print one figure for every model
+        (${flatNamed}), so no weighting of them could move a row: the figures just given say
+        nothing about them.`;
   const orderingNote = T`Ordered by <strong>mean place</strong> over the ${ordering.columns.length}
     columns of this instrument, every column counting once &mdash; a convention, not a
     measurement: the columns do not predict each other${tensionClause}. Under the other weightings tried (each
     column counted twice, and the reference rows removed) first place is held by ${firstAny}; at
     most ${sens.most_moved} of ${sens.n_systems} systems change place and none by more than
-    ${sens.furthest} (<a href="methods.html#ordering">how the order was built</a>). Ties share a
-    place.`;
+    ${sens.furthest} (<a href="methods.html#ordering">how the order was built</a>).${flatClause}
+    Ties share a place.`;
   const anchorLabel = table.anchor_measure ? esc(colLabel(table, table.anchor_measure)) : '';
   const anchorNote = !table.anchor_measure
     ? T`<strong>No column of this table has been checked against people</strong>: nobody has rated
