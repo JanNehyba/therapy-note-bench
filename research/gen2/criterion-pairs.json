@@ -15,6 +15,7 @@
   "overlap_pairs_reciprocated": 17,
   "tension_pairs_undirected": 8,
   "entries_to_read": 6,
+  "claimed_one_way_and_distinguished_the_other": 2,
   "merge_proposal_entries": 7,
   "merge_proposal_pairs_undirected": 7,
   "merge_proposal_entries_that_are_not_pairs": 5
@@ -1347,6 +1348,36 @@
    ],
    "from_one_claim": false,
    "reading": "The only pair he named that the catalog does not record directly, though both sit in the same cluster through K34 and K30."
+  }
+ ],
+ "claimed_one_way_and_distinguished_the_other": [
+  {
+   "pair": [
+    "K11",
+    "K29"
+   ],
+   "claimed_by": [
+    "K29"
+   ],
+   "distinguished_by": [
+    "K11"
+   ],
+   "also_a_tension": true,
+   "why_it_matters": "One side names the other as measuring the same thing and the other sets it apart. A clustering cannot satisfy both, so this pair is left out of the clean claims and reported here instead. And the tensions field says the two compete for one resource, so the pair carries three incompatible labels in one file."
+  },
+  {
+   "pair": [
+    "K11",
+    "K31"
+   ],
+   "claimed_by": [
+    "K31"
+   ],
+   "distinguished_by": [
+    "K11"
+   ],
+   "also_a_tension": false,
+   "why_it_matters": "One side names the other as measuring the same thing and the other sets it apart. A clustering cannot satisfy both, so this pair is left out of the clean claims and reported here instead."
   }
  ],
  "merge_proposal_entries_that_are_not_pairs": [

@@ -271,3 +271,40 @@ def test_an_unclassified_merge_proposal_stops_the_build(pairs_mod):
     real = json.loads(pairs_mod.READ_ALOUD.read_text(encoding="utf-8"))
     assert len(pairs_mod.CLASSIFIED) == len(real["merge_proposals"])
     assert {tuple(e["named"]) for e in real["merge_proposals"]} == set(pairs_mod.CLASSIFIED)
+
+
+def test_a_pair_claimed_one_way_and_set_apart_the_other_is_reported(built):
+    """Found by the first test written against this artefact, and it is the catalog's.
+
+    The test expected K11-K31 to be absent from the clean claims and found it
+    there: K11's economy says `repetition is K31`, setting it apart, while K31's
+    redundancy lists K11 as an overlap. Both sentences are defensible alone and
+    as pair claims they disagree, and nothing could see it before because
+    nothing read the prose.
+
+    One is worse. K11-K29 is also in the tensions list, so one pair carries
+    three incompatible labels in one file: economy sets density apart, density
+    claims economy as an overlap, and the tensions field says the two compete
+    for the same resource. That is the panel's duplicate question and it has not
+    been asked.
+    """
+    rows = {
+        tuple(sorted(row["pair"])): row
+        for row in built["claimed_one_way_and_distinguished_the_other"]
+    }
+    assert set(rows) == {("K11", "K29"), ("K11", "K31")}
+    assert built["counts"]["claimed_one_way_and_distinguished_the_other"] == 2
+
+    assert rows[("K11", "K31")]["claimed_by"] == ["K31"]
+    assert rows[("K11", "K31")]["distinguished_by"] == ["K11"]
+    assert rows[("K11", "K31")]["also_a_tension"] is False
+
+    worse = rows[("K11", "K29")]
+    assert worse["also_a_tension"] is True
+    assert "three incompatible labels" in worse["why_it_matters"]
+    assert worse["claimed_by"] == ["K29"] and worse["distinguished_by"] == ["K11"]
+
+    # And the tensions list still carries it, so the three labels really are in
+    # one file rather than this artefact inventing a conflict.
+    tense = {tuple(sorted((t["from"], t["to"]))) for t in built["tensions"]}
+    assert ("K11", "K29") in tense

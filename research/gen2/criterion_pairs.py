@@ -305,6 +305,56 @@ def from_read_aloud(payload: dict) -> tuple[list[dict], list[dict]]:
     return pairs, not_claims
 
 
+def contradictions(pairs: list[dict], tensions: list[dict]) -> list[dict]:
+    """Pairs one criterion claims as an overlap and the other sets apart.
+
+    Found by the first test written against this artefact, which expected
+    K11-K31 to be absent from the clean claims and found it there. It is not a
+    fault in the reading: K11's economy says `repetition is K31`, setting it
+    apart, while K31's redundancy lists K11 as an overlap. Both sentences are
+    defensible on their own and as pair claims they disagree, and nobody could
+    see it before because nothing read the prose.
+
+    One of the two is worse than a disagreement. K11-K29 is *also* in the
+    tensions list, so one pair carries three incompatible labels in one file:
+    economy sets density apart, density claims economy as an overlap, and the
+    tensions field says the two compete for the same resource. The panel's
+    duplicate question is the right place for that and it is not asked yet.
+    """
+    listed: set[tuple[str, str]] = set()
+    remarked: set[tuple[str, str]] = set()
+    said: dict[tuple[str, str], dict[str, str]] = {}
+    for pair in pairs:
+        key = tuple(sorted((pair["from"], pair["to"])))
+        (listed if pair["where"] == "list" else remarked).add(key)
+        said.setdefault(key, {})[pair["from"]] = pair["where"]
+    tense = {tuple(sorted((t["from"], t["to"]))) for t in tensions}
+    out = []
+    for key in sorted(listed & remarked):
+        out.append(
+            {
+                "pair": list(key),
+                "claimed_by": sorted(c for c, where in said[key].items() if where == "list"),
+                "distinguished_by": sorted(
+                    c for c, where in said[key].items() if where == "remark"
+                ),
+                "also_a_tension": key in tense,
+                "why_it_matters": (
+                    "One side names the other as measuring the same thing and the other "
+                    "sets it apart. A clustering cannot satisfy both, so this pair is left "
+                    "out of the clean claims and reported here instead."
+                    + (
+                        " And the tensions field says the two compete for one resource, so "
+                        "the pair carries three incompatible labels in one file."
+                        if key in tense
+                        else ""
+                    )
+                ),
+            }
+        )
+    return out
+
+
 def undirected(pairs: list[dict], kind: str, *, directed: bool = True) -> list[dict]:
     """One row per unordered pair.
 
@@ -383,6 +433,7 @@ def build(catalog: dict) -> dict:
     aloud = json.loads(READ_ALOUD.read_text(encoding="utf-8"))
     proposed, not_claims = from_read_aloud(aloud)
     listed = [p for p in pairs if p["where"] == "list"]
+    clashes = contradictions(pairs, tensions)
     return {
         "what_this_is": (
             "Every pair claim this project recorded before any clustering existed: the "
@@ -440,6 +491,7 @@ def build(catalog: dict) -> dict:
             ),
             "tension_pairs_undirected": len(undirected(tensions, "tension")),
             "entries_to_read": len(read_these),
+            "claimed_one_way_and_distinguished_the_other": len(clashes),
             "merge_proposal_entries": len(aloud["merge_proposals"]),
             "merge_proposal_pairs_undirected": len(
                 undirected(proposed, "merge_proposal", directed=False)
@@ -449,6 +501,7 @@ def build(catalog: dict) -> dict:
         "overlaps": pairs,
         "tensions": tensions,
         "merge_proposals": proposed,
+        "claimed_one_way_and_distinguished_the_other": clashes,
         "merge_proposal_entries_that_are_not_pairs": not_claims,
         "undirected": {
             "overlaps": undirected(pairs, "overlaps"),
@@ -492,7 +545,9 @@ def main() -> int:
         f"merge proposals: {counts['merge_proposal_pairs_undirected']} pairs from "
         f"{counts['merge_proposal_entries']} entries, "
         f"{counts['merge_proposal_entries_that_are_not_pairs']} of which are not pairs | "
-        f"to read: {counts['entries_to_read']}"
+        f"to read: {counts['entries_to_read']} | "
+        f"claimed one way and distinguished the other: "
+        f"{counts['claimed_one_way_and_distinguished_the_other']}"
     )
     return 2 if found else 0
 
