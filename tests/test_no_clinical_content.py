@@ -210,6 +210,68 @@ def _relative(path: Path) -> str:
     return path.relative_to(REPO_ROOT).as_posix()
 
 
+def test_no_tracked_file_carries_a_rater_s_name(tracked_files):
+    """The one thing besides Czech and clinical text that must not be published.
+
+    The panel's four surnames live in `local/panel/raters.json`, gitignored, and
+    `panel_sheet.py` says why: no name enters this repository, which is public.
+    One sentence of `rater-comments-2026-11-02.json` carried the first rater's
+    full name from 2026-11-02 until 2026-11-05 -- in a commit that was never
+    pushed, and found by a search for something else. The file referred to him
+    positionally in its own `rater` field all along.
+
+    Skipped where the ignored file is absent, as CI and any other checkout is:
+    the names are the input this test needs and they are deliberately not here.
+    A surname is not a diacritic and not a record number, so the broad net above
+    cannot see one; this is its own door.
+    """
+    import json
+
+    source = REPO_ROOT / "local" / "panel" / "raters.json"
+    if not source.is_file():
+        pytest.skip(f"{source.name} is not on this machine; the surnames cannot be read")
+
+    entries = json.loads(source.read_text(encoding="utf-8"))
+    if isinstance(entries, dict):
+        entries = entries.get("raters") or []
+    surnames = sorted(
+        {
+            str(entry["surname"]).strip()
+            for entry in entries
+            if isinstance(entry, dict) and str(entry.get("surname", "")).strip()
+        }
+    )
+    assert surnames, f"{source.name} holds no surname; this test would pass on nothing"
+
+    # Folded to ASCII as well as written: a name reaches a JSON file either way,
+    # and the one that got through was the transliterated form.
+    import unicodedata
+
+    def folded(text: str) -> str:
+        stripped = unicodedata.normalize("NFKD", text)
+        return "".join(c for c in stripped if not unicodedata.combining(c)).casefold()
+
+    wanted = {folded(surname) for surname in surnames if len(surname) > 2}
+    found: list[str] = []
+    for path in tracked_files:
+        if path.is_relative_to(REPO_ROOT / "local"):
+            continue
+        text = _readable_text(path)
+        if text is None:
+            continue
+        hay = folded(text)
+        if any(name in hay for name in wanted):
+            found.append(_relative(path))
+
+    # The surnames are not printed. A failure names the file and the reader opens
+    # the ignored list themselves, which is the rule the rest of this module
+    # follows for everything it finds.
+    assert not found, (
+        "a panel rater's surname is in a tracked file, and this repository is public: "
+        + ", ".join(sorted(found))
+    )
+
+
 # --- the broad net ---------------------------------------------------------
 
 

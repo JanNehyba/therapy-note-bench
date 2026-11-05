@@ -1,6 +1,6 @@
 {
  "marker": "AUTHORED-INSTRUMENT-TEXT",
- "what_this_is": "The notes Tomas Rihacek left in the note column of his progress-note tab, read out of the live workbook on 2026-11-02 before the sheet was rebuilt.",
+ "what_this_is": "The notes the first rater left in the note column of his progress-note tab, read out of the live workbook on 2026-11-02 before the sheet was rebuilt.",
  "why_it_exists": "The note column is written from czech.json, which holds none of his words, so a rebuild overwrites it. These are the first thing the panel has produced and they would have been lost by a command nobody thought twice about.",
  "what_it_is_not": "Not a rating. Nobody has filled in a single answer in the essential column, in any of the four workbooks; this was checked in all four on 2026-11-02. So the round has not started and the pool may still change, which is what content_validity.what_is_rated.pool_changes_before_the_panel permits until an answer exists.",
  "date": "2026-11-02",
