@@ -185,3 +185,89 @@ def test_the_artefact_says_it_is_not_the_criterion(built):
     assert "development set" in built["what_it_is_not"]
     assert built["built_on"] == "2026-11-05"
     assert "before any clustering" in built["why_the_date_matters"]
+
+
+def test_seven_merge_proposals_are_two_pair_claims(built):
+    """The count of entries is not the count of claims, and one is a trap.
+
+    The plan treated the seven `merge_proposals` as seven pairs. One says of
+    itself "Not a merge proposal" -- he named K17 and K02 and corrected himself.
+    Three name one side only: a duplicate felt at K18, K07 and K05 and not said
+    against what, and filling the other half from the catalog would invent the
+    claim this set exists to check against. And the seventh reads like a claim
+    and is not: the entry names K23 and K22, and the record says *he chose
+    nothing on the offered merge*. A first attempt sniffed the prose and counted
+    it, which would have credited him with a merge he declined.
+    """
+    assert built["counts"]["merge_proposal_entries"] == 7
+    assert built["counts"]["merge_proposal_entries_that_are_not_pairs"] == 5
+    assert built["counts"]["merge_proposal_pairs_undirected"] == 7
+
+    not_pairs = {tuple(e["named"]) for e in built["merge_proposal_entries_that_are_not_pairs"]}
+    assert ("K23", "K22") in not_pairs, "a declined merge is credited as his claim"
+    assert ("K17", "K02") in not_pairs
+    assert {("K18", "unnamed"), ("K07", "unnamed"), ("K05", "unnamed")} <= not_pairs
+
+    claimed = {tuple(row["pair"]) for row in built["undirected"]["merge_proposals"]}
+    assert ("K22", "K23") not in claimed and ("K23", "K22") not in claimed
+    assert ("K42", "K48") in claimed, "the one pair the catalog does not record directly"
+
+    # Each refusal says why in its own words, not by pointing at the record.
+    for entry in built["merge_proposal_entries_that_are_not_pairs"]:
+        assert len(entry["why_it_is_not_a_pair"].split()) >= 8, entry["named"]
+        assert entry["the_record_says"]
+
+
+def test_a_group_claim_is_not_reported_as_six_observations(built):
+    """One claim about four criteria, not six independent ones.
+
+    He asked three times over whether the grammar criteria should be one, which
+    is one judgement covering a group. Expanded it is six pairs, and six pairs
+    that each look like a separate observation are stronger evidence than he
+    gave. Each carries the group it came from and the flag, for the same reason
+    a range expanded out of `overlaps` carries the fragment it was read from.
+
+    And a group has no direction, so the undirected view must not report one:
+    `named_by` would publish the order this code sorted them in as if he had
+    said it.
+    """
+    rows = {tuple(row["pair"]): row for row in built["undirected"]["merge_proposals"]}
+    grammar = [key for key, row in rows.items() if row["from_one_claim"]]
+    assert len(grammar) == 6, "four criteria in one claim are six pairs"
+    assert {code for key in grammar for code in key} == {"K41", "K44", "K45", "K47"}
+    assert all(rows[key]["group"] == ["K41", "K44", "K45", "K47"] for key in grammar)
+
+    assert rows[("K42", "K48")]["from_one_claim"] is False
+    for row in built["undirected"]["merge_proposals"]:
+        assert "named_by" not in row, "a group claim has no side that spoke"
+        assert "reciprocated" not in row
+
+    # The overlaps keep theirs, because there the direction is a fact.
+    assert all("named_by" in row for row in built["undirected"]["overlaps"])
+
+
+def test_an_unclassified_merge_proposal_stops_the_build(pairs_mod):
+    """Silence is the failure mode this guards.
+
+    Whether an entry is a pair claim is a reading, so it is written down once
+    rather than inferred from the prose each time -- inference got K23 wrong.
+    The cost of a table is that a new entry is not in it, and an entry skipped
+    for not being classified would vanish from the development set without
+    anybody being told.
+    """
+    payload = {
+        "merge_proposals": [
+            {
+                "named": ["K01", "K02"],
+                "his_words": "something he said",
+                "reading": "a reading nobody has written down yet",
+            }
+        ]
+    }
+    with pytest.raises(SystemExit, match="unclassified merge proposal"):
+        pairs_mod.from_read_aloud(payload)
+
+    # And every entry in the real record is classified, so the table is current.
+    real = json.loads(pairs_mod.READ_ALOUD.read_text(encoding="utf-8"))
+    assert len(pairs_mod.CLASSIFIED) == len(real["merge_proposals"])
+    assert {tuple(e["named"]) for e in real["merge_proposals"]} == set(pairs_mod.CLASSIFIED)

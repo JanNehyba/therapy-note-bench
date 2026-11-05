@@ -1,10 +1,11 @@
 {
- "what_this_is": "Every claim the catalog makes that one criterion relates to another, read out of candidates[].overlaps and candidates[].tensions. Derived, not authored: regenerate it with research/gen2/criterion_pairs.py --write.",
+ "what_this_is": "Every pair claim this project recorded before any clustering existed: the catalog's candidates[].overlaps and candidates[].tensions, and the investigator's own merge proposals from reading all forty-eight criteria aloud on 2026-10-26. Derived, not authored: regenerate it with research/gen2/criterion_pairs.py --write.",
  "built_on": "2026-11-05",
  "why_the_date_matters": "Both sources were written before any clustering existed and before the panel answered anything, so agreement with them is a check that does not depend on having seen the clusters. The panel has answered nothing as of this date.",
  "what_it_is_not": "Not the criterion for a clustering. That is the raters' own answers on the Podobnost tab, which the protocol designates and which do not exist yet: a pair any rater names is reported with their wording, a pair two or more name is published as a candidate duplicate and compared with what overlaps already records, and nothing is merged in this round. This is the development set.",
  "how_to_read_a_pair": "`where` is the segment of the sentence a pair came from. `list` is a positive claim that two criteria go together. `remark` is prose after a semicolon, which in this catalog names a criterion in order to distinguish it: K11 reads 'K05, K12; repetition is K31 and density K29', so K31 and K29 are what economy is not. A consumer that wants only the positive claims takes `where == list`. `lead` carries the verb where the prose had one, because 'encompasses' and 'runs through' are not 'overlaps with' and this file does not flatten them.",
  "expectation_for_clustering": "An overlap pair is expected to fall in one cluster and a tension pair is expected not to: two criteria that compete for the same resource behave in opposite directions in use. A tension pair inside one cluster is a finding to report, not an error to fix.",
+ "how_to_count_the_merge_proposals": "Seven entries, two pair claims. One says of itself that it is not a merge proposal: he named K17 and K02 and corrected himself. Three name one side only -- a duplicate felt at K18, K07 and K05 and not said against what -- and filling the other half from the catalog would invent the claim this set exists to check against. One objects that a statement is double, which is about a wording. The grammar group is four codes in one claim and expands to six pairs, each marked `from_one_claim`, because six observations and one observation about six pairs are not the same evidence.",
  "counts": {
   "candidates": 48,
   "overlap_pairs": 124,
@@ -13,7 +14,10 @@
   "overlap_pairs_undirected": 107,
   "overlap_pairs_reciprocated": 17,
   "tension_pairs_undirected": 8,
-  "entries_to_read": 6
+  "entries_to_read": 6,
+  "merge_proposal_entries": 7,
+  "merge_proposal_pairs_undirected": 7,
+  "merge_proposal_entries_that_are_not_pairs": 5
  },
  "overlaps": [
   {
@@ -1247,6 +1251,151 @@
    "already_recorded_at": null
   }
  ],
+ "merge_proposals": [
+  {
+   "from": "K41",
+   "to": "K44",
+   "kind": "merge_proposal",
+   "where": "named",
+   "group": [
+    "K41",
+    "K44",
+    "K45",
+    "K47"
+   ],
+   "from_one_claim": true,
+   "reading": "One merge proposal covering the grammar criteria of the language layer."
+  },
+  {
+   "from": "K41",
+   "to": "K45",
+   "kind": "merge_proposal",
+   "where": "named",
+   "group": [
+    "K41",
+    "K44",
+    "K45",
+    "K47"
+   ],
+   "from_one_claim": true,
+   "reading": "One merge proposal covering the grammar criteria of the language layer."
+  },
+  {
+   "from": "K41",
+   "to": "K47",
+   "kind": "merge_proposal",
+   "where": "named",
+   "group": [
+    "K41",
+    "K44",
+    "K45",
+    "K47"
+   ],
+   "from_one_claim": true,
+   "reading": "One merge proposal covering the grammar criteria of the language layer."
+  },
+  {
+   "from": "K44",
+   "to": "K45",
+   "kind": "merge_proposal",
+   "where": "named",
+   "group": [
+    "K41",
+    "K44",
+    "K45",
+    "K47"
+   ],
+   "from_one_claim": true,
+   "reading": "One merge proposal covering the grammar criteria of the language layer."
+  },
+  {
+   "from": "K44",
+   "to": "K47",
+   "kind": "merge_proposal",
+   "where": "named",
+   "group": [
+    "K41",
+    "K44",
+    "K45",
+    "K47"
+   ],
+   "from_one_claim": true,
+   "reading": "One merge proposal covering the grammar criteria of the language layer."
+  },
+  {
+   "from": "K45",
+   "to": "K47",
+   "kind": "merge_proposal",
+   "where": "named",
+   "group": [
+    "K41",
+    "K44",
+    "K45",
+    "K47"
+   ],
+   "from_one_claim": true,
+   "reading": "One merge proposal covering the grammar criteria of the language layer."
+  },
+  {
+   "from": "K42",
+   "to": "K48",
+   "kind": "merge_proposal",
+   "where": "named",
+   "group": [
+    "K42",
+    "K48"
+   ],
+   "from_one_claim": false,
+   "reading": "The only pair he named that the catalog does not record directly, though both sit in the same cluster through K34 and K30."
+  }
+ ],
+ "merge_proposal_entries_that_are_not_pairs": [
+  {
+   "named": [
+    "K17",
+    "K02"
+   ],
+   "why_it_is_not_a_pair": "The record says of itself 'Not a merge proposal': he named K17, reached for the question of who said what, and corrected himself -- 'ale to je asi jine kriterium'. What it found is that the name sent him somewhere the statement did not, which is a finding about the name.",
+   "the_record_says": "Not a merge proposal. The name sent him to a different criterion than the statement meant, which is a finding about the name.",
+   "his_words": "On K17 he said the thing he remembered discussing was whether the note can tell who said what, a third person or the client, and then corrected himself: 'ale to je asi jine kriterium'."
+  },
+  {
+   "named": [
+    "K18",
+    "unnamed"
+   ],
+   "why_it_is_not_a_pair": "He felt a duplicate and did not say against what. The record notes the catalog's first candidate without asserting it, which is the right way round: filling the other half from the catalog would invent the claim this set exists to check.",
+   "the_record_says": "He did not name the other half; the catalog's first candidate is K01.",
+   "his_words": "'ano souhlasim, ale toto je fakt duplikace s jinym'"
+  },
+  {
+   "named": [
+    "K07",
+    "unnamed"
+   ],
+   "why_it_is_not_a_pair": "Same shape as K18: a duplicate felt and not named.",
+   "the_record_says": "Same shape: a duplicate felt but not named.",
+   "his_words": "'ano, ale toto uz jsme resili'"
+  },
+  {
+   "named": [
+    "K05",
+    "unnamed"
+   ],
+   "why_it_is_not_a_pair": "Same shape again. K05 and K07 each point at the other without either being named, which is what the catalog records between them -- and an inference from two silences is still an inference.",
+   "the_record_says": "K07 and K05 each point at the other without either being named, which is what the catalog records between them.",
+   "his_words": "'a taky se mi to zda duplicitni s nejakym kriteriem'"
+  },
+  {
+   "named": [
+    "K23",
+    "K22"
+   ],
+   "why_it_is_not_a_pair": "He chose nothing on the offered merge. His answer was an objection that the statement is double, which is about a wording and comes from the source: MentalCLOUDS' acceptability parameters mix one property of the text with five about what working with it costs. Reading this as his pair claim would credit him with a merge he declined.",
+   "the_record_says": "His objection is right and it comes from the source: MentalCLOUDS' six acceptability parameters mix one property of the text, coherence, with five about what working with it costs.",
+   "his_words": "He chose nothing on the offered merge but objected that the statement is double: 'dvojvalne system a pouzil pro praxi, ale nevim jak zni original'."
+  }
+ ],
  "undirected": {
   "overlaps": [
    {
@@ -2425,6 +2574,97 @@
      "K29"
     ],
     "reciprocated": true
+   }
+  ],
+  "merge_proposals": [
+   {
+    "pair": [
+     "K41",
+     "K44"
+    ],
+    "group": [
+     "K41",
+     "K44",
+     "K45",
+     "K47"
+    ],
+    "from_one_claim": true
+   },
+   {
+    "pair": [
+     "K41",
+     "K45"
+    ],
+    "group": [
+     "K41",
+     "K44",
+     "K45",
+     "K47"
+    ],
+    "from_one_claim": true
+   },
+   {
+    "pair": [
+     "K41",
+     "K47"
+    ],
+    "group": [
+     "K41",
+     "K44",
+     "K45",
+     "K47"
+    ],
+    "from_one_claim": true
+   },
+   {
+    "pair": [
+     "K42",
+     "K48"
+    ],
+    "group": [
+     "K42",
+     "K48"
+    ],
+    "from_one_claim": false
+   },
+   {
+    "pair": [
+     "K44",
+     "K45"
+    ],
+    "group": [
+     "K41",
+     "K44",
+     "K45",
+     "K47"
+    ],
+    "from_one_claim": true
+   },
+   {
+    "pair": [
+     "K44",
+     "K47"
+    ],
+    "group": [
+     "K41",
+     "K44",
+     "K45",
+     "K47"
+    ],
+    "from_one_claim": true
+   },
+   {
+    "pair": [
+     "K45",
+     "K47"
+    ],
+    "group": [
+     "K41",
+     "K44",
+     "K45",
+     "K47"
+    ],
+    "from_one_claim": true
    }
   ]
  },

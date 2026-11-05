@@ -52,6 +52,76 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 OUT = HERE / "criterion-pairs.json"
 
+#: The investigator reading all forty-eight criteria aloud, before the panel had
+#: a sheet. Its `merge_proposals` are the third source of the development set.
+READ_ALOUD = HERE / "catalog" / "panel-read-aloud-2026-10-26.json"
+
+#: Which of the seven `merge_proposals` are claims that two criteria are the same
+#: thing. Decided by reading them, written here, and keyed on the codes the entry
+#: names, because the alternative is a parser guessing from prose -- and guessing
+#: got K23 wrong on the first attempt: the entry names two codes and reads like a
+#: claim, while the record says *he chose nothing on the offered merge*. Counting
+#: it would attribute to him a pair he declined.
+#:
+#: An entry that is not in this table stops the build rather than being skipped,
+#: so a new one cannot be lost by silence.
+CLASSIFIED: dict[tuple[str, ...], dict] = {
+    ("K17", "K02"): {
+        "is_a_pair_claim": False,
+        "because": (
+            "The record says of itself 'Not a merge proposal': he named K17, reached for the "
+            "question of who said what, and corrected himself -- 'ale to je asi jine "
+            "kriterium'. What it found is that the name sent him somewhere the statement did "
+            "not, which is a finding about the name."
+        ),
+    },
+    ("K44", "K45", "K47", "K41"): {
+        "is_a_pair_claim": True,
+        "because": (
+            "One claim covering the grammar criteria of the language layer, asked three times "
+            "over: he would group them into grammar being observed, and found the set too "
+            "finely cut."
+        ),
+    },
+    ("K42", "K48"): {
+        "is_a_pair_claim": True,
+        "because": (
+            "The only pair he named that the catalog does not record directly, which makes it "
+            "the one claim here that the overlaps cannot already answer."
+        ),
+    },
+    ("K18", "unnamed"): {
+        "is_a_pair_claim": False,
+        "because": (
+            "He felt a duplicate and did not say against what. The record notes the catalog's "
+            "first candidate without asserting it, which is the right way round: filling the "
+            "other half from the catalog would invent the claim this set exists to check."
+        ),
+    },
+    ("K07", "unnamed"): {
+        "is_a_pair_claim": False,
+        "because": "Same shape as K18: a duplicate felt and not named.",
+    },
+    ("K05", "unnamed"): {
+        "is_a_pair_claim": False,
+        "because": (
+            "Same shape again. K05 and K07 each point at the other without either being "
+            "named, which is what the catalog records between them -- and an inference from "
+            "two silences is still an inference."
+        ),
+    },
+    ("K23", "K22"): {
+        "is_a_pair_claim": False,
+        "because": (
+            "He chose nothing on the offered merge. His answer was an objection that the "
+            "statement is double, which is about a wording and comes from the source: "
+            "MentalCLOUDS' acceptability parameters mix one property of the text with five "
+            "about what working with it costs. Reading this as his pair claim would credit "
+            "him with a merge he declined."
+        ),
+    },
+}
+
 sys.path.insert(0, str(HERE / "catalog"))
 import catalog as catalog_mod  # noqa: E402
 
@@ -184,25 +254,100 @@ def from_tensions(catalog: dict) -> list[dict]:
     return pairs
 
 
-def undirected(pairs: list[dict], kind: str) -> list[dict]:
-    """One row per unordered pair, saying whether both sides named each other."""
+def from_read_aloud(payload: dict) -> tuple[list[dict], list[dict]]:
+    """The investigator's own pairs, and the entries that are not pairs.
+
+    Seven `merge_proposals` are not seven pairs and reading them as such would
+    invent claims this set exists to check against. One says of itself that it
+    is not a merge proposal: he named K17 and K02 and corrected himself. Three
+    name one side only -- a duplicate felt at K18, K07 and K05 and not said
+    against what -- and the record notes the catalog's first candidate without
+    asserting it, which is the right way round. One is an objection that a
+    statement is double, which is about a wording and not about a pair.
+
+    Two are usable: the grammar group of four codes in one claim, and K42-K48,
+    the only pair he named that the catalog does not record directly. The group
+    becomes six pairs, each marked as coming from one claim, because six
+    observations and one observation about six pairs are different evidence.
+    """
+    pairs: list[dict] = []
+    not_claims: list[dict] = []
+    for entry in payload["merge_proposals"]:
+        key = tuple(entry["named"])
+        if key not in CLASSIFIED:
+            raise SystemExit(f"unclassified merge proposal {key}; read it and record which it is")
+        verdict = CLASSIFIED[key]
+        reading = entry["reading"]
+        if not verdict["is_a_pair_claim"]:
+            not_claims.append(
+                {
+                    "named": entry["named"],
+                    "why_it_is_not_a_pair": verdict["because"],
+                    "the_record_says": reading,
+                    "his_words": entry["his_words"],
+                }
+            )
+            continue
+        group = sorted(code for code in entry["named"] if CODE.fullmatch(code))
+        for i, one in enumerate(group):
+            for other in group[i + 1 :]:
+                pairs.append(
+                    {
+                        "from": one,
+                        "to": other,
+                        "kind": "merge_proposal",
+                        "where": "named",
+                        "group": group,
+                        "from_one_claim": len(group) > 2,
+                        "reading": reading,
+                    }
+                )
+    return pairs, not_claims
+
+
+def undirected(pairs: list[dict], kind: str, *, directed: bool = True) -> list[dict]:
+    """One row per unordered pair.
+
+    `directed` says whether the source had a direction to report. The overlaps
+    do: K24 names K13 and K13 does not name K24, so which side spoke is a fact
+    about the claim and reciprocity makes it stronger. A merge proposal over a
+    group of criteria has no direction at all -- it is one claim about the group
+    -- so reporting a `named_by` for it would be publishing the order this code
+    happened to sort them in as if the investigator had said it.
+    """
     seen: dict[tuple[str, str], set[str]] = {}
+    group: dict[tuple[str, str], list[str] | None] = {}
     for pair in pairs:
         if pair["kind"] != kind:
             continue
         key = tuple(sorted((pair["from"], pair["to"])))
         seen.setdefault(key, set()).add(pair["from"])
+        group[key] = pair.get("group")
+    if directed:
+        return [
+            {"pair": list(key), "named_by": sorted(by), "reciprocated": len(by) == 2}
+            for key, by in sorted(seen.items())
+        ]
     return [
-        {"pair": list(key), "named_by": sorted(by), "reciprocated": len(by) == 2}
-        for key, by in sorted(seen.items())
+        {
+            "pair": list(key),
+            "group": group[key],
+            "from_one_claim": len(group[key] or []) > 2,
+        }
+        for key in sorted(seen)
     ]
 
 
-def problems(catalog: dict, pairs: list[dict], tensions: list[dict]) -> list[str]:
+def problems(
+    catalog: dict,
+    pairs: list[dict],
+    tensions: list[dict],
+    proposed: list[dict] | None = None,
+) -> list[str]:
     """What would make this artefact a record of something it did not read."""
     out: list[str] = []
     known = set(catalog_mod.ids(catalog, "candidates"))
-    for pair in pairs + tensions:
+    for pair in pairs + tensions + list(proposed or []):
         for side in ("from", "to"):
             if pair[side] not in known:
                 out.append(f"{pair['from']}: {pair[side]} is not a candidate")
@@ -235,12 +380,16 @@ def problems(catalog: dict, pairs: list[dict], tensions: list[dict]) -> list[str
 def build(catalog: dict) -> dict:
     pairs, read_these = from_overlaps(catalog)
     tensions = from_tensions(catalog)
+    aloud = json.loads(READ_ALOUD.read_text(encoding="utf-8"))
+    proposed, not_claims = from_read_aloud(aloud)
     listed = [p for p in pairs if p["where"] == "list"]
     return {
         "what_this_is": (
-            "Every claim the catalog makes that one criterion relates to another, read out "
-            "of candidates[].overlaps and candidates[].tensions. Derived, not authored: "
-            "regenerate it with research/gen2/criterion_pairs.py --write."
+            "Every pair claim this project recorded before any clustering existed: the "
+            "catalog's candidates[].overlaps and candidates[].tensions, and the "
+            "investigator's own merge proposals from reading all forty-eight criteria "
+            "aloud on 2026-10-26. Derived, not authored: regenerate it with "
+            "research/gen2/criterion_pairs.py --write."
         ),
         "built_on": BUILT_ON,
         "why_the_date_matters": (
@@ -270,6 +419,16 @@ def build(catalog: dict) -> dict:
             "opposite directions in use. A tension pair inside one cluster is a finding to "
             "report, not an error to fix."
         ),
+        "how_to_count_the_merge_proposals": (
+            "Seven entries, two pair claims. One says of itself that it is not a merge "
+            "proposal: he named K17 and K02 and corrected himself. Three name one side "
+            "only -- a duplicate felt at K18, K07 and K05 and not said against what -- and "
+            "filling the other half from the catalog would invent the claim this set "
+            "exists to check against. One objects that a statement is double, which is "
+            "about a wording. The grammar group is four codes in one claim and expands to "
+            "six pairs, each marked `from_one_claim`, because six observations and one "
+            "observation about six pairs are not the same evidence."
+        ),
         "counts": {
             "candidates": len(catalog["candidates"]),
             "overlap_pairs": len(pairs),
@@ -281,12 +440,20 @@ def build(catalog: dict) -> dict:
             ),
             "tension_pairs_undirected": len(undirected(tensions, "tension")),
             "entries_to_read": len(read_these),
+            "merge_proposal_entries": len(aloud["merge_proposals"]),
+            "merge_proposal_pairs_undirected": len(
+                undirected(proposed, "merge_proposal", directed=False)
+            ),
+            "merge_proposal_entries_that_are_not_pairs": len(not_claims),
         },
         "overlaps": pairs,
         "tensions": tensions,
+        "merge_proposals": proposed,
+        "merge_proposal_entries_that_are_not_pairs": not_claims,
         "undirected": {
             "overlaps": undirected(pairs, "overlaps"),
             "tensions": undirected(tensions, "tension"),
+            "merge_proposals": undirected(proposed, "merge_proposal", directed=False),
         },
         "entries_to_read": read_these,
     }
@@ -295,7 +462,9 @@ def build(catalog: dict) -> dict:
 def main() -> int:
     catalog = catalog_mod.load()
     payload = build(catalog)
-    found = problems(catalog, payload["overlaps"], payload["tensions"])
+    found = problems(
+        catalog, payload["overlaps"], payload["tensions"], payload["merge_proposals"]
+    )
     for line in found:
         print(line)
     if "--write" in sys.argv:
@@ -320,6 +489,9 @@ def main() -> int:
         f"{counts['overlap_pairs_reciprocated']} reciprocated | "
         f"from a remark: {counts['overlap_pairs_from_a_remark']} | "
         f"tensions: {counts['tension_pairs_undirected']} | "
+        f"merge proposals: {counts['merge_proposal_pairs_undirected']} pairs from "
+        f"{counts['merge_proposal_entries']} entries, "
+        f"{counts['merge_proposal_entries_that_are_not_pairs']} of which are not pairs | "
         f"to read: {counts['entries_to_read']}"
     )
     return 2 if found else 0
