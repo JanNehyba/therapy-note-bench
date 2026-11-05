@@ -63,6 +63,7 @@ EXPERT = "research/gen2/expert-input.json"
 LANGUAGE_CHECK = "research/gen2/catalog/language-source-check-2026-10-22.json"
 READ_ALOUD = "research/gen2/catalog/panel-read-aloud-2026-10-26.json"
 RATER_COMMENTS = "research/gen2/catalog/rater-comments-2026-11-02.json"
+PRAGMATIC_RUNS = "research/gen2/clustering/pragmatic-runs.json"
 CORE = "packages/therapy-note-eval-core/src/therapy_note_eval/"
 ALLOWED_CZECH: dict[str, str] = {
     CORE + "profiles.py": "Original bilingual profile instructions",
@@ -95,6 +96,11 @@ ALLOWED_CZECH: dict[str, str] = {
     "dated, because the inductive half of item generation is legitimate only if declared",
     RATER_COMMENTS: "AUTHORED-INSTRUMENT-TEXT: what the first rater wrote back about the "
     "instrument, quoted from his own note column. It quotes no note and no client",
+    PRAGMATIC_RUNS: "MODEL-DRAFTED-INSTRUMENT-TEXT: Czech names for groups of criteria, "
+    "proposed by the models that clustered them, with the answers they gave verbatim. "
+    "Its own marker because the other exceptions were written by a person and this was "
+    "not: nothing in it reaches a rater until the Czech has been written and read back. "
+    "It quotes no note and no client",
     READ_ALOUD: "AUTHORED-INSTRUMENT-TEXT: the investigator's own answers reading the "
     "forty-eight criteria aloud, so it quotes the instrument's Czech and his Czech about it. "
     "It quotes no note and no client",
@@ -291,6 +297,7 @@ def test_czech_exceptions_are_only_authored_gen2_resources(tracked_files):
         LANGUAGE_CHECK,
         READ_ALOUD,
         RATER_COMMENTS,
+        PRAGMATIC_RUNS,
     }
     # The bibliographic exception is a separate list with a separate rule, and
     # nothing published is on it.
@@ -304,6 +311,15 @@ def test_czech_exceptions_are_only_authored_gen2_resources(tracked_files):
     assert INSTRUMENT_MARKER in (REPO_ROOT / LANGUAGE_CHECK).read_text(encoding="utf-8")
     assert INSTRUMENT_MARKER in (REPO_ROOT / READ_ALOUD).read_text(encoding="utf-8")
     assert INSTRUMENT_MARKER in (REPO_ROOT / RATER_COMMENTS).read_text(encoding="utf-8")
+    # A marker of its own. Every other exception here is somebody's own words and
+    # this one is a model's, which is the difference between a draft to read back
+    # and text that has been read.
+    assert "MODEL-DRAFTED-INSTRUMENT-TEXT" in (REPO_ROOT / PRAGMATIC_RUNS).read_text(
+        encoding="utf-8"
+    )
+    assert INSTRUMENT_MARKER not in (REPO_ROOT / PRAGMATIC_RUNS).read_text(encoding="utf-8"), (
+        "a model's Czech may not be marked as authored"
+    )
     assert "AUTHORED-INVESTIGATOR-TEXT" in (REPO_ROOT / DECISIONS).read_text(encoding="utf-8")
     assert "AUTHORED-INVESTIGATOR-TEXT" in (REPO_ROOT / REVIEW_RECORD).read_text(encoding="utf-8")
     assert "AUTHORED-INVESTIGATOR-TEXT" in (REPO_ROOT / EXPERT).read_text(encoding="utf-8")

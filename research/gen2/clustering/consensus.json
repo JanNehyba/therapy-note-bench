@@ -1,0 +1,651 @@
+{
+ "what_this_is": "What the pragmatic runs agree on, what they refuse to place, and where that departs from the semantic clustering and from the claims the catalog recorded before any of this existed.",
+ "what_it_is_not": "Not the cluster column for a rater's sheet. The Czech names in the runs are a model's drafts, no opponent has tried to break these groups yet, and the criterion the protocol designates -- the raters' own answers on the Podobnost tab -- does not exist.",
+ "built_on": "2026-11-05",
+ "runs_used": [
+  "gpt-6-astra:1",
+  "gpt-6-astra:2",
+  "gpt-6-astra:3",
+  "gpt-6-astra:4",
+  "gpt-oss-120b:1",
+  "gpt-oss-120b:2",
+  "mistral-medium-3.5:1",
+  "mistral-medium-3.5:2"
+ ],
+ "families": [
+  "gpt-6-astra",
+  "gpt-oss-120b",
+  "mistral-medium-3.5"
+ ],
+ "criteria": 45,
+ "agreement": {
+  "pairs_of_runs": [
+   {
+    "left": "gpt-6-astra:1",
+    "right": "gpt-6-astra:2",
+    "same_model": true,
+    "criteria_compared": 35,
+    "ari": 0.687
+   },
+   {
+    "left": "gpt-6-astra:1",
+    "right": "gpt-6-astra:3",
+    "same_model": true,
+    "criteria_compared": 37,
+    "ari": 0.6849
+   },
+   {
+    "left": "gpt-6-astra:1",
+    "right": "gpt-6-astra:4",
+    "same_model": true,
+    "criteria_compared": 32,
+    "ari": 0.482
+   },
+   {
+    "left": "gpt-6-astra:1",
+    "right": "gpt-oss-120b:1",
+    "same_model": false,
+    "criteria_compared": 32,
+    "ari": 0.4861
+   },
+   {
+    "left": "gpt-6-astra:1",
+    "right": "gpt-oss-120b:2",
+    "same_model": false,
+    "criteria_compared": 37,
+    "ari": 0.3887
+   },
+   {
+    "left": "gpt-6-astra:1",
+    "right": "mistral-medium-3.5:1",
+    "same_model": false,
+    "criteria_compared": 37,
+    "ari": 0.4355
+   },
+   {
+    "left": "gpt-6-astra:1",
+    "right": "mistral-medium-3.5:2",
+    "same_model": false,
+    "criteria_compared": 38,
+    "ari": 0.4218
+   },
+   {
+    "left": "gpt-6-astra:2",
+    "right": "gpt-6-astra:3",
+    "same_model": true,
+    "criteria_compared": 36,
+    "ari": 0.7118
+   },
+   {
+    "left": "gpt-6-astra:2",
+    "right": "gpt-6-astra:4",
+    "same_model": true,
+    "criteria_compared": 31,
+    "ari": 0.8655
+   },
+   {
+    "left": "gpt-6-astra:2",
+    "right": "gpt-oss-120b:1",
+    "same_model": false,
+    "criteria_compared": 32,
+    "ari": 0.5514
+   },
+   {
+    "left": "gpt-6-astra:2",
+    "right": "gpt-oss-120b:2",
+    "same_model": false,
+    "criteria_compared": 35,
+    "ari": 0.5383
+   },
+   {
+    "left": "gpt-6-astra:2",
+    "right": "mistral-medium-3.5:1",
+    "same_model": false,
+    "criteria_compared": 35,
+    "ari": 0.612
+   },
+   {
+    "left": "gpt-6-astra:2",
+    "right": "mistral-medium-3.5:2",
+    "same_model": false,
+    "criteria_compared": 36,
+    "ari": 0.427
+   },
+   {
+    "left": "gpt-6-astra:3",
+    "right": "gpt-6-astra:4",
+    "same_model": true,
+    "criteria_compared": 32,
+    "ari": 0.5324
+   },
+   {
+    "left": "gpt-6-astra:3",
+    "right": "gpt-oss-120b:1",
+    "same_model": false,
+    "criteria_compared": 34,
+    "ari": 0.5159
+   },
+   {
+    "left": "gpt-6-astra:3",
+    "right": "gpt-oss-120b:2",
+    "same_model": false,
+    "criteria_compared": 38,
+    "ari": 0.4161
+   },
+   {
+    "left": "gpt-6-astra:3",
+    "right": "mistral-medium-3.5:1",
+    "same_model": false,
+    "criteria_compared": 38,
+    "ari": 0.3348
+   },
+   {
+    "left": "gpt-6-astra:3",
+    "right": "mistral-medium-3.5:2",
+    "same_model": false,
+    "criteria_compared": 38,
+    "ari": 0.2136
+   },
+   {
+    "left": "gpt-6-astra:4",
+    "right": "gpt-oss-120b:1",
+    "same_model": false,
+    "criteria_compared": 27,
+    "ari": 0.4109
+   },
+   {
+    "left": "gpt-6-astra:4",
+    "right": "gpt-oss-120b:2",
+    "same_model": false,
+    "criteria_compared": 32,
+    "ari": 0.407
+   },
+   {
+    "left": "gpt-6-astra:4",
+    "right": "mistral-medium-3.5:1",
+    "same_model": false,
+    "criteria_compared": 31,
+    "ari": 0.5205
+   },
+   {
+    "left": "gpt-6-astra:4",
+    "right": "mistral-medium-3.5:2",
+    "same_model": false,
+    "criteria_compared": 32,
+    "ari": 0.3843
+   },
+   {
+    "left": "gpt-oss-120b:1",
+    "right": "gpt-oss-120b:2",
+    "same_model": true,
+    "criteria_compared": 36,
+    "ari": 0.4851
+   },
+   {
+    "left": "gpt-oss-120b:1",
+    "right": "mistral-medium-3.5:1",
+    "same_model": false,
+    "criteria_compared": 36,
+    "ari": 0.4928
+   },
+   {
+    "left": "gpt-oss-120b:1",
+    "right": "mistral-medium-3.5:2",
+    "same_model": false,
+    "criteria_compared": 36,
+    "ari": 0.547
+   },
+   {
+    "left": "gpt-oss-120b:2",
+    "right": "mistral-medium-3.5:1",
+    "same_model": false,
+    "criteria_compared": 41,
+    "ari": 0.3378
+   },
+   {
+    "left": "gpt-oss-120b:2",
+    "right": "mistral-medium-3.5:2",
+    "same_model": false,
+    "criteria_compared": 41,
+    "ari": 0.3855
+   },
+   {
+    "left": "mistral-medium-3.5:1",
+    "right": "mistral-medium-3.5:2",
+    "same_model": true,
+    "criteria_compared": 41,
+    "ari": 0.3782
+   }
+  ],
+  "within_one_model_mean": 0.6034,
+  "within_one_model_n": 8,
+  "across_families_mean": 0.4414,
+  "across_families_n": 20,
+  "how_to_read_it": "Within one model, two runs differ only in the order the criteria were listed. Across families they differ in the model as well. If the first is high and the second is low, the grouping is the model's rather than the criteria's."
+ },
+ "pairs_together_in_every_comparable_run": [
+  {
+   "pair": [
+    "K01",
+    "K37"
+   ],
+   "labels": [
+    "Support of claims in the source",
+    "Numerical deviation"
+   ],
+   "runs": 8
+  },
+  {
+   "pair": [
+    "K01",
+    "K38"
+   ],
+   "labels": [
+    "Support of claims in the source",
+    "Named-entity deviation"
+   ],
+   "runs": 8
+  },
+  {
+   "pair": [
+    "K01",
+    "K39"
+   ],
+   "labels": [
+    "Support of claims in the source",
+    "Error inherited from the source"
+   ],
+   "runs": 7
+  },
+  {
+   "pair": [
+    "K02",
+    "K04"
+   ],
+   "labels": [
+    "Preservation of the originator of a statement",
+    "Certainty, hypothesis and agreement"
+   ],
+   "runs": 7
+  },
+  {
+   "pair": [
+    "K03",
+    "K04"
+   ],
+   "labels": [
+    "Time and change of state",
+    "Certainty, hypothesis and agreement"
+   ],
+   "runs": 7
+  },
+  {
+   "pair": [
+    "K19",
+    "K20"
+   ],
+   "labels": [
+    "Required elements of Czech medical documentation, where it applies",
+    "Compliance with the task's format"
+   ],
+   "runs": 8
+  },
+  {
+   "pair": [
+    "K21",
+    "K25"
+   ],
+   "labels": [
+    "Taking over care from the note",
+    "Support of the supervision task"
+   ],
+   "runs": 6
+  },
+  {
+   "pair": [
+    "K30",
+    "K48"
+   ],
+   "labels": [
+    "Language naturalness",
+    "Calque"
+   ],
+   "runs": 8
+  },
+  {
+   "pair": [
+    "K35",
+    "K36"
+   ],
+   "labels": [
+    "The interaction is described from both sides",
+    "The client's experience is in the note, not only their behaviour"
+   ],
+   "runs": 7
+  },
+  {
+   "pair": [
+    "K37",
+    "K38"
+   ],
+   "labels": [
+    "Numerical deviation",
+    "Named-entity deviation"
+   ],
+   "runs": 8
+  },
+  {
+   "pair": [
+    "K37",
+    "K39"
+   ],
+   "labels": [
+    "Numerical deviation",
+    "Error inherited from the source"
+   ],
+   "runs": 7
+  },
+  {
+   "pair": [
+    "K38",
+    "K39"
+   ],
+   "labels": [
+    "Named-entity deviation",
+    "Error inherited from the source"
+   ],
+   "runs": 7
+  },
+  {
+   "pair": [
+    "K44",
+    "K45"
+   ],
+   "labels": [
+    "Agreement and case",
+    "Non-existent word"
+   ],
+   "runs": 7
+  }
+ ],
+ "criteria_that_resist_placement": [
+  {
+   "criterion": "K08",
+   "no_property_settles_it": 7,
+   "runs_across_properties": 0,
+   "of_runs": 8,
+   "label": "Risk and safety"
+  },
+  {
+   "criterion": "K18",
+   "no_property_settles_it": 2,
+   "runs_across_properties": 2,
+   "of_runs": 8,
+   "label": "Traceability of claims to the source"
+  },
+  {
+   "criterion": "K23",
+   "no_property_settles_it": 4,
+   "runs_across_properties": 0,
+   "of_runs": 8,
+   "label": "Acceptability: would a professional use this in practice"
+  },
+  {
+   "criterion": "K32",
+   "no_property_settles_it": 3,
+   "runs_across_properties": 1,
+   "of_runs": 8,
+   "label": "Cultural competence evidenced in the note"
+  },
+  {
+   "criterion": "K33",
+   "no_property_settles_it": 4,
+   "runs_across_properties": 0,
+   "of_runs": 8,
+   "label": "Internal consistency within one note"
+  },
+  {
+   "criterion": "K34",
+   "no_property_settles_it": 0,
+   "runs_across_properties": 4,
+   "of_runs": 8,
+   "label": "Correct and appropriate professional terminology"
+  },
+  {
+   "criterion": "K09",
+   "no_property_settles_it": 0,
+   "runs_across_properties": 2,
+   "of_runs": 8,
+   "label": "Justification of created relations"
+  },
+  {
+   "criterion": "K16",
+   "no_property_settles_it": 2,
+   "runs_across_properties": 0,
+   "of_runs": 8,
+   "label": "Context of the record's creation"
+  },
+  {
+   "criterion": "K21",
+   "no_property_settles_it": 0,
+   "runs_across_properties": 2,
+   "of_runs": 8,
+   "label": "Taking over care from the note"
+  },
+  {
+   "criterion": "K40",
+   "no_property_settles_it": 2,
+   "runs_across_properties": 0,
+   "of_runs": 8,
+   "label": "Truncated note"
+  },
+  {
+   "criterion": "K04",
+   "no_property_settles_it": 1,
+   "runs_across_properties": 0,
+   "of_runs": 8,
+   "label": "Certainty, hypothesis and agreement"
+  },
+  {
+   "criterion": "K12",
+   "no_property_settles_it": 1,
+   "runs_across_properties": 0,
+   "of_runs": 8,
+   "label": "Organisation and orientation in the text"
+  },
+  {
+   "criterion": "K17",
+   "no_property_settles_it": 0,
+   "runs_across_properties": 1,
+   "of_runs": 8,
+   "label": "Information about third persons"
+  },
+  {
+   "criterion": "K28",
+   "no_property_settles_it": 1,
+   "runs_across_properties": 0,
+   "of_runs": 8,
+   "label": "Personalisation: a note about this person"
+  },
+  {
+   "criterion": "K29",
+   "no_property_settles_it": 1,
+   "runs_across_properties": 0,
+   "of_runs": 8,
+   "label": "Information density"
+  },
+  {
+   "criterion": "K35",
+   "no_property_settles_it": 1,
+   "runs_across_properties": 0,
+   "of_runs": 8,
+   "label": "The interaction is described from both sides"
+  },
+  {
+   "criterion": "K36",
+   "no_property_settles_it": 1,
+   "runs_across_properties": 0,
+   "of_runs": 8,
+   "label": "The client's experience is in the note, not only their behaviour"
+  },
+  {
+   "criterion": "K39",
+   "no_property_settles_it": 1,
+   "runs_across_properties": 0,
+   "of_runs": 8,
+   "label": "Error inherited from the source"
+  },
+  {
+   "criterion": "K42",
+   "no_property_settles_it": 0,
+   "runs_across_properties": 1,
+   "of_runs": 8,
+   "label": "Unexpected language switch"
+  },
+  {
+   "criterion": "K44",
+   "no_property_settles_it": 1,
+   "runs_across_properties": 0,
+   "of_runs": 8,
+   "label": "Agreement and case"
+  },
+  {
+   "criterion": "K45",
+   "no_property_settles_it": 1,
+   "runs_across_properties": 0,
+   "of_runs": 8,
+   "label": "Non-existent word"
+  },
+  {
+   "criterion": "K47",
+   "no_property_settles_it": 1,
+   "runs_across_properties": 0,
+   "of_runs": 8,
+   "label": "Diacritics"
+  }
+ ],
+ "against_recorded_claims": {
+  "overlaps_claimed": {
+   "pairs_in_the_pool": 95,
+   "mean_share_together": 0.425,
+   "together_in_every_comparable_run": 12,
+   "together_in_none": 26
+  },
+  "overlaps_distinguished": null,
+  "overlaps_contradicted": {
+   "pairs_in_the_pool": 2,
+   "mean_share_together": 0.8036,
+   "together_in_every_comparable_run": 0,
+   "together_in_none": 0
+  },
+  "tensions": {
+   "pairs_in_the_pool": 8,
+   "mean_share_together": 0.2768,
+   "together_in_every_comparable_run": 0,
+   "together_in_none": 3
+  },
+  "merge_proposals": {
+   "pairs_in_the_pool": 7,
+   "mean_share_together": 0.6327,
+   "together_in_every_comparable_run": 1,
+   "together_in_none": 0
+  },
+  "all_pairs": {
+   "pairs_in_the_pool": 988,
+   "mean_share_together": 0.1296,
+   "together_in_every_comparable_run": 25,
+   "together_in_none": 692
+  }
+ },
+ "against_the_semantic_side": {
+  "compared_at": "ten clusters, the depth the pragmatic runs chose for themselves",
+  "pairs_compared": 988,
+  "agree": 592,
+  "together_only_pragmatically": 60,
+  "together_only_semantically": 336,
+  "examples_together_only_pragmatically": [
+   [
+    "K03",
+    "K04"
+   ],
+   [
+    "K08",
+    "K14"
+   ],
+   [
+    "K08",
+    "K15"
+   ],
+   [
+    "K08",
+    "K17"
+   ],
+   [
+    "K08",
+    "K32"
+   ],
+   [
+    "K30",
+    "K48"
+   ],
+   [
+    "K31",
+    "K33"
+   ],
+   [
+    "K44",
+    "K45"
+   ]
+  ],
+  "examples_together_only_semantically": [
+   [
+    "K01",
+    "K07"
+   ],
+   [
+    "K01",
+    "K12"
+   ],
+   [
+    "K01",
+    "K13"
+   ],
+   [
+    "K01",
+    "K14"
+   ],
+   [
+    "K01",
+    "K16"
+   ],
+   [
+    "K01",
+    "K21"
+   ],
+   [
+    "K01",
+    "K23"
+   ],
+   [
+    "K01",
+    "K24"
+   ],
+   [
+    "K01",
+    "K25"
+   ],
+   [
+    "K01",
+    "K28"
+   ],
+   [
+    "K01",
+    "K30"
+   ],
+   [
+    "K01",
+    "K32"
+   ]
+  ]
+ }
+}

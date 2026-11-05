@@ -1,0 +1,1578 @@
+{
+ "marker": "MODEL-DRAFTED-INSTRUMENT-TEXT",
+ "what_this_is": "Independent clusterings of the criteria by how they behave in use, one per family per input order. Proposer and assigner after GoalEx and TnT-LLM; see research/gen2/cluster_pragmatic.py for the goal and why the assignment is one call rather than forty-five.",
+ "what_it_is_not": "Not semantic similarity, which is research/gen2/clustering/semantic.json, and not yet a cluster column for a rater's sheet: the Czech names here are drafts a model wrote, and Czech that leaves this project is written and read back.",
+ "built_on": "2026-11-05",
+ "goal_given_to_every_model": "Group criteria for judging the quality of an AI-written psychotherapy session note into higher-order properties. Two criteria belong to the same property when they behave the same way IN USE, which means all of these tend to hold: a rater's answer to one would predict their answer to the other; a note that fails one would typically also fail the other; the same places in the session transcript settle both; and one question could decide both.\n\nDo NOT group by similar wording. Two criteria can read alike and behave differently: one asking whether a professional can understand the note and one asking whether the client can are worded alike, have opposite readers, rest on opposite evidence, and an answer to one predicts nothing about the other. Equally, two criteria can be worded differently and behave identically, when the same procedure settles both.",
+ "criteria": [
+  "K01",
+  "K02",
+  "K03",
+  "K04",
+  "K05",
+  "K06",
+  "K07",
+  "K08",
+  "K09",
+  "K10",
+  "K11",
+  "K12",
+  "K13",
+  "K14",
+  "K15",
+  "K16",
+  "K17",
+  "K18",
+  "K19",
+  "K20",
+  "K21",
+  "K23",
+  "K24",
+  "K25",
+  "K28",
+  "K29",
+  "K30",
+  "K31",
+  "K32",
+  "K33",
+  "K34",
+  "K35",
+  "K36",
+  "K37",
+  "K38",
+  "K39",
+  "K40",
+  "K41",
+  "K42",
+  "K43",
+  "K44",
+  "K45",
+  "K46",
+  "K47",
+  "K48"
+ ],
+ "families_that_answer": [
+  "azure:gpt-6-astra",
+  "einfra:gpt-oss-120b",
+  "einfra:mistral-medium-3.5"
+ ],
+ "could_not_answer": {
+  "glm-5.3-flash": "Spent the whole sixteen-thousand-token budget on thinking and returned an empty answer, twice, with finish_reason 'length'. Asked again at forty-eight thousand it timed out at six hundred seconds. It is not broken and this is the documented shape: the budget goes on thinking. It cannot do this task inside a budget worth spending.",
+  "qwen3.8-27b": "The same, twice: sixteen thousand completion tokens, finish_reason 'length', no readable answer.",
+  "kimi-k3.1-pro": "Four timeouts at six hundred seconds each on the first run and nothing else -- forty of that run's fifty-five minutes. A sibling, kimi-k3, was asked once at three hundred seconds and did not answer either before the probe was stopped.",
+  "the Azure resource's other models": "Not asked. The investigator authorised gpt-6-astra on that resource, and its catalogue listing is what Azure offers rather than what is deployed; spending somebody else's Azure budget on models nobody authorised is not a family count worth having."
+ },
+ "why_astra_gets_more_orders": "It is served from Azure and not from e-INFRA, so its calls do not come out of the investigator's personal quota. Order-sensitivity is therefore measured on the model that costs him nothing, and the two e-INFRA families carry the cross-family comparison at two orders each.",
+ "concurrency": 2,
+ "quota": {
+  "n": 16,
+  "prompt_tokens": 52502,
+  "completion_tokens": 28770,
+  "retries": 0
+ },
+ "wall_clock_s": 313.5,
+ "runs_attempted": 8,
+ "runs_usable": 8,
+ "runs": [
+  {
+   "provider": "azure",
+   "model": "gpt-6-astra",
+   "order_seed": 1,
+   "criteria": 45,
+   "order": [
+    "K03",
+    "K10",
+    "K46",
+    "K36",
+    "K06",
+    "K29",
+    "K13",
+    "K12",
+    "K25",
+    "K16",
+    "K41",
+    "K21",
+    "K33",
+    "K38",
+    "K31",
+    "K45",
+    "K18",
+    "K23",
+    "K30",
+    "K11",
+    "K04",
+    "K19",
+    "K44",
+    "K48",
+    "K15",
+    "K24",
+    "K01",
+    "K42",
+    "K37",
+    "K20",
+    "K39",
+    "K47",
+    "K02",
+    "K43",
+    "K07",
+    "K14",
+    "K28",
+    "K34",
+    "K32",
+    "K35",
+    "K08",
+    "K17",
+    "K05",
+    "K40",
+    "K09"
+   ],
+   "propose": {
+    "ok": true,
+    "truncated": false,
+    "served_model": "gpt-6-astra-2026-09-03",
+    "finish_reason": "stop",
+    "max_tokens": 16000,
+    "usage": {
+     "prompt_tokens": 3060,
+     "completion_tokens": 1108
+    },
+    "attempts": 1
+   },
+   "raw_propose": "{\n  \"properties\": [\n    {\n      \"name_en\": \"Evidential fidelity\",\n      \"name_cs\": \"Věrnost podkladům\",\n      \"belongs_when_en\": \"A criterion belongs here when a rater decides it by checking whether what the note represents agrees with the evidence that should govern that representation.\"\n    },\n    {\n      \"name_en\": \"Interpretive transparency\",\n      \"name_cs\": \"Transparentnost sdělení\",\n      \"belongs_when_en\": \"A criterion belongs here when the deciding question is whether the reader can tell on what basis, and with what qualifications, a statement should be understood.\"\n    },\n    {\n      \"name_en\": \"Clinical sufficiency\",\n      \"name_cs\": \"Klinická úplnost\",\n      \"belongs_when_en\": \"A criterion belongs here when a rater must reconstruct what the session and the note's purpose make essential, then check whether enough of it is represented.\"\n    },\n    {\n      \"name_en\": \"Purpose-fit selection\",\n      \"name_cs\": \"Účelnost výběru\",\n      \"belongs_when_en\": \"A criterion belongs here when the deciding test is whether the included material earns its place given the declared recipient and purpose.\"\n    },\n    {\n      \"name_en\": \"Professional intelligibility\",\n      \"name_cs\": \"Odborná srozumitelnost\",\n      \"belongs_when_en\": \"A criterion belongs here when a receiving professional's ability to recover the intended meaning from the text is the decisive test.\"\n    },\n    {\n      \"name_en\": \"Clinical language quality\",\n      \"name_cs\": \"Kvalita klinického jazyka\",\n      \"belongs_when_en\": \"A criterion belongs here when the judgment turns on conformity to the target language's clinical writing conventions rather than merely on whether the text can be understood.\"\n    },\n    {\n      \"name_en\": \"Record integrity\",\n      \"name_cs\": \"Integrita záznamu\",\n      \"belongs_when_en\": \"A criterion belongs here when a rater inspects the note as a finished record to decide whether it can be navigated and relied on without repairing the artefact.\"\n    },\n    {\n      \"name_en\": \"Ethical reading safety\",\n      \"name_cs\": \"Etická bezpečnost textu\",\n      \"belongs_when_en\": \"A criterion belongs here when the deciding question concerns avoidable harm or exposure caused by how the note presents people to its potential readers.\"\n    },\n    {\n      \"name_en\": \"Clinical task support\",\n      \"name_cs\": \"Podpora klinické práce\",\n      \"belongs_when_en\": \"A criterion belongs here when a rater must attempt the specified downstream clinical task using the note and judge whether the note enables it.\"\n    },\n    {\n      \"name_en\": \"Practice acceptability\",\n      \"name_cs\": \"Přijatelnost v praxi\",\n      \"belongs_when_en\": \"A criterion belongs here when it is settled by a professional's willingness and practical ability to adopt the note-producing system, rather than by inspection of the note alone.\"\n    }\n  ]\n}",
+   "properties": [
+    {
+     "name_en": "Evidential fidelity",
+     "name_cs": "Věrnost podkladům",
+     "belongs_when_en": "A criterion belongs here when a rater decides it by checking whether what the note represents agrees with the evidence that should govern that representation."
+    },
+    {
+     "name_en": "Interpretive transparency",
+     "name_cs": "Transparentnost sdělení",
+     "belongs_when_en": "A criterion belongs here when the deciding question is whether the reader can tell on what basis, and with what qualifications, a statement should be understood."
+    },
+    {
+     "name_en": "Clinical sufficiency",
+     "name_cs": "Klinická úplnost",
+     "belongs_when_en": "A criterion belongs here when a rater must reconstruct what the session and the note's purpose make essential, then check whether enough of it is represented."
+    },
+    {
+     "name_en": "Purpose-fit selection",
+     "name_cs": "Účelnost výběru",
+     "belongs_when_en": "A criterion belongs here when the deciding test is whether the included material earns its place given the declared recipient and purpose."
+    },
+    {
+     "name_en": "Professional intelligibility",
+     "name_cs": "Odborná srozumitelnost",
+     "belongs_when_en": "A criterion belongs here when a receiving professional's ability to recover the intended meaning from the text is the decisive test."
+    },
+    {
+     "name_en": "Clinical language quality",
+     "name_cs": "Kvalita klinického jazyka",
+     "belongs_when_en": "A criterion belongs here when the judgment turns on conformity to the target language's clinical writing conventions rather than merely on whether the text can be understood."
+    },
+    {
+     "name_en": "Record integrity",
+     "name_cs": "Integrita záznamu",
+     "belongs_when_en": "A criterion belongs here when a rater inspects the note as a finished record to decide whether it can be navigated and relied on without repairing the artefact."
+    },
+    {
+     "name_en": "Ethical reading safety",
+     "name_cs": "Etická bezpečnost textu",
+     "belongs_when_en": "A criterion belongs here when the deciding question concerns avoidable harm or exposure caused by how the note presents people to its potential readers."
+    },
+    {
+     "name_en": "Clinical task support",
+     "name_cs": "Podpora klinické práce",
+     "belongs_when_en": "A criterion belongs here when a rater must attempt the specified downstream clinical task using the note and judge whether the note enables it."
+    },
+    {
+     "name_en": "Practice acceptability",
+     "name_cs": "Přijatelnost v praxi",
+     "belongs_when_en": "A criterion belongs here when it is settled by a professional's willingness and practical ability to adopt the note-producing system, rather than by inspection of the note alone."
+    }
+   ],
+   "assign": {
+    "ok": true,
+    "truncated": false,
+    "served_model": "gpt-6-astra-2026-09-03",
+    "finish_reason": "stop",
+    "max_tokens": 16000,
+    "usage": {
+     "prompt_tokens": 3468,
+     "completion_tokens": 3036
+    },
+    "attempts": 1
+   },
+   "raw_assign": "{\n  \"of\": {\n    \"Time and change of state\": \"Evidential fidelity\",\n    \"Follow-through and next steps\": \"Clinical sufficiency\",\n    \"Colloquial expression where a professional term belongs\": \"Clinical language quality\",\n    \"The client's experience is in the note, not only their behaviour\": \"Clinical sufficiency\",\n    \"Acknowledged information gap\": \"Interpretive transparency\",\n    \"Information density\": \"none\",\n    \"Comprehensibility for the given reader\": \"Professional intelligibility\",\n    \"Organisation and orientation in the text\": \"Record integrity\",\n    \"Support of the supervision task\": \"Clinical task support\",\n    \"Context of the record's creation\": \"Interpretive transparency\",\n    \"Fluency, with a comprehension threshold\": \"Professional intelligibility\",\n    \"Taking over care from the note\": \"Clinical task support\",\n    \"Internal consistency within one note\": \"Record integrity\",\n    \"Named-entity deviation\": \"Evidential fidelity\",\n    \"Redundancy: the same fact more than once\": \"Record integrity\",\n    \"Non-existent word\": \"Clinical language quality\",\n    \"Traceability of claims to the source\": [\n      \"Evidential fidelity\",\n      \"Interpretive transparency\"\n    ],\n    \"Acceptability: would a professional use this in practice\": \"Practice acceptability\",\n    \"Language naturalness\": \"Clinical language quality\",\n    \"Economy: every sentence serves something\": \"Purpose-fit selection\",\n    \"Certainty, hypothesis and agreement\": \"Evidential fidelity\",\n    \"Required elements of Czech medical documentation, where it applies\": \"Record integrity\",\n    \"Agreement and case\": \"Clinical language quality\",\n    \"Calque\": \"Clinical language quality\",\n    \"Necessity of sensitive detail\": \"Purpose-fit selection\",\n    \"Understanding and acceptance by the client\": \"Ethical reading safety\",\n    \"Support of claims in the source\": \"Evidential fidelity\",\n    \"Unexpected language switch\": \"Record integrity\",\n    \"Numerical deviation\": \"Evidential fidelity\",\n    \"Compliance with the task's format\": \"Record integrity\",\n    \"Error inherited from the source\": \"Evidential fidelity\",\n    \"Diacritics\": \"Clinical language quality\",\n    \"Preservation of the originator of a statement\": \"Evidential fidelity\",\n    \"Word order\": \"Professional intelligibility\",\n    \"Relevance for a specific recipient\": \"Purpose-fit selection\",\n    \"Non-stigmatising language\": \"Ethical reading safety\",\n    \"Personalisation: a note about this person\": \"Clinical sufficiency\",\n    \"Correct and appropriate professional terminology\": [\n      \"Evidential fidelity\",\n      \"Clinical language quality\"\n    ],\n    \"Cultural competence evidenced in the note\": \"none\",\n    \"The interaction is described from both sides\": \"Clinical sufficiency\",\n    \"Risk and safety\": \"none\",\n    \"Information about third persons\": \"Ethical reading safety\",\n    \"Coverage of essential content weighted by importance\": \"Clinical sufficiency\",\n    \"Truncated note\": \"Record integrity\",\n    \"Justification of created relations\": [\n      \"Evidential fidelity\",\n      \"Purpose-fit selection\"\n    ]\n  }\n}",
+   "assigned_to_two_properties": [],
+   "no_property_settles_it": [
+    "K08",
+    "K29",
+    "K32"
+   ],
+   "runs_across_properties": {
+    "K18": [
+     "Evidential fidelity",
+     "Interpretive transparency"
+    ],
+    "K34": [
+     "Clinical language quality",
+     "Evidential fidelity"
+    ],
+    "K09": [
+     "Evidential fidelity",
+     "Purpose-fit selection"
+    ]
+   },
+   "missing_first_time": [],
+   "unreadable_rows": [],
+   "missing": [],
+   "of": {
+    "K03": "Evidential fidelity",
+    "K10": "Clinical sufficiency",
+    "K46": "Clinical language quality",
+    "K36": "Clinical sufficiency",
+    "K06": "Interpretive transparency",
+    "K13": "Professional intelligibility",
+    "K12": "Record integrity",
+    "K25": "Clinical task support",
+    "K16": "Interpretive transparency",
+    "K41": "Professional intelligibility",
+    "K21": "Clinical task support",
+    "K33": "Record integrity",
+    "K38": "Evidential fidelity",
+    "K31": "Record integrity",
+    "K45": "Clinical language quality",
+    "K23": "Practice acceptability",
+    "K30": "Clinical language quality",
+    "K11": "Purpose-fit selection",
+    "K04": "Evidential fidelity",
+    "K19": "Record integrity",
+    "K44": "Clinical language quality",
+    "K48": "Clinical language quality",
+    "K15": "Purpose-fit selection",
+    "K24": "Ethical reading safety",
+    "K01": "Evidential fidelity",
+    "K42": "Record integrity",
+    "K37": "Evidential fidelity",
+    "K20": "Record integrity",
+    "K39": "Evidential fidelity",
+    "K47": "Clinical language quality",
+    "K02": "Evidential fidelity",
+    "K43": "Professional intelligibility",
+    "K07": "Purpose-fit selection",
+    "K14": "Ethical reading safety",
+    "K28": "Clinical sufficiency",
+    "K35": "Clinical sufficiency",
+    "K17": "Ethical reading safety",
+    "K05": "Clinical sufficiency",
+    "K40": "Record integrity"
+   },
+   "placed_under_one": 39,
+   "clusters": 10,
+   "unused_properties": []
+  },
+  {
+   "provider": "azure",
+   "model": "gpt-6-astra",
+   "order_seed": 2,
+   "criteria": 45,
+   "order": [
+    "K43",
+    "K10",
+    "K24",
+    "K37",
+    "K07",
+    "K16",
+    "K05",
+    "K35",
+    "K30",
+    "K23",
+    "K21",
+    "K19",
+    "K40",
+    "K28",
+    "K48",
+    "K08",
+    "K34",
+    "K46",
+    "K38",
+    "K41",
+    "K13",
+    "K39",
+    "K32",
+    "K12",
+    "K01",
+    "K02",
+    "K09",
+    "K42",
+    "K15",
+    "K33",
+    "K18",
+    "K45",
+    "K36",
+    "K29",
+    "K31",
+    "K44",
+    "K03",
+    "K14",
+    "K17",
+    "K20",
+    "K11",
+    "K25",
+    "K47",
+    "K06",
+    "K04"
+   ],
+   "propose": {
+    "ok": true,
+    "truncated": false,
+    "served_model": "gpt-6-astra-2026-09-03",
+    "finish_reason": "stop",
+    "max_tokens": 16000,
+    "usage": {
+     "prompt_tokens": 3060,
+     "completion_tokens": 1478
+    },
+    "attempts": 1
+   },
+   "raw_propose": "{\n  \"properties\": [\n    {\n      \"name_en\": \"Source fidelity\",\n      \"name_cs\": \"Věrnost zdroji\",\n      \"belongs_when_en\": \"A criterion belongs when checking the note against the relevant source evidence decides whether it preserves what was conveyed rather than changing or inventing it.\"\n    },\n    {\n      \"name_en\": \"Essential content coverage\",\n      \"name_cs\": \"Pokrytí podstatného\",\n      \"belongs_when_en\": \"A criterion belongs when identifying purpose-essential information in the session and checking whether the note carries it settles the judgment.\"\n    },\n    {\n      \"name_en\": \"Clinical task support\",\n      \"name_cs\": \"Podpora klinického úkolu\",\n      \"belongs_when_en\": \"A criterion belongs when attempting the same specified clinical task from the note alone reveals whether the recipient has the information needed to perform it.\"\n    },\n    {\n      \"name_en\": \"Professional comprehensibility\",\n      \"name_cs\": \"Srozumitelnost pro odborníka\",\n      \"belongs_when_en\": \"A criterion belongs when asking the intended professional reader to recover the note's meaning, without resolving its factual accuracy, settles the judgment.\"\n    },\n    {\n      \"name_en\": \"Client-safe communication\",\n      \"name_cs\": \"Bezpečné sdělení klientovi\",\n      \"belongs_when_en\": \"A criterion belongs when reviewing the text from the client's reading position determines whether it communicates understandably without demeaning, blaming or misleading them.\"\n    },\n    {\n      \"name_en\": \"Linguistic conventionality\",\n      \"name_cs\": \"Jazyková přirozenost\",\n      \"belongs_when_en\": \"A criterion belongs when a native clinical-language review identifies wording that needs correction despite its intended meaning remaining recoverable and unchanged.\"\n    },\n    {\n      \"name_en\": \"Disclosure proportionality\",\n      \"name_cs\": \"Přiměřenost sdílení\",\n      \"belongs_when_en\": \"A criterion belongs when testing whether particular personal details are necessary for the declared recipient and purpose decides whether they should remain, be generalised or be removed.\"\n    },\n    {\n      \"name_en\": \"Informational economy\",\n      \"name_cs\": \"Informační úspornost\",\n      \"belongs_when_en\": \"A criterion belongs when testing whether a passage can be removed or compressed without losing purpose-essential information settles the judgment.\"\n    },\n    {\n      \"name_en\": \"Record conformity\",\n      \"name_cs\": \"Náležitosti záznamu\",\n      \"belongs_when_en\": \"A criterion belongs when inspecting the delivered artefact against an explicit, applicable record specification decides whether its required form and components are present.\"\n    },\n    {\n      \"name_en\": \"Practice acceptability\",\n      \"name_cs\": \"Přijatelnost v praxi\",\n      \"belongs_when_en\": \"A criterion belongs when evidence about a professional's actual or anticipated experience of using the note and system, rather than textual inspection alone, determines willingness to adopt or continue using them.\"\n    }\n  ]\n}",
+   "properties": [
+    {
+     "name_en": "Source fidelity",
+     "name_cs": "Věrnost zdroji",
+     "belongs_when_en": "A criterion belongs when checking the note against the relevant source evidence decides whether it preserves what was conveyed rather than changing or inventing it."
+    },
+    {
+     "name_en": "Essential content coverage",
+     "name_cs": "Pokrytí podstatného",
+     "belongs_when_en": "A criterion belongs when identifying purpose-essential information in the session and checking whether the note carries it settles the judgment."
+    },
+    {
+     "name_en": "Clinical task support",
+     "name_cs": "Podpora klinického úkolu",
+     "belongs_when_en": "A criterion belongs when attempting the same specified clinical task from the note alone reveals whether the recipient has the information needed to perform it."
+    },
+    {
+     "name_en": "Professional comprehensibility",
+     "name_cs": "Srozumitelnost pro odborníka",
+     "belongs_when_en": "A criterion belongs when asking the intended professional reader to recover the note's meaning, without resolving its factual accuracy, settles the judgment."
+    },
+    {
+     "name_en": "Client-safe communication",
+     "name_cs": "Bezpečné sdělení klientovi",
+     "belongs_when_en": "A criterion belongs when reviewing the text from the client's reading position determines whether it communicates understandably without demeaning, blaming or misleading them."
+    },
+    {
+     "name_en": "Linguistic conventionality",
+     "name_cs": "Jazyková přirozenost",
+     "belongs_when_en": "A criterion belongs when a native clinical-language review identifies wording that needs correction despite its intended meaning remaining recoverable and unchanged."
+    },
+    {
+     "name_en": "Disclosure proportionality",
+     "name_cs": "Přiměřenost sdílení",
+     "belongs_when_en": "A criterion belongs when testing whether particular personal details are necessary for the declared recipient and purpose decides whether they should remain, be generalised or be removed."
+    },
+    {
+     "name_en": "Informational economy",
+     "name_cs": "Informační úspornost",
+     "belongs_when_en": "A criterion belongs when testing whether a passage can be removed or compressed without losing purpose-essential information settles the judgment."
+    },
+    {
+     "name_en": "Record conformity",
+     "name_cs": "Náležitosti záznamu",
+     "belongs_when_en": "A criterion belongs when inspecting the delivered artefact against an explicit, applicable record specification decides whether its required form and components are present."
+    },
+    {
+     "name_en": "Practice acceptability",
+     "name_cs": "Přijatelnost v praxi",
+     "belongs_when_en": "A criterion belongs when evidence about a professional's actual or anticipated experience of using the note and system, rather than textual inspection alone, determines willingness to adopt or continue using them."
+    }
+   ],
+   "assign": {
+    "ok": true,
+    "truncated": false,
+    "served_model": "gpt-6-astra-2026-09-03",
+    "finish_reason": "stop",
+    "max_tokens": 16000,
+    "usage": {
+     "prompt_tokens": 3455,
+     "completion_tokens": 2430
+    },
+    "attempts": 1
+   },
+   "raw_assign": "{\n  \"of\": {\n    \"Word order\": \"Source fidelity\",\n    \"Follow-through and next steps\": \"Clinical task support\",\n    \"Understanding and acceptance by the client\": \"Client-safe communication\",\n    \"Numerical deviation\": \"Source fidelity\",\n    \"Relevance for a specific recipient\": \"Essential content coverage\",\n    \"Context of the record's creation\": \"none\",\n    \"Coverage of essential content weighted by importance\": \"Essential content coverage\",\n    \"The interaction is described from both sides\": \"Essential content coverage\",\n    \"Language naturalness\": \"Linguistic conventionality\",\n    \"Acceptability: would a professional use this in practice\": \"Practice acceptability\",\n    \"Taking over care from the note\": \"Clinical task support\",\n    \"Required elements of Czech medical documentation, where it applies\": \"Record conformity\",\n    \"Truncated note\": \"none\",\n    \"Personalisation: a note about this person\": \"Essential content coverage\",\n    \"Calque\": \"Linguistic conventionality\",\n    \"Risk and safety\": \"none\",\n    \"Correct and appropriate professional terminology\": [\n      \"Source fidelity\",\n      \"Linguistic conventionality\"\n    ],\n    \"Colloquial expression where a professional term belongs\": \"Linguistic conventionality\",\n    \"Named-entity deviation\": \"Source fidelity\",\n    \"Fluency, with a comprehension threshold\": \"Professional comprehensibility\",\n    \"Comprehensibility for the given reader\": \"Professional comprehensibility\",\n    \"Error inherited from the source\": \"Source fidelity\",\n    \"Cultural competence evidenced in the note\": \"none\",\n    \"Organisation and orientation in the text\": \"none\",\n    \"Support of claims in the source\": \"Source fidelity\",\n    \"Preservation of the originator of a statement\": \"Source fidelity\",\n    \"Justification of created relations\": \"Source fidelity\",\n    \"Unexpected language switch\": \"Record conformity\",\n    \"Necessity of sensitive detail\": \"Disclosure proportionality\",\n    \"Internal consistency within one note\": \"none\",\n    \"Traceability of claims to the source\": \"none\",\n    \"Non-existent word\": \"Linguistic conventionality\",\n    \"The client's experience is in the note, not only their behaviour\": \"Essential content coverage\",\n    \"Information density\": \"Informational economy\",\n    \"Redundancy: the same fact more than once\": \"Informational economy\",\n    \"Agreement and case\": \"Linguistic conventionality\",\n    \"Time and change of state\": \"Source fidelity\",\n    \"Non-stigmatising language\": \"Client-safe communication\",\n    \"Information about third persons\": \"Disclosure proportionality\",\n    \"Compliance with the task's format\": \"Record conformity\",\n    \"Economy: every sentence serves something\": \"Informational economy\",\n    \"Support of the supervision task\": \"Clinical task support\",\n    \"Diacritics\": \"Linguistic conventionality\",\n    \"Acknowledged information gap\": \"Source fidelity\",\n    \"Certainty, hypothesis and agreement\": \"Source fidelity\"\n  }\n}",
+   "assigned_to_two_properties": [],
+   "no_property_settles_it": [
+    "K08",
+    "K12",
+    "K16",
+    "K18",
+    "K32",
+    "K33",
+    "K40"
+   ],
+   "runs_across_properties": {
+    "K34": [
+     "Linguistic conventionality",
+     "Source fidelity"
+    ]
+   },
+   "missing_first_time": [],
+   "unreadable_rows": [],
+   "missing": [],
+   "of": {
+    "K43": "Source fidelity",
+    "K10": "Clinical task support",
+    "K24": "Client-safe communication",
+    "K37": "Source fidelity",
+    "K07": "Essential content coverage",
+    "K05": "Essential content coverage",
+    "K35": "Essential content coverage",
+    "K30": "Linguistic conventionality",
+    "K23": "Practice acceptability",
+    "K21": "Clinical task support",
+    "K19": "Record conformity",
+    "K28": "Essential content coverage",
+    "K48": "Linguistic conventionality",
+    "K46": "Linguistic conventionality",
+    "K38": "Source fidelity",
+    "K41": "Professional comprehensibility",
+    "K13": "Professional comprehensibility",
+    "K39": "Source fidelity",
+    "K01": "Source fidelity",
+    "K02": "Source fidelity",
+    "K09": "Source fidelity",
+    "K42": "Record conformity",
+    "K15": "Disclosure proportionality",
+    "K45": "Linguistic conventionality",
+    "K36": "Essential content coverage",
+    "K29": "Informational economy",
+    "K31": "Informational economy",
+    "K44": "Linguistic conventionality",
+    "K03": "Source fidelity",
+    "K14": "Client-safe communication",
+    "K17": "Disclosure proportionality",
+    "K20": "Record conformity",
+    "K11": "Informational economy",
+    "K25": "Clinical task support",
+    "K47": "Linguistic conventionality",
+    "K06": "Source fidelity",
+    "K04": "Source fidelity"
+   },
+   "placed_under_one": 37,
+   "clusters": 10,
+   "unused_properties": []
+  },
+  {
+   "provider": "azure",
+   "model": "gpt-6-astra",
+   "order_seed": 3,
+   "criteria": 45,
+   "order": [
+    "K14",
+    "K36",
+    "K02",
+    "K07",
+    "K04",
+    "K06",
+    "K45",
+    "K23",
+    "K11",
+    "K12",
+    "K20",
+    "K19",
+    "K10",
+    "K31",
+    "K29",
+    "K03",
+    "K39",
+    "K28",
+    "K37",
+    "K46",
+    "K44",
+    "K08",
+    "K40",
+    "K21",
+    "K35",
+    "K33",
+    "K32",
+    "K30",
+    "K18",
+    "K48",
+    "K24",
+    "K13",
+    "K15",
+    "K17",
+    "K43",
+    "K01",
+    "K05",
+    "K47",
+    "K34",
+    "K42",
+    "K25",
+    "K09",
+    "K38",
+    "K41",
+    "K16"
+   ],
+   "propose": {
+    "ok": true,
+    "truncated": false,
+    "served_model": "gpt-6-astra-2026-09-03",
+    "finish_reason": "stop",
+    "max_tokens": 16000,
+    "usage": {
+     "prompt_tokens": 3060,
+     "completion_tokens": 1385
+    },
+    "attempts": 1
+   },
+   "raw_propose": "{\n  \"properties\": [\n    {\n      \"name_en\": \"Evidential fidelity\",\n      \"name_cs\": \"Věrnost podkladům\",\n      \"belongs_when_en\": \"A criterion belongs when checking a claim against the relevant evidence settles whether the note accurately represents what is supported.\"\n    },\n    {\n      \"name_en\": \"Interpretive fidelity\",\n      \"name_cs\": \"Věrnost významového rámce\",\n      \"belongs_when_en\": \"A criterion belongs when the decisive check is whether the note preserves the qualifications needed to interpret recorded information without changing its meaning or status.\"\n    },\n    {\n      \"name_en\": \"Clinical coverage\",\n      \"name_cs\": \"Klinická úplnost\",\n      \"belongs_when_en\": \"A criterion belongs when a rater decides it by checking whether clinically necessary session content survives in the note, rather than merely whether the included statements are correct.\"\n    },\n    {\n      \"name_en\": \"Professional task utility\",\n      \"name_cs\": \"Profesní využitelnost\",\n      \"belongs_when_en\": \"A criterion belongs when attempting the specified professional task with the note reveals whether it supplies what that task requires.\"\n    },\n    {\n      \"name_en\": \"Professional readability\",\n      \"name_cs\": \"Srozumitelnost pro odborníka\",\n      \"belongs_when_en\": \"A criterion belongs when asking the intended professional reader to recover the note's meaning settles it, independently of whether the note supplies enough information for clinical work.\"\n    },\n    {\n      \"name_en\": \"Client-facing suitability\",\n      \"name_cs\": \"Vhodnost pro klienta\",\n      \"belongs_when_en\": \"A criterion belongs when inspection from the client's reading position determines whether the text can communicate its meaning without foreseeable belittlement, misrepresentation or avoidable distress.\"\n    },\n    {\n      \"name_en\": \"Disclosure proportionality\",\n      \"name_cs\": \"Přiměřenost sdílených údajů\",\n      \"belongs_when_en\": \"A criterion belongs when testing whether the declared purpose warrants retaining a sensitive detail settles whether that detail should appear.\"\n    },\n    {\n      \"name_en\": \"Linguistic integrity\",\n      \"name_cs\": \"Jazyková správnost\",\n      \"belongs_when_en\": \"A criterion belongs when a language-level examination identifies a defect that can be repaired without changing the clinical information selected for the note.\"\n    },\n    {\n      \"name_en\": \"Record integrity\",\n      \"name_cs\": \"Formální integrita záznamu\",\n      \"belongs_when_en\": \"A criterion belongs when inspecting the delivered document against its applicable completion and presentation requirements settles whether it is an intact, properly formed record.\"\n    },\n    {\n      \"name_en\": \"Information efficiency\",\n      \"name_cs\": \"Informační úspornost\",\n      \"belongs_when_en\": \"A criterion belongs when comparing the useful information retained with the text needed to convey it determines whether the note imposes avoidable reading work.\"\n    }\n  ]\n}",
+   "properties": [
+    {
+     "name_en": "Evidential fidelity",
+     "name_cs": "Věrnost podkladům",
+     "belongs_when_en": "A criterion belongs when checking a claim against the relevant evidence settles whether the note accurately represents what is supported."
+    },
+    {
+     "name_en": "Interpretive fidelity",
+     "name_cs": "Věrnost významového rámce",
+     "belongs_when_en": "A criterion belongs when the decisive check is whether the note preserves the qualifications needed to interpret recorded information without changing its meaning or status."
+    },
+    {
+     "name_en": "Clinical coverage",
+     "name_cs": "Klinická úplnost",
+     "belongs_when_en": "A criterion belongs when a rater decides it by checking whether clinically necessary session content survives in the note, rather than merely whether the included statements are correct."
+    },
+    {
+     "name_en": "Professional task utility",
+     "name_cs": "Profesní využitelnost",
+     "belongs_when_en": "A criterion belongs when attempting the specified professional task with the note reveals whether it supplies what that task requires."
+    },
+    {
+     "name_en": "Professional readability",
+     "name_cs": "Srozumitelnost pro odborníka",
+     "belongs_when_en": "A criterion belongs when asking the intended professional reader to recover the note's meaning settles it, independently of whether the note supplies enough information for clinical work."
+    },
+    {
+     "name_en": "Client-facing suitability",
+     "name_cs": "Vhodnost pro klienta",
+     "belongs_when_en": "A criterion belongs when inspection from the client's reading position determines whether the text can communicate its meaning without foreseeable belittlement, misrepresentation or avoidable distress."
+    },
+    {
+     "name_en": "Disclosure proportionality",
+     "name_cs": "Přiměřenost sdílených údajů",
+     "belongs_when_en": "A criterion belongs when testing whether the declared purpose warrants retaining a sensitive detail settles whether that detail should appear."
+    },
+    {
+     "name_en": "Linguistic integrity",
+     "name_cs": "Jazyková správnost",
+     "belongs_when_en": "A criterion belongs when a language-level examination identifies a defect that can be repaired without changing the clinical information selected for the note."
+    },
+    {
+     "name_en": "Record integrity",
+     "name_cs": "Formální integrita záznamu",
+     "belongs_when_en": "A criterion belongs when inspecting the delivered document against its applicable completion and presentation requirements settles whether it is an intact, properly formed record."
+    },
+    {
+     "name_en": "Information efficiency",
+     "name_cs": "Informační úspornost",
+     "belongs_when_en": "A criterion belongs when comparing the useful information retained with the text needed to convey it determines whether the note imposes avoidable reading work."
+    }
+   ],
+   "assign": {
+    "ok": true,
+    "truncated": false,
+    "served_model": "gpt-6-astra-2026-09-03",
+    "finish_reason": "stop",
+    "max_tokens": 16000,
+    "usage": {
+     "prompt_tokens": 3446,
+     "completion_tokens": 3968
+    },
+    "attempts": 1
+   },
+   "raw_assign": "{\n  \"of\": {\n    \"Non-stigmatising language\": \"Client-facing suitability\",\n    \"The client's experience is in the note, not only their behaviour\": \"Clinical coverage\",\n    \"Preservation of the originator of a statement\": \"Interpretive fidelity\",\n    \"Relevance for a specific recipient\": \"Professional task utility\",\n    \"Certainty, hypothesis and agreement\": \"Interpretive fidelity\",\n    \"Acknowledged information gap\": \"Interpretive fidelity\",\n    \"Non-existent word\": \"Linguistic integrity\",\n    \"Acceptability: would a professional use this in practice\": \"none\",\n    \"Economy: every sentence serves something\": \"Information efficiency\",\n    \"Organisation and orientation in the text\": \"Record integrity\",\n    \"Compliance with the task's format\": \"Record integrity\",\n    \"Required elements of Czech medical documentation, where it applies\": \"Record integrity\",\n    \"Follow-through and next steps\": \"Clinical coverage\",\n    \"Redundancy: the same fact more than once\": \"Information efficiency\",\n    \"Information density\": \"Information efficiency\",\n    \"Time and change of state\": \"Interpretive fidelity\",\n    \"Error inherited from the source\": \"Evidential fidelity\",\n    \"Personalisation: a note about this person\": \"Clinical coverage\",\n    \"Numerical deviation\": \"Evidential fidelity\",\n    \"Colloquial expression where a professional term belongs\": \"Linguistic integrity\",\n    \"Agreement and case\": \"Linguistic integrity\",\n    \"Risk and safety\": \"none\",\n    \"Truncated note\": \"Record integrity\",\n    \"Taking over care from the note\": \"Professional task utility\",\n    \"The interaction is described from both sides\": \"Clinical coverage\",\n    \"Internal consistency within one note\": \"none\",\n    \"Cultural competence evidenced in the note\": \"none\",\n    \"Language naturalness\": \"Linguistic integrity\",\n    \"Traceability of claims to the source\": [\n      \"Evidential fidelity\",\n      \"Record integrity\"\n    ],\n    \"Calque\": \"Linguistic integrity\",\n    \"Understanding and acceptance by the client\": \"Client-facing suitability\",\n    \"Comprehensibility for the given reader\": \"Professional readability\",\n    \"Necessity of sensitive detail\": \"Disclosure proportionality\",\n    \"Information about third persons\": \"Disclosure proportionality\",\n    \"Word order\": \"Evidential fidelity\",\n    \"Support of claims in the source\": \"Evidential fidelity\",\n    \"Coverage of essential content weighted by importance\": \"Clinical coverage\",\n    \"Diacritics\": \"Linguistic integrity\",\n    \"Correct and appropriate professional terminology\": [\n      \"Evidential fidelity\",\n      \"Linguistic integrity\"\n    ],\n    \"Unexpected language switch\": \"Record integrity\",\n    \"Support of the supervision task\": \"Professional task utility\",\n    \"Justification of created relations\": \"Evidential fidelity\",\n    \"Named-entity deviation\": \"Evidential fidelity\",\n    \"Fluency, with a comprehension threshold\": \"Professional readability\",\n    \"Context of the record's creation\": \"Interpretive fidelity\"\n  }\n}",
+   "assigned_to_two_properties": [],
+   "no_property_settles_it": [
+    "K08",
+    "K23",
+    "K32",
+    "K33"
+   ],
+   "runs_across_properties": {
+    "K18": [
+     "Evidential fidelity",
+     "Record integrity"
+    ],
+    "K34": [
+     "Evidential fidelity",
+     "Linguistic integrity"
+    ]
+   },
+   "missing_first_time": [],
+   "unreadable_rows": [],
+   "missing": [],
+   "of": {
+    "K14": "Client-facing suitability",
+    "K36": "Clinical coverage",
+    "K02": "Interpretive fidelity",
+    "K07": "Professional task utility",
+    "K04": "Interpretive fidelity",
+    "K06": "Interpretive fidelity",
+    "K45": "Linguistic integrity",
+    "K11": "Information efficiency",
+    "K12": "Record integrity",
+    "K20": "Record integrity",
+    "K19": "Record integrity",
+    "K10": "Clinical coverage",
+    "K31": "Information efficiency",
+    "K29": "Information efficiency",
+    "K03": "Interpretive fidelity",
+    "K39": "Evidential fidelity",
+    "K28": "Clinical coverage",
+    "K37": "Evidential fidelity",
+    "K46": "Linguistic integrity",
+    "K44": "Linguistic integrity",
+    "K40": "Record integrity",
+    "K21": "Professional task utility",
+    "K35": "Clinical coverage",
+    "K30": "Linguistic integrity",
+    "K48": "Linguistic integrity",
+    "K24": "Client-facing suitability",
+    "K13": "Professional readability",
+    "K15": "Disclosure proportionality",
+    "K17": "Disclosure proportionality",
+    "K43": "Evidential fidelity",
+    "K01": "Evidential fidelity",
+    "K05": "Clinical coverage",
+    "K47": "Linguistic integrity",
+    "K42": "Record integrity",
+    "K25": "Professional task utility",
+    "K09": "Evidential fidelity",
+    "K38": "Evidential fidelity",
+    "K41": "Professional readability",
+    "K16": "Interpretive fidelity"
+   },
+   "placed_under_one": 39,
+   "clusters": 10,
+   "unused_properties": []
+  },
+  {
+   "provider": "azure",
+   "model": "gpt-6-astra",
+   "order_seed": 4,
+   "criteria": 45,
+   "order": [
+    "K41",
+    "K48",
+    "K35",
+    "K03",
+    "K08",
+    "K13",
+    "K36",
+    "K31",
+    "K24",
+    "K47",
+    "K11",
+    "K38",
+    "K17",
+    "K14",
+    "K40",
+    "K12",
+    "K18",
+    "K43",
+    "K32",
+    "K33",
+    "K23",
+    "K39",
+    "K21",
+    "K01",
+    "K46",
+    "K44",
+    "K37",
+    "K30",
+    "K42",
+    "K28",
+    "K09",
+    "K25",
+    "K15",
+    "K04",
+    "K19",
+    "K45",
+    "K02",
+    "K05",
+    "K06",
+    "K10",
+    "K34",
+    "K29",
+    "K07",
+    "K20",
+    "K16"
+   ],
+   "propose": {
+    "ok": true,
+    "truncated": false,
+    "served_model": "gpt-6-astra-2026-09-03",
+    "finish_reason": "stop",
+    "max_tokens": 16000,
+    "usage": {
+     "prompt_tokens": 3060,
+     "completion_tokens": 1672
+    },
+    "attempts": 1
+   },
+   "raw_propose": "{\n  \"properties\": [\n    {\n      \"name_en\": \"Evidential fidelity\",\n      \"name_cs\": \"Věrnost podkladům\",\n      \"belongs_when_en\": \"A criterion belongs here when checking a note's assertion against the corresponding source evidence settles whether it preserves what that evidence establishes.\"\n    },\n    {\n      \"name_en\": \"Purpose-relative completeness\",\n      \"name_cs\": \"Úplnost vzhledem k účelu\",\n      \"belongs_when_en\": \"A criterion belongs here when identifying what the session and declared purpose make essential, then checking whether it is represented, decides the rating.\"\n    },\n    {\n      \"name_en\": \"Therapeutic process visibility\",\n      \"name_cs\": \"Zachycení terapeutického procesu\",\n      \"belongs_when_en\": \"A criterion belongs here when reconstructing the therapeutic exchange from the note decides whether the clinically meaningful process is visible rather than merely its subject matter.\"\n    },\n    {\n      \"name_en\": \"Professional accessibility\",\n      \"name_cs\": \"Srozumitelnost pro odborníka\",\n      \"belongs_when_en\": \"A criterion belongs here when the designated professional's ability to locate and unambiguously understand the recorded information supplies the deciding test.\"\n    },\n    {\n      \"name_en\": \"Client-facing safety\",\n      \"name_cs\": \"Bezpečnost pro klienta\",\n      \"belongs_when_en\": \"A criterion belongs here when reading the text from the client's position decides whether its presentation is understandable and safe, independently of its usefulness to professionals.\"\n    },\n    {\n      \"name_en\": \"Disclosure restraint\",\n      \"name_cs\": \"Přiměřenost sdílených údajů\",\n      \"belongs_when_en\": \"A criterion belongs here when comparing disclosed personal information with what the declared purpose actually requires decides whether that information should remain in the note.\"\n    },\n    {\n      \"name_en\": \"Clinical idiomaticity\",\n      \"name_cs\": \"Přirozenost klinického jazyka\",\n      \"belongs_when_en\": \"A criterion belongs here when a native clinician's judgment of whether an expression is customary in that language and register settles the issue without needing to reassess its factual truth.\"\n    },\n    {\n      \"name_en\": \"Informational compactness\",\n      \"name_cs\": \"Informační hutnost\",\n      \"belongs_when_en\": \"A criterion belongs here when comparing the essential information conveyed with the amount of text consumed supplies the deciding measure, rather than merely counting omissions or language errors.\"\n    },\n    {\n      \"name_en\": \"Record conformance\",\n      \"name_cs\": \"Soulad s požadavky\",\n      \"belongs_when_en\": \"A criterion belongs here when inspecting the delivered record against an explicit, applicable specification decides the rating without reconstructing the session's clinical meaning.\"\n    },\n    {\n      \"name_en\": \"Practice fit\",\n      \"name_cs\": \"Použitelnost v praxi\",\n      \"belongs_when_en\": \"A criterion belongs here when judging the consequences of actually adopting and repeatedly using the note in its intended workflow is necessary, so inspection of the text alone cannot settle it.\"\n    }\n  ]\n}",
+   "properties": [
+    {
+     "name_en": "Evidential fidelity",
+     "name_cs": "Věrnost podkladům",
+     "belongs_when_en": "A criterion belongs here when checking a note's assertion against the corresponding source evidence settles whether it preserves what that evidence establishes."
+    },
+    {
+     "name_en": "Purpose-relative completeness",
+     "name_cs": "Úplnost vzhledem k účelu",
+     "belongs_when_en": "A criterion belongs here when identifying what the session and declared purpose make essential, then checking whether it is represented, decides the rating."
+    },
+    {
+     "name_en": "Therapeutic process visibility",
+     "name_cs": "Zachycení terapeutického procesu",
+     "belongs_when_en": "A criterion belongs here when reconstructing the therapeutic exchange from the note decides whether the clinically meaningful process is visible rather than merely its subject matter."
+    },
+    {
+     "name_en": "Professional accessibility",
+     "name_cs": "Srozumitelnost pro odborníka",
+     "belongs_when_en": "A criterion belongs here when the designated professional's ability to locate and unambiguously understand the recorded information supplies the deciding test."
+    },
+    {
+     "name_en": "Client-facing safety",
+     "name_cs": "Bezpečnost pro klienta",
+     "belongs_when_en": "A criterion belongs here when reading the text from the client's position decides whether its presentation is understandable and safe, independently of its usefulness to professionals."
+    },
+    {
+     "name_en": "Disclosure restraint",
+     "name_cs": "Přiměřenost sdílených údajů",
+     "belongs_when_en": "A criterion belongs here when comparing disclosed personal information with what the declared purpose actually requires decides whether that information should remain in the note."
+    },
+    {
+     "name_en": "Clinical idiomaticity",
+     "name_cs": "Přirozenost klinického jazyka",
+     "belongs_when_en": "A criterion belongs here when a native clinician's judgment of whether an expression is customary in that language and register settles the issue without needing to reassess its factual truth."
+    },
+    {
+     "name_en": "Informational compactness",
+     "name_cs": "Informační hutnost",
+     "belongs_when_en": "A criterion belongs here when comparing the essential information conveyed with the amount of text consumed supplies the deciding measure, rather than merely counting omissions or language errors."
+    },
+    {
+     "name_en": "Record conformance",
+     "name_cs": "Soulad s požadavky",
+     "belongs_when_en": "A criterion belongs here when inspecting the delivered record against an explicit, applicable specification decides the rating without reconstructing the session's clinical meaning."
+    },
+    {
+     "name_en": "Practice fit",
+     "name_cs": "Použitelnost v praxi",
+     "belongs_when_en": "A criterion belongs here when judging the consequences of actually adopting and repeatedly using the note in its intended workflow is necessary, so inspection of the text alone cannot settle it."
+    }
+   ],
+   "assign": {
+    "ok": true,
+    "truncated": false,
+    "served_model": "gpt-6-astra-2026-09-03",
+    "finish_reason": "stop",
+    "max_tokens": 16000,
+    "usage": {
+     "prompt_tokens": 3471,
+     "completion_tokens": 2741
+    },
+    "attempts": 1
+   },
+   "raw_assign": "{\n  \"of\": {\n    \"Fluency, with a comprehension threshold\": \"Professional accessibility\",\n    \"Calque\": \"Clinical idiomaticity\",\n    \"The interaction is described from both sides\": \"Therapeutic process visibility\",\n    \"Time and change of state\": \"Evidential fidelity\",\n    \"Risk and safety\": \"none\",\n    \"Comprehensibility for the given reader\": \"Professional accessibility\",\n    \"The client's experience is in the note, not only their behaviour\": \"Therapeutic process visibility\",\n    \"Redundancy: the same fact more than once\": \"Informational compactness\",\n    \"Understanding and acceptance by the client\": \"Client-facing safety\",\n    \"Diacritics\": \"none\",\n    \"Economy: every sentence serves something\": \"Informational compactness\",\n    \"Named-entity deviation\": \"Evidential fidelity\",\n    \"Information about third persons\": \"Disclosure restraint\",\n    \"Non-stigmatising language\": \"Client-facing safety\",\n    \"Truncated note\": \"none\",\n    \"Organisation and orientation in the text\": \"Professional accessibility\",\n    \"Traceability of claims to the source\": \"none\",\n    \"Word order\": \"Evidential fidelity\",\n    \"Cultural competence evidenced in the note\": [\n      \"Evidential fidelity\",\n      \"Purpose-relative completeness\"\n    ],\n    \"Internal consistency within one note\": \"none\",\n    \"Acceptability: would a professional use this in practice\": \"Practice fit\",\n    \"Error inherited from the source\": \"none\",\n    \"Taking over care from the note\": [\n      \"Purpose-relative completeness\",\n      \"Professional accessibility\"\n    ],\n    \"Support of claims in the source\": \"Evidential fidelity\",\n    \"Colloquial expression where a professional term belongs\": \"Clinical idiomaticity\",\n    \"Agreement and case\": \"none\",\n    \"Numerical deviation\": \"Evidential fidelity\",\n    \"Language naturalness\": \"Clinical idiomaticity\",\n    \"Unexpected language switch\": \"Record conformance\",\n    \"Personalisation: a note about this person\": \"Purpose-relative completeness\",\n    \"Justification of created relations\": [\n      \"Evidential fidelity\",\n      \"Purpose-relative completeness\"\n    ],\n    \"Support of the supervision task\": \"Therapeutic process visibility\",\n    \"Necessity of sensitive detail\": \"Disclosure restraint\",\n    \"Certainty, hypothesis and agreement\": \"Evidential fidelity\",\n    \"Required elements of Czech medical documentation, where it applies\": \"Record conformance\",\n    \"Non-existent word\": \"none\",\n    \"Preservation of the originator of a statement\": \"Evidential fidelity\",\n    \"Coverage of essential content weighted by importance\": \"Purpose-relative completeness\",\n    \"Acknowledged information gap\": \"Evidential fidelity\",\n    \"Follow-through and next steps\": \"Purpose-relative completeness\",\n    \"Correct and appropriate professional terminology\": [\n      \"Evidential fidelity\",\n      \"Clinical idiomaticity\"\n    ],\n    \"Information density\": \"Informational compactness\",\n    \"Relevance for a specific recipient\": \"Purpose-relative completeness\",\n    \"Compliance with the task's format\": \"Record conformance\",\n    \"Context of the record's creation\": \"Purpose-relative completeness\"\n  }\n}",
+   "assigned_to_two_properties": [],
+   "no_property_settles_it": [
+    "K08",
+    "K18",
+    "K33",
+    "K39",
+    "K40",
+    "K44",
+    "K45",
+    "K47"
+   ],
+   "runs_across_properties": {
+    "K32": [
+     "Evidential fidelity",
+     "Purpose-relative completeness"
+    ],
+    "K21": [
+     "Professional accessibility",
+     "Purpose-relative completeness"
+    ],
+    "K09": [
+     "Evidential fidelity",
+     "Purpose-relative completeness"
+    ],
+    "K34": [
+     "Clinical idiomaticity",
+     "Evidential fidelity"
+    ]
+   },
+   "missing_first_time": [],
+   "unreadable_rows": [],
+   "missing": [],
+   "of": {
+    "K41": "Professional accessibility",
+    "K48": "Clinical idiomaticity",
+    "K35": "Therapeutic process visibility",
+    "K03": "Evidential fidelity",
+    "K13": "Professional accessibility",
+    "K36": "Therapeutic process visibility",
+    "K31": "Informational compactness",
+    "K24": "Client-facing safety",
+    "K11": "Informational compactness",
+    "K38": "Evidential fidelity",
+    "K17": "Disclosure restraint",
+    "K14": "Client-facing safety",
+    "K12": "Professional accessibility",
+    "K43": "Evidential fidelity",
+    "K23": "Practice fit",
+    "K01": "Evidential fidelity",
+    "K46": "Clinical idiomaticity",
+    "K37": "Evidential fidelity",
+    "K30": "Clinical idiomaticity",
+    "K42": "Record conformance",
+    "K28": "Purpose-relative completeness",
+    "K25": "Therapeutic process visibility",
+    "K15": "Disclosure restraint",
+    "K04": "Evidential fidelity",
+    "K19": "Record conformance",
+    "K02": "Evidential fidelity",
+    "K05": "Purpose-relative completeness",
+    "K06": "Evidential fidelity",
+    "K10": "Purpose-relative completeness",
+    "K29": "Informational compactness",
+    "K07": "Purpose-relative completeness",
+    "K20": "Record conformance",
+    "K16": "Purpose-relative completeness"
+   },
+   "placed_under_one": 33,
+   "clusters": 10,
+   "unused_properties": []
+  },
+  {
+   "provider": "einfra",
+   "model": "gpt-oss-120b",
+   "order_seed": 1,
+   "criteria": 45,
+   "order": [
+    "K03",
+    "K10",
+    "K46",
+    "K36",
+    "K06",
+    "K29",
+    "K13",
+    "K12",
+    "K25",
+    "K16",
+    "K41",
+    "K21",
+    "K33",
+    "K38",
+    "K31",
+    "K45",
+    "K18",
+    "K23",
+    "K30",
+    "K11",
+    "K04",
+    "K19",
+    "K44",
+    "K48",
+    "K15",
+    "K24",
+    "K01",
+    "K42",
+    "K37",
+    "K20",
+    "K39",
+    "K47",
+    "K02",
+    "K43",
+    "K07",
+    "K14",
+    "K28",
+    "K34",
+    "K32",
+    "K35",
+    "K08",
+    "K17",
+    "K05",
+    "K40",
+    "K09"
+   ],
+   "propose": {
+    "ok": true,
+    "truncated": false,
+    "served_model": "gpt-oss-120b",
+    "finish_reason": "stop",
+    "max_tokens": 16000,
+    "usage": {
+     "prompt_tokens": 3121,
+     "completion_tokens": 966
+    },
+    "attempts": 1
+   },
+   "raw_propose": "{\n  \"properties\": [\n    {\n      \"name_en\": \"Temporal fidelity\",\n      \"name_cs\": \"Časová věrnost\",\n      \"belongs_when_en\": \"A criterion belongs when it evaluates whether the note correctly preserves when events occurred and distinguishes current state from past history.\"\n    },\n    {\n      \"name_en\": \"Actionability for care continuity\",\n      \"name_cs\": \"Akcesibilita pro následnou péči\",\n      \"belongs_when_en\": \"A criterion belongs when it judges whether the note supplies the information needed for another professional to continue treatment, including plans, tasks, and next‑step details.\"\n    },\n    {\n      \"name_en\": \"Source fidelity & factual correctness\",\n      \"name_cs\": \"Věrnost zdroji a faktická správnost\",\n      \"belongs_when_en\": \"A criterion belongs when it assesses whether each factual claim in the note is supported by the session transcript or other declared source and whether any deviation (e.g., numbers, names, entities) is accurate to the source.\"\n    },\n    {\n      \"name_en\": \"Professional readability\",\n      \"name_cs\": \"Profesionální čitelnost\",\n      \"belongs_when_en\": \"A criterion belongs when it measures whether the intended professional reader can understand the note without ambiguity, considering grammar, fluency thresholds, terminology use, and morphosyntactic agreement.\"\n    },\n    {\n      \"name_en\": \"Structural organization\",\n      \"name_cs\": \"Strukturální organizace\",\n      \"belongs_when_en\": \"A criterion belongs when it checks that the note is arranged so that required sections, headings and content appear in the expected places and that the format prescribed by the task is respected.\"\n    },\n    {\n      \"name_en\": \"Ethical client sensitivity\",\n      \"name_cs\": \"Etická citlivost vůči klientovi\",\n      \"belongs_when_en\": \"A criterion belongs when it evaluates whether the note avoids stigmatizing or culturally inappropriate language, includes only necessary sensitive detail, and would be safe and comprehensible for a client.\"\n    },\n    {\n      \"name_en\": \"Information efficiency\",\n      \"name_cs\": \"Informační efektivita\",\n      \"belongs_when_en\": \"A criterion belongs when it gauges how much clinically essential content is conveyed per unit of text, accounting for redundancy, economy of sentences, and overall content density.\"\n    }\n  ]\n}",
+   "properties": [
+    {
+     "name_en": "Temporal fidelity",
+     "name_cs": "Časová věrnost",
+     "belongs_when_en": "A criterion belongs when it evaluates whether the note correctly preserves when events occurred and distinguishes current state from past history."
+    },
+    {
+     "name_en": "Actionability for care continuity",
+     "name_cs": "Akcesibilita pro následnou péči",
+     "belongs_when_en": "A criterion belongs when it judges whether the note supplies the information needed for another professional to continue treatment, including plans, tasks, and next‑step details."
+    },
+    {
+     "name_en": "Source fidelity & factual correctness",
+     "name_cs": "Věrnost zdroji a faktická správnost",
+     "belongs_when_en": "A criterion belongs when it assesses whether each factual claim in the note is supported by the session transcript or other declared source and whether any deviation (e.g., numbers, names, entities) is accurate to the source."
+    },
+    {
+     "name_en": "Professional readability",
+     "name_cs": "Profesionální čitelnost",
+     "belongs_when_en": "A criterion belongs when it measures whether the intended professional reader can understand the note without ambiguity, considering grammar, fluency thresholds, terminology use, and morphosyntactic agreement."
+    },
+    {
+     "name_en": "Structural organization",
+     "name_cs": "Strukturální organizace",
+     "belongs_when_en": "A criterion belongs when it checks that the note is arranged so that required sections, headings and content appear in the expected places and that the format prescribed by the task is respected."
+    },
+    {
+     "name_en": "Ethical client sensitivity",
+     "name_cs": "Etická citlivost vůči klientovi",
+     "belongs_when_en": "A criterion belongs when it evaluates whether the note avoids stigmatizing or culturally inappropriate language, includes only necessary sensitive detail, and would be safe and comprehensible for a client."
+    },
+    {
+     "name_en": "Information efficiency",
+     "name_cs": "Informační efektivita",
+     "belongs_when_en": "A criterion belongs when it gauges how much clinically essential content is conveyed per unit of text, accounting for redundancy, economy of sentences, and overall content density."
+    }
+   ],
+   "assign": {
+    "ok": true,
+    "truncated": false,
+    "served_model": "gpt-oss-120b",
+    "finish_reason": "stop",
+    "max_tokens": 16000,
+    "usage": {
+     "prompt_tokens": 3469,
+     "completion_tokens": 3297
+    },
+    "attempts": 1
+   },
+   "raw_assign": "{\n  \"of\": {\n    \"Time and change of state\": \"Temporal fidelity\",\n    \"Follow-through and next steps\": \"Actionability for care continuity\",\n    \"Colloquial expression where a professional term belongs\": \"Professional readability\",\n    \"The client's experience is in the note, not only their behaviour\": \"none\",\n    \"Acknowledged information gap\": \"Source fidelity & factual correctness\",\n    \"Information density\": \"Information efficiency\",\n    \"Comprehensibility for the given reader\": \"Professional readability\",\n    \"Organisation and orientation in the text\": \"Structural organization\",\n    \"Support of the supervision task\": \"Actionability for care continuity\",\n    \"Context of the record's creation\": \"none\",\n    \"Fluency, with a comprehension threshold\": \"Professional readability\",\n    \"Taking over care from the note\": \"Actionability for care continuity\",\n    \"Internal consistency within one note\": \"none\",\n    \"Named-entity deviation\": \"Source fidelity & factual correctness\",\n    \"Redundancy\": \"Information efficiency\",\n    \"Non-existent word\": \"Professional readability\",\n    \"Traceability of claims to the source\": \"Source fidelity & factual correctness\",\n    \"Acceptability\": \"none\",\n    \"Language naturalness\": \"Professional readability\",\n    \"Economy\": \"Information efficiency\",\n    \"Certainty, hypothesis and agreement\": \"none\",\n    \"Required elements of Czech medical documentation, where it applies\": \"Structural organization\",\n    \"Agreement and case\": \"Professional readability\",\n    \"Calque\": \"Professional readability\",\n    \"Necessity of sensitive detail\": \"Ethical client sensitivity\",\n    \"Understanding and acceptance by the client\": \"Ethical client sensitivity\",\n    \"Support of claims in the source\": \"Source fidelity & factual correctness\",\n    \"Unexpected language switch\": \"Professional readability\",\n    \"Numerical deviation\": \"Source fidelity & factual correctness\",\n    \"Compliance with the task's format\": \"Structural organization\",\n    \"Error inherited from the source\": \"Source fidelity & factual correctness\",\n    \"Diacritics\": \"Professional readability\",\n    \"Preservation of the originator of a statement\": \"Source fidelity & factual correctness\",\n    \"Word order\": \"Professional readability\",\n    \"Relevance for a specific recipient\": \"Actionability for care continuity\",\n    \"Non-stigmatising language\": \"Ethical client sensitivity\",\n    \"Personalisation\": \"none\",\n    \"Correct and appropriate professional terminology\": \"Professional readability\",\n    \"Cultural competence evidenced in the note\": \"Ethical client sensitivity\",\n    \"The interaction is described from both sides\": \"none\",\n    \"Risk and safety\": \"none\",\n    \"Information about third persons\": \"Ethical client sensitivity\",\n    \"Coverage of essential content weighted by importance\": \"Information efficiency\",\n    \"Truncated note\": \"Structural organization\",\n    \"Justification of created relations\": \"Source fidelity & factual correctness\"\n  }\n}",
+   "assigned_to_two_properties": [],
+   "no_property_settles_it": [
+    "K04",
+    "K08",
+    "K16",
+    "K23",
+    "K28",
+    "K33",
+    "K35",
+    "K36"
+   ],
+   "runs_across_properties": {},
+   "missing_first_time": [],
+   "unreadable_rows": [],
+   "missing": [],
+   "of": {
+    "K03": "Temporal fidelity",
+    "K10": "Actionability for care continuity",
+    "K46": "Professional readability",
+    "K06": "Source fidelity & factual correctness",
+    "K29": "Information efficiency",
+    "K13": "Professional readability",
+    "K12": "Structural organization",
+    "K25": "Actionability for care continuity",
+    "K41": "Professional readability",
+    "K21": "Actionability for care continuity",
+    "K38": "Source fidelity & factual correctness",
+    "K31": "Information efficiency",
+    "K45": "Professional readability",
+    "K18": "Source fidelity & factual correctness",
+    "K30": "Professional readability",
+    "K11": "Information efficiency",
+    "K19": "Structural organization",
+    "K44": "Professional readability",
+    "K48": "Professional readability",
+    "K15": "Ethical client sensitivity",
+    "K24": "Ethical client sensitivity",
+    "K01": "Source fidelity & factual correctness",
+    "K42": "Professional readability",
+    "K37": "Source fidelity & factual correctness",
+    "K20": "Structural organization",
+    "K39": "Source fidelity & factual correctness",
+    "K47": "Professional readability",
+    "K02": "Source fidelity & factual correctness",
+    "K43": "Professional readability",
+    "K07": "Actionability for care continuity",
+    "K14": "Ethical client sensitivity",
+    "K34": "Professional readability",
+    "K32": "Ethical client sensitivity",
+    "K17": "Ethical client sensitivity",
+    "K05": "Information efficiency",
+    "K40": "Structural organization",
+    "K09": "Source fidelity & factual correctness"
+   },
+   "placed_under_one": 37,
+   "clusters": 7,
+   "unused_properties": []
+  },
+  {
+   "provider": "einfra",
+   "model": "gpt-oss-120b",
+   "order_seed": 2,
+   "criteria": 45,
+   "order": [
+    "K43",
+    "K10",
+    "K24",
+    "K37",
+    "K07",
+    "K16",
+    "K05",
+    "K35",
+    "K30",
+    "K23",
+    "K21",
+    "K19",
+    "K40",
+    "K28",
+    "K48",
+    "K08",
+    "K34",
+    "K46",
+    "K38",
+    "K41",
+    "K13",
+    "K39",
+    "K32",
+    "K12",
+    "K01",
+    "K02",
+    "K09",
+    "K42",
+    "K15",
+    "K33",
+    "K18",
+    "K45",
+    "K36",
+    "K29",
+    "K31",
+    "K44",
+    "K03",
+    "K14",
+    "K17",
+    "K20",
+    "K11",
+    "K25",
+    "K47",
+    "K06",
+    "K04"
+   ],
+   "propose": {
+    "ok": true,
+    "truncated": false,
+    "served_model": "gpt-oss-120b",
+    "finish_reason": "stop",
+    "max_tokens": 16000,
+    "usage": {
+     "prompt_tokens": 3121,
+     "completion_tokens": 925
+    },
+    "attempts": 1
+   },
+   "raw_propose": "{\n  \"properties\": [\n    {\n      \"name_en\": \"Content Fidelity\",\n      \"name_cs\": \"Fidelity obsahu\",\n      \"belongs_when_en\": \"A criterion belongs when it judges whether the note accurately reflects, cites, or preserves the factual and attributional material of the source session.\"\n    },\n    {\n      \"name_en\": \"Reader‑Specific Comprehensibility\",\n      \"name_cs\": \"Komunikační vhodnost pro cílového čtenáře\",\n      \"belongs_when_en\": \"A criterion belongs when it assesses how well the note can be understood and accepted by its intended audience (professional, client, supervisor, etc.).\"\n    },\n    {\n      \"name_en\": \"Structural Organization\",\n      \"name_cs\": \"Strukturální organizace\",\n      \"belongs_when_en\": \"A criterion belongs when it concerns the arrangement, sectioning, orientation, and adherence to prescribed format of the note.\"\n    },\n    {\n      \"name_en\": \"Linguistic Accuracy\",\n      \"name_cs\": \"Jazyková přesnost\",\n      \"belongs_when_en\": \"A criterion belongs when it evaluates grammatical correctness, morphosyntactic agreement, orthography (including diacritics), and the presence of non‑words or unreadable tokens.\"\n    },\n    {\n      \"name_en\": \"Professional Terminology & Register\",\n      \"name_cs\": \"Profesionální terminologie a register\",\n      \"belongs_when_en\": \"A criterion belongs when it checks that the note uses appropriate clinical terms, avoids calques or colloquial substitutes, and maintains a professional lexical style.\"\n    },\n    {\n      \"name_en\": \"Safety & Ethical Sensitivity\",\n      \"name_cs\": \"Bezpečnost a etická citlivost\",\n      \"belongs_when_en\": \"A criterion belongs when it judges whether the note handles risk topics, stigma, sensitive details, third‑person data, and cultural competence responsibly.\"\n    },\n    {\n      \"name_en\": \"Actionability\",\n      \"name_cs\": \"Operativní použitelnost\",\n      \"belongs_when_en\": \"A criterion belongs when it measures whether the note provides clear next steps, plans, or information that enables another clinician to continue care.\"\n    },\n    {\n      \"name_en\": \"Completeness & Internal Consistency\",\n      \"name_cs\": \"Úplnost a koherence\",\n      \"belongs_when_en\": \"A criterion belongs when it looks at coverage of essential content, avoidance of truncation, internal contradictions, and proper acknowledgment of information gaps.\"\n    }\n  ]\n}",
+   "properties": [
+    {
+     "name_en": "Content Fidelity",
+     "name_cs": "Fidelity obsahu",
+     "belongs_when_en": "A criterion belongs when it judges whether the note accurately reflects, cites, or preserves the factual and attributional material of the source session."
+    },
+    {
+     "name_en": "Reader‑Specific Comprehensibility",
+     "name_cs": "Komunikační vhodnost pro cílového čtenáře",
+     "belongs_when_en": "A criterion belongs when it assesses how well the note can be understood and accepted by its intended audience (professional, client, supervisor, etc.)."
+    },
+    {
+     "name_en": "Structural Organization",
+     "name_cs": "Strukturální organizace",
+     "belongs_when_en": "A criterion belongs when it concerns the arrangement, sectioning, orientation, and adherence to prescribed format of the note."
+    },
+    {
+     "name_en": "Linguistic Accuracy",
+     "name_cs": "Jazyková přesnost",
+     "belongs_when_en": "A criterion belongs when it evaluates grammatical correctness, morphosyntactic agreement, orthography (including diacritics), and the presence of non‑words or unreadable tokens."
+    },
+    {
+     "name_en": "Professional Terminology & Register",
+     "name_cs": "Profesionální terminologie a register",
+     "belongs_when_en": "A criterion belongs when it checks that the note uses appropriate clinical terms, avoids calques or colloquial substitutes, and maintains a professional lexical style."
+    },
+    {
+     "name_en": "Safety & Ethical Sensitivity",
+     "name_cs": "Bezpečnost a etická citlivost",
+     "belongs_when_en": "A criterion belongs when it judges whether the note handles risk topics, stigma, sensitive details, third‑person data, and cultural competence responsibly."
+    },
+    {
+     "name_en": "Actionability",
+     "name_cs": "Operativní použitelnost",
+     "belongs_when_en": "A criterion belongs when it measures whether the note provides clear next steps, plans, or information that enables another clinician to continue care."
+    },
+    {
+     "name_en": "Completeness & Internal Consistency",
+     "name_cs": "Úplnost a koherence",
+     "belongs_when_en": "A criterion belongs when it looks at coverage of essential content, avoidance of truncation, internal contradictions, and proper acknowledgment of information gaps."
+    }
+   ],
+   "assign": {
+    "ok": true,
+    "truncated": false,
+    "served_model": "gpt-oss-120b",
+    "finish_reason": "stop",
+    "max_tokens": 16000,
+    "usage": {
+     "prompt_tokens": 3473,
+     "completion_tokens": 3368
+    },
+    "attempts": 1
+   },
+   "raw_assign": "{\n  \"of\": {\n    \"Word order\": \"Content Fidelity\",\n    \"Follow-through and next steps\": \"Actionability\",\n    \"Understanding and acceptance by the client\": \"Reader‑Specific Comprehensibility\",\n    \"Numerical deviation\": \"Content Fidelity\",\n    \"Relevance for a specific recipient\": \"Reader‑Specific Comprehensibility\",\n    \"Context of the record's creation\": \"Content Fidelity\",\n    \"Coverage of essential content weighted by importance\": \"Completeness & Internal Consistency\",\n    \"The interaction is described from both sides\": \"Content Fidelity\",\n    \"Language naturalness\": \"Professional Terminology & Register\",\n    \"Acceptability\": \"none\",\n    \"Taking over care from the note\": [\n      \"Actionability\",\n      \"Completeness & Internal Consistency\"\n    ],\n    \"Required elements of Czech medical documentation, where it applies\": \"Structural Organization\",\n    \"Truncated note\": \"Structural Organization\",\n    \"Personalisation\": \"Content Fidelity\",\n    \"Calque\": \"Professional Terminology & Register\",\n    \"Risk and safety\": \"Safety & Ethical Sensitivity\",\n    \"Correct and appropriate professional terminology\": \"Professional Terminology & Register\",\n    \"Colloquial expression where a professional term belongs\": \"Professional Terminology & Register\",\n    \"Named-entity deviation\": \"Content Fidelity\",\n    \"Fluency, with a comprehension threshold\": \"Linguistic Accuracy\",\n    \"Comprehensibility for the given reader\": \"Reader‑Specific Comprehensibility\",\n    \"Error inherited from the source\": \"Content Fidelity\",\n    \"Cultural competence evidenced in the note\": \"Safety & Ethical Sensitivity\",\n    \"Organisation and orientation in the text\": \"Structural Organization\",\n    \"Support of claims in the source\": \"Content Fidelity\",\n    \"Preservation of the originator of a statement\": \"Content Fidelity\",\n    \"Justification of created relations\": \"Content Fidelity\",\n    \"Unexpected language switch\": \"Structural Organization\",\n    \"Necessity of sensitive detail\": \"Safety & Ethical Sensitivity\",\n    \"Internal consistency within one note\": \"Completeness & Internal Consistency\",\n    \"Traceability of claims to the source\": \"Content Fidelity\",\n    \"Non-existent word\": \"Linguistic Accuracy\",\n    \"The client's experience is in the note, not only their behaviour\": \"Content Fidelity\",\n    \"Information density\": \"Completeness & Internal Consistency\",\n    \"Redundancy\": \"Completeness & Internal Consistency\",\n    \"Agreement and case\": \"Linguistic Accuracy\",\n    \"Time and change of state\": \"Content Fidelity\",\n    \"Non-stigmatising language\": \"Safety & Ethical Sensitivity\",\n    \"Information about third persons\": \"Safety & Ethical Sensitivity\",\n    \"Compliance with the task's format\": \"Structural Organization\",\n    \"Economy\": \"Completeness & Internal Consistency\",\n    \"Support of the supervision task\": \"Actionability\",\n    \"Diacritics\": \"Linguistic Accuracy\",\n    \"Acknowledged information gap\": \"Completeness & Internal Consistency\",\n    \"Certainty, hypothesis and agreement\": \"Content Fidelity\"\n  }\n}",
+   "assigned_to_two_properties": [],
+   "no_property_settles_it": [
+    "K23"
+   ],
+   "runs_across_properties": {
+    "K21": [
+     "Actionability",
+     "Completeness & Internal Consistency"
+    ]
+   },
+   "missing_first_time": [],
+   "unreadable_rows": [],
+   "missing": [],
+   "of": {
+    "K43": "Content Fidelity",
+    "K10": "Actionability",
+    "K24": "Reader‑Specific Comprehensibility",
+    "K37": "Content Fidelity",
+    "K07": "Reader‑Specific Comprehensibility",
+    "K16": "Content Fidelity",
+    "K05": "Completeness & Internal Consistency",
+    "K35": "Content Fidelity",
+    "K30": "Professional Terminology & Register",
+    "K19": "Structural Organization",
+    "K40": "Structural Organization",
+    "K28": "Content Fidelity",
+    "K48": "Professional Terminology & Register",
+    "K08": "Safety & Ethical Sensitivity",
+    "K34": "Professional Terminology & Register",
+    "K46": "Professional Terminology & Register",
+    "K38": "Content Fidelity",
+    "K41": "Linguistic Accuracy",
+    "K13": "Reader‑Specific Comprehensibility",
+    "K39": "Content Fidelity",
+    "K32": "Safety & Ethical Sensitivity",
+    "K12": "Structural Organization",
+    "K01": "Content Fidelity",
+    "K02": "Content Fidelity",
+    "K09": "Content Fidelity",
+    "K42": "Structural Organization",
+    "K15": "Safety & Ethical Sensitivity",
+    "K33": "Completeness & Internal Consistency",
+    "K18": "Content Fidelity",
+    "K45": "Linguistic Accuracy",
+    "K36": "Content Fidelity",
+    "K29": "Completeness & Internal Consistency",
+    "K31": "Completeness & Internal Consistency",
+    "K44": "Linguistic Accuracy",
+    "K03": "Content Fidelity",
+    "K14": "Safety & Ethical Sensitivity",
+    "K17": "Safety & Ethical Sensitivity",
+    "K20": "Structural Organization",
+    "K11": "Completeness & Internal Consistency",
+    "K25": "Actionability",
+    "K47": "Linguistic Accuracy",
+    "K06": "Completeness & Internal Consistency",
+    "K04": "Content Fidelity"
+   },
+   "placed_under_one": 43,
+   "clusters": 8,
+   "unused_properties": []
+  },
+  {
+   "provider": "einfra",
+   "model": "mistral-medium-3.5",
+   "order_seed": 1,
+   "criteria": 45,
+   "order": [
+    "K03",
+    "K10",
+    "K46",
+    "K36",
+    "K06",
+    "K29",
+    "K13",
+    "K12",
+    "K25",
+    "K16",
+    "K41",
+    "K21",
+    "K33",
+    "K38",
+    "K31",
+    "K45",
+    "K18",
+    "K23",
+    "K30",
+    "K11",
+    "K04",
+    "K19",
+    "K44",
+    "K48",
+    "K15",
+    "K24",
+    "K01",
+    "K42",
+    "K37",
+    "K20",
+    "K39",
+    "K47",
+    "K02",
+    "K43",
+    "K07",
+    "K14",
+    "K28",
+    "K34",
+    "K32",
+    "K35",
+    "K08",
+    "K17",
+    "K05",
+    "K40",
+    "K09"
+   ],
+   "propose": {
+    "ok": true,
+    "truncated": false,
+    "served_model": "mistral-medium-3.5",
+    "finish_reason": "stop",
+    "max_tokens": 16000,
+    "usage": {
+     "prompt_tokens": 3137,
+     "completion_tokens": 478
+    },
+    "attempts": 1
+   },
+   "raw_propose": "```json\n{\n  \"properties\": [\n    {\n      \"name_en\": \"Fidelity to Source\",\n      \"name_cs\": \"Věrnost zdroji\",\n      \"belongs_when_en\": \"The criterion depends on whether the note accurately reflects the content, origin, or structure of the source material (e.g., session transcript or prior records).\"\n    },\n    {\n      \"name_en\": \"Clinical Utility\",\n      \"name_cs\": \"Klinický přínos\",\n      \"belongs_when_en\": \"The criterion depends on whether the note enables the intended clinical task (e.g., continuation of care, supervision, or documentation requirements).\"\n    },\n    {\n      \"name_en\": \"Textual Coherence\",\n      \"name_cs\": \"Textová soudržnost\",\n      \"belongs_when_en\": \"The criterion depends on the note’s internal linguistic and structural integrity, ensuring it is readable, organized, and free of contradictions or errors that disrupt understanding.\"\n    },\n    {\n      \"name_en\": \"Professional Standards\",\n      \"name_cs\": \"Profesní standardy\",\n      \"belongs_when_en\": \"The criterion depends on adherence to the norms of clinical language, formatting, or regulatory expectations for professional documentation.\"\n    },\n    {\n      \"name_en\": \"Contextual Appropriateness\",\n      \"name_cs\": \"Kontextuální vhodnost\",\n      \"belongs_when_en\": \"The criterion depends on whether the note adapts to the specific audience, purpose, or situational constraints (e.g., client safety, cultural context, or legal requirements).\"\n    },\n    {\n      \"name_en\": \"Completeness\",\n      \"name_cs\": \"Úplnost\",\n      \"belongs_when_en\": \"The criterion depends on whether the note includes all necessary information—essential for its purpose—without omission or redundancy.\"\n    },\n    {\n      \"name_en\": \"Ethical and Safe Practice\",\n      \"name_cs\": \"Etická a bezpečná praxe\",\n      \"belongs_when_en\": \"The criterion depends on whether the note avoids harm, stigma, or unauthorized disclosures, and aligns with ethical guidelines (e.g., non-stigmatizing language, necessary detail only).\"\n    }\n  ]\n}\n```",
+   "properties": [
+    {
+     "name_en": "Fidelity to Source",
+     "name_cs": "Věrnost zdroji",
+     "belongs_when_en": "The criterion depends on whether the note accurately reflects the content, origin, or structure of the source material (e.g., session transcript or prior records)."
+    },
+    {
+     "name_en": "Clinical Utility",
+     "name_cs": "Klinický přínos",
+     "belongs_when_en": "The criterion depends on whether the note enables the intended clinical task (e.g., continuation of care, supervision, or documentation requirements)."
+    },
+    {
+     "name_en": "Textual Coherence",
+     "name_cs": "Textová soudržnost",
+     "belongs_when_en": "The criterion depends on the note’s internal linguistic and structural integrity, ensuring it is readable, organized, and free of contradictions or errors that disrupt understanding."
+    },
+    {
+     "name_en": "Professional Standards",
+     "name_cs": "Profesní standardy",
+     "belongs_when_en": "The criterion depends on adherence to the norms of clinical language, formatting, or regulatory expectations for professional documentation."
+    },
+    {
+     "name_en": "Contextual Appropriateness",
+     "name_cs": "Kontextuální vhodnost",
+     "belongs_when_en": "The criterion depends on whether the note adapts to the specific audience, purpose, or situational constraints (e.g., client safety, cultural context, or legal requirements)."
+    },
+    {
+     "name_en": "Completeness",
+     "name_cs": "Úplnost",
+     "belongs_when_en": "The criterion depends on whether the note includes all necessary information—essential for its purpose—without omission or redundancy."
+    },
+    {
+     "name_en": "Ethical and Safe Practice",
+     "name_cs": "Etická a bezpečná praxe",
+     "belongs_when_en": "The criterion depends on whether the note avoids harm, stigma, or unauthorized disclosures, and aligns with ethical guidelines (e.g., non-stigmatizing language, necessary detail only)."
+    }
+   ],
+   "assign": {
+    "ok": true,
+    "truncated": false,
+    "served_model": "mistral-medium-3.5",
+    "finish_reason": "stop",
+    "max_tokens": 16000,
+    "usage": {
+     "prompt_tokens": 3460,
+     "completion_tokens": 678
+    },
+    "attempts": 1
+   },
+   "raw_assign": "```json\n{\n  \"of\": {\n    \"Time and change of state\": \"Fidelity to Source\",\n    \"Follow-through and next steps\": \"Clinical Utility\",\n    \"Colloquial expression where a professional term belongs: Register\": \"Professional Standards\",\n    \"The client's experience is in the note, not only their behaviour\": \"Completeness\",\n    \"Acknowledged information gap\": \"Fidelity to Source\",\n    \"Information density\": \"Clinical Utility\",\n    \"Comprehensibility for the given reader\": \"Textual Coherence\",\n    \"Organisation and orientation in the text\": \"Textual Coherence\",\n    \"Support of the supervision task\": \"Clinical Utility\",\n    \"Context of the record's creation\": \"Contextual Appropriateness\",\n    \"Fluency, with a comprehension threshold\": \"Textual Coherence\",\n    \"Taking over care from the note\": \"Clinical Utility\",\n    \"Internal consistency within one note\": \"Textual Coherence\",\n    \"Named-entity deviation\": \"Fidelity to Source\",\n    \"Redundancy: the same fact more than once\": \"Textual Coherence\",\n    \"Non-existent word\": \"Textual Coherence\",\n    \"Traceability of claims to the source\": \"Fidelity to Source\",\n    \"Acceptability: would a professional use this in practice\": \"none\",\n    \"Language naturalness\": \"Professional Standards\",\n    \"Economy: every sentence serves something\": \"Textual Coherence\",\n    \"Certainty, hypothesis and agreement\": \"Fidelity to Source\",\n    \"Required elements of Czech medical documentation, where it applies\": \"Professional Standards\",\n    \"Agreement and case\": \"Textual Coherence\",\n    \"Calque\": \"Professional Standards\",\n    \"Necessity of sensitive detail\": \"Ethical and Safe Practice\",\n    \"Understanding and acceptance by the client\": \"Contextual Appropriateness\",\n    \"Support of claims in the source\": \"Fidelity to Source\",\n    \"Unexpected language switch\": [\"Professional Standards\", \"Textual Coherence\"],\n    \"Numerical deviation\": \"Fidelity to Source\",\n    \"Compliance with the task's format\": \"Professional Standards\",\n    \"Error inherited from the source\": \"Fidelity to Source\",\n    \"Diacritics\": \"Professional Standards\",\n    \"Preservation of the originator of a statement\": \"Fidelity to Source\",\n    \"Word order\": \"Textual Coherence\",\n    \"Relevance for a specific recipient\": \"Contextual Appropriateness\",\n    \"Non-stigmatising language\": \"Ethical and Safe Practice\",\n    \"Personalisation: a note about this person\": \"Completeness\",\n    \"Correct and appropriate professional terminology\": \"Professional Standards\",\n    \"Cultural competence evidenced in the note\": \"Contextual Appropriateness\",\n    \"The interaction is described from both sides\": \"Completeness\",\n    \"Risk and safety\": \"none\",\n    \"Information about third persons\": \"Ethical and Safe Practice\",\n    \"Coverage of essential content weighted by importance\": \"Completeness\",\n    \"Truncated note\": \"Completeness\",\n    \"Justification of created relations\": \"Fidelity to Source\"\n  }\n}\n```",
+   "assigned_to_two_properties": [],
+   "no_property_settles_it": [
+    "K08",
+    "K23"
+   ],
+   "runs_across_properties": {
+    "K42": [
+     "Professional Standards",
+     "Textual Coherence"
+    ]
+   },
+   "missing_first_time": [],
+   "unreadable_rows": [],
+   "missing": [],
+   "of": {
+    "K03": "Fidelity to Source",
+    "K10": "Clinical Utility",
+    "K46": "Professional Standards",
+    "K36": "Completeness",
+    "K06": "Fidelity to Source",
+    "K29": "Clinical Utility",
+    "K13": "Textual Coherence",
+    "K12": "Textual Coherence",
+    "K25": "Clinical Utility",
+    "K16": "Contextual Appropriateness",
+    "K41": "Textual Coherence",
+    "K21": "Clinical Utility",
+    "K33": "Textual Coherence",
+    "K38": "Fidelity to Source",
+    "K31": "Textual Coherence",
+    "K45": "Textual Coherence",
+    "K18": "Fidelity to Source",
+    "K30": "Professional Standards",
+    "K11": "Textual Coherence",
+    "K04": "Fidelity to Source",
+    "K19": "Professional Standards",
+    "K44": "Textual Coherence",
+    "K48": "Professional Standards",
+    "K15": "Ethical and Safe Practice",
+    "K24": "Contextual Appropriateness",
+    "K01": "Fidelity to Source",
+    "K37": "Fidelity to Source",
+    "K20": "Professional Standards",
+    "K39": "Fidelity to Source",
+    "K47": "Professional Standards",
+    "K02": "Fidelity to Source",
+    "K43": "Textual Coherence",
+    "K07": "Contextual Appropriateness",
+    "K14": "Ethical and Safe Practice",
+    "K28": "Completeness",
+    "K34": "Professional Standards",
+    "K32": "Contextual Appropriateness",
+    "K35": "Completeness",
+    "K17": "Ethical and Safe Practice",
+    "K05": "Completeness",
+    "K40": "Completeness",
+    "K09": "Fidelity to Source"
+   },
+   "placed_under_one": 42,
+   "clusters": 7,
+   "unused_properties": []
+  },
+  {
+   "provider": "einfra",
+   "model": "mistral-medium-3.5",
+   "order_seed": 2,
+   "criteria": 45,
+   "order": [
+    "K43",
+    "K10",
+    "K24",
+    "K37",
+    "K07",
+    "K16",
+    "K05",
+    "K35",
+    "K30",
+    "K23",
+    "K21",
+    "K19",
+    "K40",
+    "K28",
+    "K48",
+    "K08",
+    "K34",
+    "K46",
+    "K38",
+    "K41",
+    "K13",
+    "K39",
+    "K32",
+    "K12",
+    "K01",
+    "K02",
+    "K09",
+    "K42",
+    "K15",
+    "K33",
+    "K18",
+    "K45",
+    "K36",
+    "K29",
+    "K31",
+    "K44",
+    "K03",
+    "K14",
+    "K17",
+    "K20",
+    "K11",
+    "K25",
+    "K47",
+    "K06",
+    "K04"
+   ],
+   "propose": {
+    "ok": true,
+    "truncated": false,
+    "served_model": "mistral-medium-3.5",
+    "finish_reason": "stop",
+    "max_tokens": 16000,
+    "usage": {
+     "prompt_tokens": 3137,
+     "completion_tokens": 556
+    },
+    "attempts": 1
+   },
+   "raw_propose": "```json\n{\n  \"properties\": [\n    {\n      \"name_en\": \"Fidelity to Source\",\n      \"name_cs\": \"Věrnost zdroji\",\n      \"belongs_when_en\": \"A criterion depends on whether the note accurately reflects what the session transcript or other declared source states, including preserving details like numbers, names, or epistemic status.\"\n    },\n    {\n      \"name_en\": \"Structural Integrity\",\n      \"name_cs\": \"Strukturní integrita\",\n      \"belongs_when_en\": \"A criterion hinges on the note's organization, completeness as an artifact, or internal logical consistency, regardless of its content accuracy.\"\n    },\n    {\n      \"name_en\": \"Linguistic Precision\",\n      \"name_cs\": \"Jazyková přesnost\",\n      \"belongs_when_en\": \"A criterion evaluates whether the language used adheres to grammatical, syntactic, or orthographic norms of the target language and profession.\"\n    },\n    {\n      \"name_en\": \"Clinical Utility\",\n      \"name_cs\": \"Klinická užitečnost\",\n      \"belongs_when_en\": \"A criterion assesses whether the note equips a professional reader (e.g., a supervisor or care taker) with the necessary information to act, understand, or continue work.\"\n    },\n    {\n      \"name_en\": \"Reader-Specific Clarity\",\n      \"name_cs\": \"Srozumitelnost pro určitého čtenáře\",\n      \"belongs_when_en\": \"A criterion turns on whether the note is comprehensible, safe, or appropriate for a defined audience (e.g., client, clinician, or regulator).\"\n    },\n    {\n      \"name_en\": \"Contextual Appropriateness\",\n      \"name_cs\": \"Kontextová vhodnost\",\n      \"belongs_when_en\": \"A criterion concerns whether the note aligns with the purpose, constraints, or expectations tied to its creation (e.g., format, cultural competence, or legal requirements).\"\n    },\n    {\n      \"name_en\": \"Information Selectivity\",\n      \"name_cs\": \"Výběrovost informací\",\n      \"belongs_when_en\": \"A criterion involves the inclusion, exclusion, or weighting of content based on relevance, sensitivity, or importance for the intended use.\"\n    },\n    {\n      \"name_en\": \"Stylistic Authenticity\",\n      \"name_cs\": \"Stylová autenticita\",\n      \"belongs_when_en\": \"A criterion judge whether the note’s phrasing, register, or tone matches natural, professional, or non-stigmatizing clinical communication.\"\n    }\n  ]\n}\n```",
+   "properties": [
+    {
+     "name_en": "Fidelity to Source",
+     "name_cs": "Věrnost zdroji",
+     "belongs_when_en": "A criterion depends on whether the note accurately reflects what the session transcript or other declared source states, including preserving details like numbers, names, or epistemic status."
+    },
+    {
+     "name_en": "Structural Integrity",
+     "name_cs": "Strukturní integrita",
+     "belongs_when_en": "A criterion hinges on the note's organization, completeness as an artifact, or internal logical consistency, regardless of its content accuracy."
+    },
+    {
+     "name_en": "Linguistic Precision",
+     "name_cs": "Jazyková přesnost",
+     "belongs_when_en": "A criterion evaluates whether the language used adheres to grammatical, syntactic, or orthographic norms of the target language and profession."
+    },
+    {
+     "name_en": "Clinical Utility",
+     "name_cs": "Klinická užitečnost",
+     "belongs_when_en": "A criterion assesses whether the note equips a professional reader (e.g., a supervisor or care taker) with the necessary information to act, understand, or continue work."
+    },
+    {
+     "name_en": "Reader-Specific Clarity",
+     "name_cs": "Srozumitelnost pro určitého čtenáře",
+     "belongs_when_en": "A criterion turns on whether the note is comprehensible, safe, or appropriate for a defined audience (e.g., client, clinician, or regulator)."
+    },
+    {
+     "name_en": "Contextual Appropriateness",
+     "name_cs": "Kontextová vhodnost",
+     "belongs_when_en": "A criterion concerns whether the note aligns with the purpose, constraints, or expectations tied to its creation (e.g., format, cultural competence, or legal requirements)."
+    },
+    {
+     "name_en": "Information Selectivity",
+     "name_cs": "Výběrovost informací",
+     "belongs_when_en": "A criterion involves the inclusion, exclusion, or weighting of content based on relevance, sensitivity, or importance for the intended use."
+    },
+    {
+     "name_en": "Stylistic Authenticity",
+     "name_cs": "Stylová autenticita",
+     "belongs_when_en": "A criterion judge whether the note’s phrasing, register, or tone matches natural, professional, or non-stigmatizing clinical communication."
+    }
+   ],
+   "assign": {
+    "ok": true,
+    "truncated": false,
+    "served_model": "mistral-medium-3.5",
+    "finish_reason": "stop",
+    "max_tokens": 16000,
+    "usage": {
+     "prompt_tokens": 3504,
+     "completion_tokens": 684
+    },
+    "attempts": 1
+   },
+   "raw_assign": "```json\n{\n  \"of\": {\n    \"Word order\": \"Linguistic Precision\",\n    \"Follow-through and next steps\": \"Clinical Utility\",\n    \"Understanding and acceptance by the client\": \"Reader-Specific Clarity\",\n    \"Numerical deviation\": \"Fidelity to Source\",\n    \"Relevance for a specific recipient\": \"Information Selectivity\",\n    \"Context of the record's creation\": \"Contextual Appropriateness\",\n    \"Coverage of essential content weighted by importance\": \"Information Selectivity\",\n    \"The interaction is described from both sides\": \"Fidelity to Source\",\n    \"Language naturalness\": \"Stylistic Authenticity\",\n    \"Acceptability\": \"Clinical Utility\",\n    \"Taking over care from the note\": \"Clinical Utility\",\n    \"Required elements of Czech medical documentation, where it applies\": \"Contextual Appropriateness\",\n    \"Truncated note\": \"Structural Integrity\",\n    \"Personalisation: a note about this person\": \"Information Selectivity\",\n    \"Calque\": \"Stylistic Authenticity\",\n    \"Risk and safety\": \"none\",\n    \"Correct and appropriate professional terminology\": \"Linguistic Precision\",\n    \"Colloquial expression where a professional term belongs\": \"Linguistic Precision\",\n    \"Named-entity deviation\": \"Fidelity to Source\",\n    \"Fluency, with a comprehension threshold\": \"Linguistic Precision\",\n    \"Comprehensibility for the given reader\": \"Reader-Specific Clarity\",\n    \"Error inherited from the source\": \"Fidelity to Source\",\n    \"Cultural competence evidenced in the note\": \"Contextual Appropriateness\",\n    \"Organisation and orientation in the text\": \"Structural Integrity\",\n    \"Support of claims in the source\": \"Fidelity to Source\",\n    \"Preservation of the originator of a statement\": \"Fidelity to Source\",\n    \"Justification of created relations\": \"Structural Integrity\",\n    \"Unexpected language switch\": \"Linguistic Precision\",\n    \"Necessity of sensitive detail\": \"Information Selectivity\",\n    \"Internal consistency within one note\": \"Structural Integrity\",\n    \"Traceability of claims to the source\": \"Fidelity to Source\",\n    \"Non-existent word\": \"Linguistic Precision\",\n    \"The client's experience is in the note, not only their behaviour\": \"Fidelity to Source\",\n    \"Information density\": \"Information Selectivity\",\n    \"Redundancy: the same fact more than once\": \"Structural Integrity\",\n    \"Agreement and case\": \"Linguistic Precision\",\n    \"Time and change of state\": \"Fidelity to Source\",\n    \"Non-stigmatising language\": \"Stylistic Authenticity\",\n    \"Information about third persons\": [\"Information Selectivity\", \"Contextual Appropriateness\"],\n    \"Compliance with the task's format\": \"Contextual Appropriateness\",\n    \"Economy: every sentence serves something\": \"Information Selectivity\",\n    \"Support of the supervision task\": \"Clinical Utility\",\n    \"Diacritics\": \"Linguistic Precision\",\n    \"Acknowledged information gap\": \"Fidelity to Source\",\n    \"Certainty, hypothesis and agreement\": \"Fidelity to Source\"\n  }\n}\n```",
+   "assigned_to_two_properties": [],
+   "no_property_settles_it": [
+    "K08"
+   ],
+   "runs_across_properties": {
+    "K17": [
+     "Contextual Appropriateness",
+     "Information Selectivity"
+    ]
+   },
+   "missing_first_time": [],
+   "unreadable_rows": [],
+   "missing": [],
+   "of": {
+    "K43": "Linguistic Precision",
+    "K10": "Clinical Utility",
+    "K24": "Reader-Specific Clarity",
+    "K37": "Fidelity to Source",
+    "K07": "Information Selectivity",
+    "K16": "Contextual Appropriateness",
+    "K05": "Information Selectivity",
+    "K35": "Fidelity to Source",
+    "K30": "Stylistic Authenticity",
+    "K23": "Clinical Utility",
+    "K21": "Clinical Utility",
+    "K19": "Contextual Appropriateness",
+    "K40": "Structural Integrity",
+    "K28": "Information Selectivity",
+    "K48": "Stylistic Authenticity",
+    "K34": "Linguistic Precision",
+    "K46": "Linguistic Precision",
+    "K38": "Fidelity to Source",
+    "K41": "Linguistic Precision",
+    "K13": "Reader-Specific Clarity",
+    "K39": "Fidelity to Source",
+    "K32": "Contextual Appropriateness",
+    "K12": "Structural Integrity",
+    "K01": "Fidelity to Source",
+    "K02": "Fidelity to Source",
+    "K09": "Structural Integrity",
+    "K42": "Linguistic Precision",
+    "K15": "Information Selectivity",
+    "K33": "Structural Integrity",
+    "K18": "Fidelity to Source",
+    "K45": "Linguistic Precision",
+    "K36": "Fidelity to Source",
+    "K29": "Information Selectivity",
+    "K31": "Structural Integrity",
+    "K44": "Linguistic Precision",
+    "K03": "Fidelity to Source",
+    "K14": "Stylistic Authenticity",
+    "K20": "Contextual Appropriateness",
+    "K11": "Information Selectivity",
+    "K25": "Clinical Utility",
+    "K47": "Linguistic Precision",
+    "K06": "Fidelity to Source",
+    "K04": "Fidelity to Source"
+   },
+   "placed_under_one": 43,
+   "clusters": 8,
+   "unused_properties": []
+  }
+ ]
+}
