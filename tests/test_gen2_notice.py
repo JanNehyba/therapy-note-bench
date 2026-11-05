@@ -2,10 +2,11 @@
 
 The index page says that a second generation is in preparation and links to
 its candidate catalog. Nothing visible goes on `index.html` without a committed
-artefact and a test binding it, so this holds the notice to four things: the
+artefact and a test binding it, so this holds the notice to five things: the
 catalog page it links to is published beside it, the two repository files it
-names are tracked, the notice claims no number and no result, and what it says
-about who has looked at the catalog is what the records say.
+names are tracked, the notice claims no number and no result, what it says
+about who has looked at the catalog is what the records say, and it does not
+call the retention rule registered while nothing is.
 """
 
 from __future__ import annotations
@@ -92,6 +93,36 @@ def test_the_protocol_does_not_call_itself_registered_while_it_is_not():
     state = json.loads((REPO / "research/gen2/state.json").read_text(encoding="utf-8"))
     assert state["panel"]["external_registration"] == registration
     assert state["panel"]["registration_status_as_the_protocol_states_it"] == status
+
+
+def test_the_notice_does_not_call_the_rule_registered_while_nothing_is():
+    """The word the investigator refused, surviving where he would read it.
+
+    `test_the_protocol_does_not_call_itself_registered_while_it_is_not` holds
+    the protocol's two keys against each other. Nothing held the notice, whose
+    other test checks four phrases and bans digits, so "was registered before
+    any answer existed" stayed on the published page after the protocol had
+    stopped saying it. The protocol's own definition is why it matters: a dated
+    file in a repository we control is not a registration, and the notice is a
+    short summary with no such definition beside it.
+
+    An actual registration must change this test, as it must change the other:
+    the page and the block move together or neither moves.
+    """
+    protocol = json.loads((REPO / "research/gen2/protocol.json").read_text(encoding="utf-8"))
+    assert protocol["registration"]["status"] == "not_registered", (
+        "this test is about that case; a registration rewrites the sentence it guards"
+    )
+
+    flat = " ".join(re.sub(r"<[^>]+>", " ", _notice(TEMPLATE.read_text(encoding="utf-8"))).split())
+    claimed = re.search(r"\b(?:was|is|been|are|were)\s+(?:pre-?)?registered\b", flat)
+    assert not claimed, f"the notice claims a registration this project does not have: {flat}"
+    assert "fixed in writing before any answer existed" in flat, (
+        "the order of events is worth saying and the notice no longer says it"
+    )
+    assert "not registered anywhere" in flat, (
+        "and it has to say what that is not, in the protocol's own words"
+    )
 
 
 def test_what_the_notice_says_about_people_matches_the_record():
