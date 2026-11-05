@@ -225,6 +225,26 @@ def legend(czech: dict, codes: list[str]) -> list[list[str]]:
     return out
 
 
+def clusters(czech: dict) -> dict[str, str]:
+    """{code: the group it is in, or the word for standing alone}.
+
+    The grouping is `czech.groupings.pragmatic_clusters`, measured on 2026-11-05
+    from nine independent clusterings and approved the same day; eight criteria
+    are in no group and all eight carry the same word, because the reasons are
+    ours and they differ, and a column that gave each its own would be
+    explaining our bookkeeping to somebody who was asked about the criterion.
+    """
+    record = czech["groupings_pragmatic"]
+    found = {
+        code: name
+        for name, members in czech["groupings"][record["grouping"]].items()
+        for code in members
+    }
+    for code in record["outside"]:
+        found[code] = record["outside_label"]
+    return found
+
+
 def rows(czech: dict, codes: list[str], catalog: dict, purpose: str = None) -> list[list[str]]:
     """One rating tab: two rows of heading, then every candidate.
 
@@ -253,6 +273,14 @@ def rows(czech: dict, codes: list[str], catalog: dict, purpose: str = None) -> l
     # the one list in two. `blocks_note` in czech.json records the five places
     # where the cut differs from family F4 and why each of them was decided.
     blocks = sheet["blocks"]
+    # The cluster column, added 2026-11-05. The rows are NOT sorted by it: the
+    # Podobnost tab prints this tab's order, which D34 registered, and that tab
+    # asks which two criteria are the same thing. Sorting here would stand a
+    # group's members side by side there and answer the panel's question with
+    # our own grouping -- and the panel's answer is what this grouping is to be
+    # checked against. Sheets sorts on a column with one click, so a rater who
+    # wants them grouped can have it without us deciding it.
+    group = clusters(czech)
     sequence = asked(czech, codes)
     for block in blocks["order"]:
         out.append([])
@@ -268,7 +296,10 @@ def rows(czech: dict, codes: list[str], catalog: dict, purpose: str = None) -> l
         # nothing but failures makes every property look like a live problem,
         # which can only push an answer up, and the protocol says so.
             example = entry["example"]
-            out.append([entry["name"], entry["statement"], example, "", ""])
+            # Second, not first: column A stays the criterion, so the block
+            # headings and the tail line up with it as they did, and the group
+            # reads as context beside the name rather than ahead of it.
+            out.append([entry["name"], group.get(code, ""), entry["statement"], example, "", ""])
     # Nothing follows the last candidate. Three open questions stood here with
     # blank rows under each until 2026-10-23, and on a phone the tab stopped
     # looking like a table twenty rows before it ended. Two of them are about a

@@ -346,9 +346,21 @@ def test_the_sheet_has_one_row_per_candidate(catalog, czech, codes):
         c["id"]: units[overrides.get(c["id"], {}).get("unit", c["unit_of_analysis"])]
         for c in catalog["candidates"]
     }
-    for name, statement, example, *answers in items:
+    record = czech["groupings_pragmatic"]
+    grouped = {
+        code: group
+        for group, members in czech["groupings"][record["grouping"]].items()
+        for code in members
+    }
+    for name, group, statement, example, *answers in items:
         code = which[name]
         assert statement == czech["candidates"][code]["statement"]
+        # The cluster column, added 2026-11-05. Every criterion carries either
+        # its group or the one word the eight outside any group share, and no
+        # cell is blank: a blank would read as an omission rather than as the
+        # answer that nothing places it.
+        assert group == grouped.get(code, record["outside_label"]), code
+        assert group, code
         # One example, and the failing one. A pair of them -- this way, not
         # that way -- was two cells of reading for every criterion and the
         # investigator cut it. The positive half of a criterion written as the
@@ -473,12 +485,16 @@ def test_the_rating_tab_is_the_table_and_the_questions_are_on_the_legend(catalog
     sheet = czech["panel_sheet"]
     table = panel_sheet.rows(czech, codes, catalog)
     header = sheet["header"]
-    # Five since 2026-11-05, when the code column went as internal bookkeeping.
-    # It was six from 2026-11-02, when the unit column went because every
-    # remaining row carried the same value: two of the three candidates it
-    # existed for had left the sheet and the third prints as one note by an
-    # override.
-    assert len(header) == 5, "name, statement, example, answer, note"
+    # Six on 2026-11-05 and six before it, with different content: the code
+    # column went as internal bookkeeping and the cluster column arrived the
+    # same day. It was six from 2026-11-02, when the unit column went because
+    # every remaining row carried the same value.
+    assert len(header) == 6, "name, group, statement, example, answer, note"
+    # The criterion stays in column A, where the block headings and the tail are
+    # written, and the group reads as context beside the name. Both names come
+    # from the record rather than being typed here: the Czech lives in the data.
+    column = czech["groupings_pragmatic"]
+    assert header.index(column["column"]) == column["column_position"] == 1
     assert table[0] == list(header)
     # Two blocks since 2026-11-02, at the first rater's request to separate the
     # formal criteria from the ones about content. Each block opens with a blank
@@ -1237,3 +1253,67 @@ def test_every_criterion_says_in_one_sentence_what_it_is(czech, codes):
     assert len(sheet) == 7
     for question in sheet:
         assert question["name"] and question["plain"] and question["example"]
+
+
+def test_the_cluster_column_is_accounted_for_and_not_on_the_duplicates_tab(catalog, czech, codes):
+    """Added 2026-11-05: the investigator asked for a column sorting the criteria.
+
+    Three things have to hold. Every criterion the sheet asks about is either in
+    a group or recorded as standing outside one, with a reason -- a criterion
+    that fell out of the bookkeeping would print an empty cell, which reads as
+    an omission rather than as the answer that nothing places it.
+
+    The rows are **not** sorted by the column, and the Podobnost tab does not
+    carry it at all. That tab prints this tab's order, which D34 registered, and
+    it asks which two criteria are the same thing: that answer is the evidence
+    the grouping is to be checked against, and a sheet that stood a group's
+    members side by side there would have our grouping answer the panel's
+    question for it. Sheets sorts on a column with one click, so a rater who
+    wants them grouped loses nothing.
+
+    And the legend says what the column is and that it is not something to
+    balance, in the same shape the tensions line uses, because a group name
+    beside every row is the kind of thing a rater reads as an instruction.
+    """
+    sheet = czech["panel_sheet"]
+    record = czech["groupings_pragmatic"]
+    grouping = czech["groupings"][record["grouping"]]
+
+    asked_codes = set(codes) - set(sheet["withdrawn"])
+    placed = [code for members in grouping.values() for code in members]
+    assert len(placed) == len(set(placed)), "a criterion is in two groups"
+    assert not set(placed) & set(record["outside"]), "a criterion is grouped and outside"
+    assert set(placed) | set(record["outside"]) == asked_codes, (
+        "the grouping does not account for every criterion the sheet asks about"
+    )
+    for code, why in record["outside"].items():
+        assert len(why.split()) >= 12, f"{code} stands outside with no account of why"
+
+    # On the rating tabs, in column B, never blank.
+    column = sheet["header"].index(record["column"])
+    assert column == record["column_position"] == 1
+    names = printed_names(czech, codes)
+    for purpose in sheet["purposes"]:
+        table = panel_sheet.rows(czech, codes, catalog, purpose)
+        rows = [row for row in table if row and row[0] in names]
+        assert len(rows) == len(asked_codes)
+        assert all(row[column] for row in rows), "a criterion prints no group"
+        groups_seen = {row[column] for row in rows}
+        assert groups_seen == set(grouping) | {record["outside_label"]}
+
+    # And nowhere on the tab that asks about duplicates.
+    overview = panel_sheet.overview(czech, codes)
+    assert record["column"] not in sheet["overview_header"]
+    assert len(record["why_it_is_not_on_the_duplicates_tab"].split()) >= 8
+    flat = {cell for row in overview for cell in row}
+    assert not flat & set(grouping), "the duplicates tab shows our grouping"
+    assert record["outside_label"] not in flat
+
+    # The legend says what it is, once, and that it is not to be balanced.
+    legend = [row[0] for row in panel_sheet.legend(czech, codes) if row]
+    about = [line for line in legend if record["column"] in line]
+    assert len(about) == 1, f"the column is explained {len(about)} times"
+    assert about[0] == record["legend_line"], (
+        "the sentence on the legend is not the one the record says explains the column"
+    )
+    assert len(record["why_the_rows_are_not_sorted_by_it"].split()) >= 30

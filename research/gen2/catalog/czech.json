@@ -2135,6 +2135,7 @@
   "panel_sheet": {
     "header": [
       "Kritérium",
+      "Skupina",
       "Jednou větou",
       "Příklad chyby",
       "Podstatné?",
@@ -2622,6 +2623,12 @@
       [
         "Některá kritéria se navzájem přetahují: čím víc toho zápis pokryje, tím míň je úsporný (kritéria Pokrytí podstatného obsahu a Úspornost), a každý odkaz do přepisu je text navíc, který sám žádný klinický obsah nenese (Dohledatelnost k přepisu a Informační hustota). Tak to má být a vyvažovat to nemusíte: posuďte každé kritérium samo za sebe."
       ],
+      [
+        ""
+      ],
+      [
+        "Sloupec „Skupina“ říká, ke které vlastnosti zápisu kritérium podle našeho rozřazení patří. Je to jen uspořádání pro čtení: kritéria v jedné skupině nemusíte hodnotit stejně a některá jsou samostatná. Posuďte každé kritérium samo za sebe."
+      ],
       [],
       [
         "Sloupec „Podstatné?“"
@@ -2747,7 +2754,7 @@
       }
     },
     "blocks_note": "Two blocks since 2026-11-02, at the first rater's request: 'mas nejaky duvod, proc jsi zamichal formalni (jazykova) a obsahova kriteria? Mne by se to asi lip hodnotilo, kdyby to bylo oddelene.' The cut is what a rater needs in front of them to answer. Content needs the transcript or a clinical judgement; language and form need the note and, for K20, the task. It is close to family F4, which the catalog has carried from the start, and differs from it in five places, each decided rather than left on the fence: economy (K11), information density (K29) and redundancy (K31) are about content, because judging them means knowing what the session held; professional terminology (K34) is content too, because its definition forbids a term without support in the session; and compliance with the task's format (K20) is purely formal although F4 does not hold it. The order inside a block is unchanged, because it comes from seed 20261007 and the protocol does not redraw it.",
-    "header_note": "Five columns since 2026-11-05, when the code column went. The investigator refused it as internal bookkeeping: 'jsou moje zkratky ... pro anotatory je to matoucne, je to nase interni oznaceni'. A code is our filing system and a rater reading a column of it is reading us rather than the criterion. The criteria's names carry the identification instead, and they can: all forty-eight are distinct, none is a substring of another, and none collides with a block heading or an instruction, so a name names exactly one criterion.\n\nThe column before that said what the property is judged over, added on 2026-10-21 because three candidates were not about one note and the sheet did not say so. Two of the three left the sheet on 2026-11-02 at the first rater's objection that they cannot be answered from one session, and the third, K28, prints as one note through judged_over_overrides. Every remaining row therefore said the same five words, and a column with one value in forty-six rows separates nothing. The vocabulary and the override stay in the data: they still say what each measurement is computed over, which is a fact about the measurement and not about what the sheet asks.",
+    "header_note": "Six columns since 2026-11-05: the cluster column was added the day the code column went, so the count is the same and the content is not. Five columns since 2026-11-05, when the code column went. The investigator refused it as internal bookkeeping: 'jsou moje zkratky ... pro anotatory je to matoucne, je to nase interni oznaceni'. A code is our filing system and a rater reading a column of it is reading us rather than the criterion. The criteria's names carry the identification instead, and they can: all forty-eight are distinct, none is a substring of another, and none collides with a block heading or an instruction, so a name names exactly one criterion.\n\nThe column before that said what the property is judged over, added on 2026-10-21 because three candidates were not about one note and the sheet did not say so. Two of the three left the sheet on 2026-11-02 at the first rater's objection that they cannot be answered from one session, and the third, K28, prints as one note through judged_over_overrides. Every remaining row therefore said the same five words, and a column with one value in forty-six rows separates nothing. The vocabulary and the override stay in the data: they still say what each measurement is computed over, which is a fact about the measurement and not about what the sheet asks.",
     "removed_columns": {
       "Čeho se to týká": {
         "on": "2026-11-02",
@@ -2938,6 +2945,61 @@
         "K21",
         "K23"
       ]
+    },
+    "pragmatic_clusters": {
+      "Opora v přepisu": [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K06",
+        "K09",
+        "K18",
+        "K39"
+      ],
+      "Jazyková správnost a odbornost": [
+        "K30",
+        "K34",
+        "K44",
+        "K45",
+        "K46",
+        "K47",
+        "K48"
+      ],
+      "Bezpečí a ohleduplnost": [
+        "K14",
+        "K15",
+        "K17",
+        "K24",
+        "K32"
+      ],
+      "Forma a splnění zadání": [
+        "K12",
+        "K19",
+        "K20",
+        "K40",
+        "K42"
+      ],
+      "Pokrytí sezení": [
+        "K05",
+        "K28",
+        "K35"
+      ],
+      "Úspornost a soudržnost": [
+        "K11",
+        "K31",
+        "K33"
+      ],
+      "Použitelnost pro další práci": [
+        "K10",
+        "K21",
+        "K25"
+      ],
+      "Čitelnost a plynulost": [
+        "K13",
+        "K41",
+        "K43"
+      ]
     }
   },
   "groupings_note": "our_groups and prior_dimensions are claims about the criteria, not translations: the first is this project's grouping of the ones proposed for measurement, the second maps a candidate onto a prior commercial taxonomy. Both predate the criteria that arrived later and neither covers every candidate; the gap is left open rather than guessed. Neither count is stated here: the validator counts the members of each grouping, and a figure typed beside a list it counts is how this file came to claim a smaller pool than the one it holds.",
@@ -3032,5 +3094,27 @@
       "example": "Ptáme se jen na tvar uvozovek, ne na to, co je v nich."
     }
   ],
-  "plain_note": "`plain` je jedna věta o tom, co kritérium je, psaná pro někoho, kdo ta kritéria nezná. Není to převzatá definice: formální definice v katalogu jsou psané jako součást nástroje a jako vysvětlení se číst nedají. `example` je příklad chyby, přeložený ze záporného příkladu v katalogu."
+  "plain_note": "`plain` je jedna věta o tom, co kritérium je, psaná pro někoho, kdo ta kritéria nezná. Není to převzatá definice: formální definice v katalogu jsou psané jako součást nástroje a jako vysvětlení se číst nedají. `example` je příklad chyby, přeložený ze záporného příkladu v katalogu.",
+  "groupings_pragmatic": {
+    "recorded_on": "2026-11-05",
+    "decided_by": "the investigator, on the proposal and the audit put to him",
+    "grouping": "pragmatic_clusters",
+    "outside_label": "samostatné",
+    "outside": {
+      "K07": "Nothing places it: its closest group is at 0.28, and it is as close to a second group as to that one. The opponent noted it has the same shape as K08 -- no variance while the recipient is fixed, and it moves every content criterion once it is not.",
+      "K08": "Cross-cutting, on three independent grounds. Seven of the nine clusterings answered that no property settles it; the Claude agent and the opponent both called it cross-cutting; and the catalog has said so in its own prose from the start, where its overlaps read `Runs through K01, K05, K06`. One pair inside the group it was in -- with K24 -- was never put together by any of the nine.",
+      "K16": "Nothing places it: closest group 0.24. The opponent adds that in this harness its content is fixed by the generation prompt, so it would score the harness rather than the note; that part is recorded and not verified here.",
+      "K23": "Nothing places it: closest group 0.28, and four of the nine clusterings placed it under no property at all. The opponent's reading is that five of its six parameters are not properties of the text -- it is the dependent variable the other criteria should predict -- which is a proposal for the meeting and not a finding.",
+      "K37": "Taken out by the audit. It was grouped with K01 in every one of the nine runs, and its own definition reads `Distinct from K01`, with the reason: K01 records that a claim is distorted and not that what moved was a quantity. A wrong number is also an unsupported claim, so the two are one observation in two units, and unanimity across runs measured the nesting rather than a shared property. It belongs under K01 as a sub-item.",
+      "K38": "The same, verbatim: `Distinct from K01 for the same reason as K37`. Grouped with K01 in all nine runs.",
+      "K36": "Taken out by the audit. Its definition reads `Distinct from K05` and `Distinct from K28`, and gives the reason for the first: a note can cover the session's topics completely and report none of the client's experience of them. It was grouped with K28 in 75% of runs and with K05 in 50%, which asserts the co-failure the catalog denies.",
+      "K29": "Taken out by the audit. It was grouped with K11 in 88% of runs, and `tensions` records the two as competing for one resource -- satisfying one makes the other worse. It is also the pair the catalog cannot make up its mind about: K11 sets it apart in prose, K29 claims it as an overlap, and the tensions field says they pull against each other. That is the panel's duplicate question and it has not been asked."
+    },
+    "note": "The third grouping, added 2026-11-05 and the first that was measured rather than asserted. Nine independent clusterings -- gpt-6-astra at four input orders, two e-INFRA families at two orders each, one Claude agent -- then, for every pair of criteria, the share of those nine that placed them together. That share is the distance and average linkage over it gives the groups. Nothing in the method reads a criterion's text, which is the point: it measures how the criteria behave when somebody sorts them, not what their definitions mean. research/gen2/clustering/ holds the runs, the consensus and the numbers; cluster_final.py recomputes them.\n\nWhat it is for: a rater meets related criteria together, and the paper reports eight properties rather than forty-five items. What it is not: a validated structure of the instrument. Only three of the groups hold when the question is changed from which criteria to which models were asked, so this is an ordering of the sheet, which is what the investigator decided a cluster means on 2026-11-05 -- a higher-order construct whose indicators are still all measured, not a reason to drop a criterion.\n\nEight criteria sit in no group and the record says which reason applies to each. Four because nothing places them, which was measured both ways: their closest group is at 0.24 to 0.28, and forcing them into it dilutes a sound group instead of fixing a weak criterion -- doing so dropped `Použitelnost pro další práci` from 0.71 to 0.38. Four because the audit found the grouping asserting what the catalog's own definitions deny, in each case with the catalog's reason quoted.",
+    "column": "Skupina",
+    "column_position": 1,
+    "legend_line": "Sloupec „Skupina“ říká, ke které vlastnosti zápisu kritérium podle našeho rozřazení patří. Je to jen uspořádání pro čtení: kritéria v jedné skupině nemusíte hodnotit stejně a některá jsou samostatná. Posuďte každé kritérium samo za sebe.",
+    "why_the_rows_are_not_sorted_by_it": "The Podobnost tab prints the rating tab's order, which decision D34 registered so a rater meets the criteria in the sequence they have just read, and that tab asks which two criteria are the same thing. Sorting the rating tab by these groups would stand a group's members side by side there, and the panel's duplicate answers are the evidence this grouping is to be checked against -- so our grouping would be answering the panel's question for it. Sheets sorts on a column with one click, so a rater who wants them grouped can have it without us having decided it.",
+    "why_it_is_not_on_the_duplicates_tab": "The same reason, and the tab's own rule: it prints no pair and no suggestion."
+  }
 }
