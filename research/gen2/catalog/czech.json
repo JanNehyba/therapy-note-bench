@@ -2134,7 +2134,6 @@
   },
   "panel_sheet": {
     "header": [
-      "Kód",
       "Kritérium",
       "Jednou větou",
       "Příklad chyby",
@@ -2569,6 +2568,21 @@
         "text": "Všechna kritéria pohromadě; když vám dvě přijdou jako totéž, napište si u jednoho z nich kód toho druhého.",
         "until": "2026-10-26",
         "why": "Changed on 2026-10-26 on the investigator's instruction: the description of what makes two criteria alike belongs on the tab that asks about them and not in the note column, now that the tab exists. He had already written its heading into his own legend."
+      },
+      {
+        "text": "Všechna kritéria pohromadě; když vám dvě přijdou jako totéž, napište si u jednoho z nich kód toho druhého a v čem jsou podle vás stejná.",
+        "until": "2026-11-05",
+        "why": "Asked the rater to type a code. The code left the sheet on 2026-11-05 as internal bookkeeping, and this was the one field on the whole sheet where a rater typed an identifier rather than choosing one. It is a pick from the criteria's own names now, so the answer stays machine-readable without the rater carrying our filing system."
+      },
+      {
+        "text": "V čem jsou si dvě kritéria podobná? U jednoho z dvojice napište na listu Podobnost kód toho druhého a v čem jsou podle vás stejná.",
+        "until": "2026-11-05",
+        "why": "The legend's copy of the same instruction, retired with it."
+      },
+      {
+        "text": "Některá kritéria se navzájem přetahují: čím víc toho zápis pokryje, tím míň je úsporný (K05 proti K11), a každý odkaz do přepisu je text navíc, který sám žádný klinický obsah nenese (K18 proti K29). Tak to má být a vyvažovat to nemusíte: posuďte každé kritérium samo za sebe.",
+        "until": "2026-11-05",
+        "why": "Cited four codes in prose, which a rater could only resolve by scanning a column that no longer exists. The four criteria are named instead, in the form the sheet prints them, so they can be found."
       }
     ],
     "purposes": {
@@ -2606,7 +2620,7 @@
         "Kritéria jdou někdy proti sobě"
       ],
       [
-        "Některá kritéria se navzájem přetahují: čím víc toho zápis pokryje, tím míň je úsporný (K05 proti K11), a každý odkaz do přepisu je text navíc, který sám žádný klinický obsah nenese (K18 proti K29). Tak to má být a vyvažovat to nemusíte: posuďte každé kritérium samo za sebe."
+        "Některá kritéria se navzájem přetahují: čím víc toho zápis pokryje, tím míň je úsporný (kritéria Pokrytí podstatného obsahu a Úspornost), a každý odkaz do přepisu je text navíc, který sám žádný klinický obsah nenese (Dohledatelnost k přepisu a Informační hustota). Tak to má být a vyvažovat to nemusíte: posuďte každé kritérium samo za sebe."
       ],
       [],
       [
@@ -2630,7 +2644,7 @@
         "Podobnost"
       ],
       [
-        "V čem jsou si dvě kritéria podobná? U jednoho z dvojice napište na listu Podobnost kód toho druhého a v čem jsou podle vás stejná."
+        "V čem jsou si dvě kritéria podobná? Na listu Podobnost u jednoho z dvojice vyberte v rozbalovací nabídce druhé kritérium a napište, v čem jsou podle vás stejná."
       ],
       [],
       [
@@ -2661,14 +2675,13 @@
     "legend_order_note": "Reordered on 2026-10-22. The investigator put what a rater is judging above which of the two notes each tab asks about, and moved the legend to the first tab. A rater learns what they are looking at before they learn which kind of it this tab is about. A blank row went in between the two questions under the note column on 2026-10-26; he added it in his own workbook.",
     "tail_note": "Two lines and five blank rows since 2026-10-26, and the builder refuses more. It was empty from 2026-10-23, when the investigator saw twenty rows of prose under the last criterion on his phone and refused them; the three questions went to the legend, and the two that are about a particular criterion are answered in its note and stay there. This one has no row to attach to. It went to the Podobnost tab earlier the same day and came back here in the evening with the thing every earlier version lacked: a rater who names a missing property rates it, in the same four steps as every row above, because a property nobody weighed is not an answer the retention rule can read.",
     "overview_header": [
-      "Kód",
       "Kritérium",
       "Jednou větou",
-      "Podobné s (kód)",
+      "Podobné s kritériem",
       "V čem jsou si podobná"
     ],
-    "overview_intro": "Všechna kritéria pohromadě; když vám dvě přijdou jako totéž, napište si u jednoho z nich kód toho druhého a v čem jsou podle vás stejná.",
-    "overview_note": "Added on 2026-10-26. The investigator read all forty-eight criteria aloud and named nine pairs he thought were the same thing; all nine are pairs catalog.json already records in `overlaps`. He then asked the practical question the protocol does not answer: a rater meets the criteria in a shuffled order and cannot be expected to remember, forty rows later, that they read something like this before. His own proposal was to print our candidate pairs on the sheet, which would turn the duplicate question into a confirmation of our own reading. This tab is the alternative: the whole list on one screen, in the same order, with nothing grouped and nothing suggested, and a column the rater fills in as they go. It also restores what the sheet lost on 2026-10-22, when the question stopped asking for the code: the answer is a field again rather than prose that nothing asked to be machine-readable. The legend called it the third tab until the same day: the two rating tabs swap places between raters by design, so a position is not something the legend can promise. Renamed Podobnost and moved last by the investigator in his own workbook on 2026-10-26; the other three and the builder follow him. The question about what the list is missing moved here from the legend the same day: he read its 'napiste sem' and said the question is about the list of criteria, so it belongs under the list. The intro went from four sentences to one, because the tab explains itself. The missing-property question sat here for part of 2026-10-26 and moved back under the rating table the same evening, so that it could be rated: this tab has no answer column. The tab gained a second answer column on 2026-10-26, for what makes the pair alike. Until then the code was written here and the reason in the note column of the rating tab, which split one answer across two tabs and put half of it in a column meant for something else. The investigator refused that as soon as he saw it: 'to nepatri do poznamky, kdyz na to mame samostatny list'.",
+    "overview_intro": "Všechna kritéria pohromadě; když vám dvě přijdou jako totéž, u jednoho z nich vyberte v rozbalovací nabídce druhé kritérium a napište, v čem jsou podle vás stejná.",
+    "overview_note": "Added on 2026-10-26. The investigator read all forty-eight criteria aloud and named nine pairs he thought were the same thing; all nine are pairs catalog.json already records in `overlaps`. He then asked the practical question the protocol does not answer: a rater meets the criteria in a shuffled order and cannot be expected to remember, forty rows later, that they read something like this before. His own proposal was to print our candidate pairs on the sheet, which would turn the duplicate question into a confirmation of our own reading. This tab is the alternative: the whole list on one screen, in the same order, with nothing grouped and nothing suggested, and a column the rater fills in as they go. It also restores what the sheet lost on 2026-10-22, when the question stopped asking for the code: the answer is a field again rather than prose that nothing asked to be machine-readable. The legend called it the third tab until the same day: the two rating tabs swap places between raters by design, so a position is not something the legend can promise. Renamed Podobnost and moved last by the investigator in his own workbook on 2026-10-26; the other three and the builder follow him. The question about what the list is missing moved here from the legend the same day: he read its 'napiste sem' and said the question is about the list of criteria, so it belongs under the list. The intro went from four sentences to one, because the tab explains itself. The missing-property question sat here for part of 2026-10-26 and moved back under the rating table the same evening, so that it could be rated: this tab has no answer column. The tab gained a second answer column on 2026-10-26, for what makes the pair alike. Until then the code was written here and the reason in the note column of the rating tab, which split one answer across two tabs and put half of it in a column meant for something else. The investigator refused that as soon as he saw it: 'to nepatri do poznamky, kdyz na to mame samostatny list'. The code column went on 2026-11-05 and the answer column went with it: the rater picks the other criterion from the names rather than typing a code. What 2026-10-26 restored is not lost by that -- the answer is still a field and not prose -- it is a field whose values are names. The pick has to be set as data validation by hand after a rebuild, over this tab's own name column, because a CSV carries no dropdown; without it the column is free text again and the duplicate answer stops being machine-readable, which is exactly the fault 2026-10-22 introduced and 2026-10-26 repaired.",
     "overview_tab_name": "Podobnost",
     "withdrawn": {
       "K26": "Vyřazeno z archu 2. 11. na námitku prvního hodnotitele: „není použitelné na úrovni zápisu z jednoho sezení“. Kritérium porovnává zápis s dřívějšími zápisy téhož případu, které hodnotitel nemá.",
@@ -2734,13 +2747,20 @@
       }
     },
     "blocks_note": "Two blocks since 2026-11-02, at the first rater's request: 'mas nejaky duvod, proc jsi zamichal formalni (jazykova) a obsahova kriteria? Mne by se to asi lip hodnotilo, kdyby to bylo oddelene.' The cut is what a rater needs in front of them to answer. Content needs the transcript or a clinical judgement; language and form need the note and, for K20, the task. It is close to family F4, which the catalog has carried from the start, and differs from it in five places, each decided rather than left on the fence: economy (K11), information density (K29) and redundancy (K31) are about content, because judging them means knowing what the session held; professional terminology (K34) is content too, because its definition forbids a term without support in the session; and compliance with the task's format (K20) is purely formal although F4 does not hold it. The order inside a block is unchanged, because it comes from seed 20261007 and the protocol does not redraw it.",
-    "header_note": "Six columns since 2026-11-02. The fifth used to say what the property is judged over and it was added on 2026-10-21 for a good reason: three candidates were not about one note and the sheet did not say so, so for those three a rater was answering a question nobody had asked. Two of the three left the sheet on 2026-11-02 at the first rater's objection that they cannot be answered from one session, and the third, K28, prints as one note through judged_over_overrides because that is what a rater judges. Every remaining row therefore said the same five words, and a column with one value in forty-six rows is a column that separates nothing. The vocabulary and the override stay in the data: they still say what each measurement is computed over, which is a fact about the measurement and not about what the sheet asks.",
+    "header_note": "Five columns since 2026-11-05, when the code column went. The investigator refused it as internal bookkeeping: 'jsou moje zkratky ... pro anotatory je to matoucne, je to nase interni oznaceni'. A code is our filing system and a rater reading a column of it is reading us rather than the criterion. The criteria's names carry the identification instead, and they can: all forty-eight are distinct, none is a substring of another, and none collides with a block heading or an instruction, so a name names exactly one criterion.\n\nThe column before that said what the property is judged over, added on 2026-10-21 because three candidates were not about one note and the sheet did not say so. Two of the three left the sheet on 2026-11-02 at the first rater's objection that they cannot be answered from one session, and the third, K28, prints as one note through judged_over_overrides. Every remaining row therefore said the same five words, and a column with one value in forty-six rows separates nothing. The vocabulary and the override stay in the data: they still say what each measurement is computed over, which is a fact about the measurement and not about what the sheet asks.",
     "removed_columns": {
       "Čeho se to týká": {
         "on": "2026-11-02",
         "lived": "2026-10-21 to 2026-11-02",
         "why_it_was_added": "Three candidates were not about one note and the sheet did not say so, so a rater was answering about a single note for all three.",
         "why_it_went": "Two of those three were withdrawn the same day and the third prints as one note by an override, so all forty-six rows carried the same value."
+      },
+      "Kód": {
+        "on": "2026-11-05",
+        "lived": "2026-10-07 to 2026-11-05",
+        "why_it_was_added": "The sheet was built around the catalog's own identifiers, because everything behind it -- the blocks, the order, the overlaps, the protocol -- is keyed on them, and a column of codes made the sheet and the record line up by eye.",
+        "why_it_went": "It lined them up for us and not for the rater. The investigator: 'jsou moje zkratky ... pro anotatory je to matoucne, je to nase interni oznaceni'. The names identify a criterion just as exactly -- all forty-eight distinct, none a substring of another, none colliding with a heading or an instruction -- and a rater can read them. The code is unchanged everywhere a rater does not see it.",
+        "what_had_to_move_with_it": "Podobnost's answer column, which asked the rater to type a code and now offers the names; the legend's two instructions that said to write a code; and the legend line that cited K05, K11, K18 and K29 in prose. All four old wordings are in superseded_instructions."
       }
     },
     "tensions_on_the_legend": "Added on 2026-11-02. The first rater objected that a note satisfying every criterion would be enormous and citation-laden, which is true and is now recorded per criterion in the catalog's `tensions`. It goes on the legend rather than into the table because a column naming the opposing criterion would be empty in thirty-seven of forty-six rows, and because a rater who sees it beside every row is being steered. The legend says the tensions exist and that they are not the rater's to balance. This is not the duplicate question: that one is asked of the panel, so the sheet carries no pair we believe in; tensions are asked of nobody, so saying them costs no answer."

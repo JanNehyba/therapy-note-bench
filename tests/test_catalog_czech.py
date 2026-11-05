@@ -244,9 +244,85 @@ def codes(catalog) -> list[str]:
     return catalog_mod.ids(catalog, "candidates")
 
 
+def by_name(czech: dict) -> dict:
+    """{printed name: code}, which is how a row identifies its criterion now.
+
+    The code column left the sheet on 2026-11-05 as internal bookkeeping, so a
+    test that wants the criterion behind a row looks it up the way whoever
+    reads the answers will have to. Safe only because the names are unique,
+    which `test_a_name_identifies_exactly_one_criterion` pins rather than
+    assumes.
+    """
+    return {entry["name"]: code for code, entry in czech["candidates"].items()}
+
+
+def printed_names(czech: dict, codes: list[str]) -> set:
+    """The names the sheet prints: every candidate minus the withdrawn."""
+    withdrawn = set(czech["panel_sheet"].get("withdrawn", {}))
+    return {czech["candidates"][c]["name"] for c in codes if c not in withdrawn}
+
+
+def test_a_name_identifies_exactly_one_criterion(czech, codes):
+    """What the sheet rests on since the code came off it.
+
+    A duplicate name, or one name contained in another, would make a rater's
+    answer ambiguous and the join back to the catalog a guess. Nothing tested
+    this while the code was there to fall back on, and the code is what went.
+
+    Collisions with the sheet's own text matter too: a block heading or a
+    column title that reads as a criterion name would be picked up by every
+    test here that filters rows by name, and by anybody reading the answers.
+    """
+    names = [czech["candidates"][c]["name"] for c in codes]
+    assert len(set(names)) == len(names), "two criteria share a name"
+    for name in names:
+        inside = [other for other in names if other != name and name in other]
+        assert not inside, f"{name!r} is contained in {inside}"
+
+    sheet = czech["panel_sheet"]
+    others = set(sheet["blocks"]["names"].values())
+    others.update(cell for line in sheet["tail"] for cell in line)
+    others.update(sheet["header"])
+    others.update(sheet["overview_header"])
+    clash = others & set(names)
+    assert not clash, f"a name collides with the sheet own text: {clash}"
+
+
+def test_no_internal_code_reaches_a_rater(catalog, czech, codes):
+    """The investigator refused the codes as ours, so none may be on any tab.
+
+    His words on 2026-11-05: the codes are his shorthand, our internal
+    labelling, and confusing for an annotator. The column went, and so did
+    four codes the legend cited in prose -- a rater could only have resolved
+    those by scanning a column that no longer exists.
+
+    Underneath, the code is unchanged: the blocks, the withdrawals, poradi.json,
+    the catalog's overlaps and the protocol are all keyed on it. This is about
+    what a rater sees, which is why it scans the built tabs and not the data.
+    """
+    tabs = [panel_sheet.legend(czech, codes), panel_sheet.overview(czech, codes)]
+    for purpose in czech["panel_sheet"]["purposes"]:
+        tabs.append(panel_sheet.rows(czech, codes, catalog, purpose))
+    found = sorted(
+        {
+            match
+            for table in tabs
+            for row in table
+            for cell in row
+            for match in re.findall(r"\bK\d\d\b", cell)
+        }
+    )
+    assert not found, f"an internal code is on a tab a rater reads: {found}"
+
+
 def test_the_sheet_has_one_row_per_candidate(catalog, czech, codes):
     table = panel_sheet.rows(czech, codes, catalog)
-    items = [row for row in table if row and re.fullmatch(r"K\d\d", row[0])]
+    # By name, because the code column left the sheet on 2026-11-05. This test
+    # filtered column A for a code, matched nothing, and compared an empty list
+    # with forty-five criteria.
+    names = printed_names(czech, codes)
+    which = by_name(czech)
+    items = [row for row in table if row and row[0] in names]
     # Two candidates left the sheet on 2026-11-02 and stayed in the catalog. The
     # first rater objected that neither can be answered from one session, which
     # is true of both: K26 compares the note with earlier notes of the same case
@@ -260,7 +336,7 @@ def test_the_sheet_has_one_row_per_candidate(catalog, czech, codes):
     assert withdrawn == {"K22", "K26", "K27"}
     asked = [c for c in codes if c not in withdrawn]
     assert len(items) == len(asked) == 45
-    assert {row[0] for row in items} == set(asked)
+    assert {which[row[0]] for row in items} == set(asked)
     units = czech["vocabulary"]["unit_of_analysis"]
     # The column names the unit of the property, which for one candidate is not
     # the unit its measurement is computed over; the test above holds that
@@ -270,8 +346,8 @@ def test_the_sheet_has_one_row_per_candidate(catalog, czech, codes):
         c["id"]: units[overrides.get(c["id"], {}).get("unit", c["unit_of_analysis"])]
         for c in catalog["candidates"]
     }
-    for code, name, statement, example, *answers in items:
-        assert name == czech["candidates"][code]["name"]
+    for name, statement, example, *answers in items:
+        code = which[name]
         assert statement == czech["candidates"][code]["statement"]
         # One example, and the failing one. A pair of them -- this way, not
         # that way -- was two cells of reading for every criterion and the
@@ -309,7 +385,8 @@ def test_no_text_on_the_sheet_states_how_many_criteria_it_holds(catalog, czech, 
     table = panel_sheet.rows(czech, list(codes), catalog)
     # The sheet carries blank separator rows, so a row may be empty.
     asked = set(codes) - set(czech["panel_sheet"]["withdrawn"])
-    items = [row for row in table if row and row[0] in asked]
+    names = printed_names(czech, list(codes))
+    items = [row for row in table if row and row[0] in names]
     assert len(items) == len(asked)
 
     everything = [
@@ -321,8 +398,14 @@ def test_no_text_on_the_sheet_states_how_many_criteria_it_holds(catalog, czech, 
     ]
     for line in everything:
         for near in range(len(codes) - 6, len(codes) + 7):
-            # Not inside a criterion code: K42 to K48 are names, not counts.
-            found = re.search(rf"(?<!K){near}", line)
+            # Real word boundaries. This read `(?<!K)` plus two literal
+            # backspace bytes until 2026-11-05 -- a heredoc ate the backslashes
+            # -- so it looked for BACKSPACE 42 BACKSPACE, matched nothing ever,
+            # and the guard was dead for as long as it had existed. The
+            # lookbehind is gone with it: it excused codes K42 to K48, which
+            # read as counts in this very range and came off the sheet the same
+            # day, and test_no_internal_code_reaches_a_rater keeps them off.
+            found = re.search(rf"\b{near}\b", line)
             assert not found, f"a count of criteria is typed into {line[:60]!r}"
 
 
@@ -390,10 +473,12 @@ def test_the_rating_tab_is_the_table_and_the_questions_are_on_the_legend(catalog
     sheet = czech["panel_sheet"]
     table = panel_sheet.rows(czech, codes, catalog)
     header = sheet["header"]
-    # Six since 2026-11-02, when the unit column went: every remaining row carried
-    # the same value, because two of the three candidates it existed for left the
-    # sheet and the third prints as one note by an override.
-    assert len(header) == 6, "code, name, statement, example, answer, note"
+    # Five since 2026-11-05, when the code column went as internal bookkeeping.
+    # It was six from 2026-11-02, when the unit column went because every
+    # remaining row carried the same value: two of the three candidates it
+    # existed for had left the sheet and the third prints as one note by an
+    # override.
+    assert len(header) == 5, "name, statement, example, answer, note"
     assert table[0] == list(header)
     # Two blocks since 2026-11-02, at the first rater's request to separate the
     # formal criteria from the ones about content. Each block opens with a blank
@@ -402,8 +487,10 @@ def test_the_rating_tab_is_the_table_and_the_questions_are_on_the_legend(catalog
     # In the seed's order, not the catalog's: the sheet is shuffled from seed
     # 20261007 and the blocks only cut that one list in two.
     asked = [c for c in panel_sheet.order(codes) if c not in set(sheet["withdrawn"])]
-    rows_of_criteria = [row for row in table if row and row[0] in set(asked)]
-    assert {row[0] for row in rows_of_criteria} == set(asked)
+    names = printed_names(czech, codes)
+    which = by_name(czech)
+    rows_of_criteria = [row for row in table if row and row[0] in names]
+    assert {which[row[0]] for row in rows_of_criteria} == set(asked)
     headings = [row[0] for row in table if row and row[0] in set(blocks["names"].values())]
     assert headings == [blocks["names"][b] for b in blocks["order"]]
     # Every criterion sits under its own block's heading and in the seed's order
@@ -415,9 +502,9 @@ def test_the_rating_tab_is_the_table_and_the_questions_are_on_the_legend(catalog
             continue
         if row[0] in set(blocks["names"].values()):
             current = next(b for b, n in blocks["names"].items() if n == row[0])
-        elif row[0] in set(asked):
-            assert blocks["of"][row[0]] == current, row[0]
-            seen.append(row[0])
+        elif row[0] in names:
+            assert blocks["of"][which[row[0]]] == current, row[0]
+            seen.append(which[row[0]])
     assert seen == [c for b in blocks["order"] for c in asked if blocks["of"][c] == b]
     # Under them, the one question that has no row to attach to, and nothing
     # else. It returned there on 2026-10-26 with a rating: a rater who names a
@@ -425,7 +512,7 @@ def test_the_rating_tab_is_the_table_and_the_questions_are_on_the_legend(catalog
     # same column as every row above, which the tab that held the question for
     # part of that day does not have. The guard is on length, because what the
     # investigator refused on 2026-10-23 was twenty rows of prose.
-    last = max(i for i, row in enumerate(table) if row and row[0] in set(asked))
+    last = max(i for i, row in enumerate(table) if row and row[0] in names)
     tail = table[last + 1 :]
     assert tail[0] == [], "a blank row separates the table from the question"
     assert [row[0] for row in tail[1:3]] == [line[0] for line in sheet["tail"]]
@@ -443,18 +530,24 @@ def test_the_rating_tab_is_the_table_and_the_questions_are_on_the_legend(catalog
     # The worked example is the criterion this project documented the trap on:
     # a one-sentence note scores 1.00 on economy.
     assert czech["candidates"]["K11"]["name"] in asked
-    # The duplicates question asks for a criterion's code; the harm one does
-    # not, because its instruction was cut on 2026-10-22 and the protocol's harm
-    # flag was weakened to match, so that rule reads prose.
-    assert header[0].lower() in asked.lower()
-    # Both row-attached questions name the column their answer goes in.
-    assert sum(header[5].lower() in line.lower() for line in legend) >= 2
+    # The duplicates question asked for a criterion's code until 2026-11-05 and
+    # asks for a pick from the names now. This read `header[0] in asked`, which
+    # was the code column's title and is the word for criterion: it matches the
+    # legend on that word whatever the question says. So the question is found
+    # by the tab it points at, and what it may no longer contain is a code.
+    tab = sheet["overview_tab_name"]
+    says = [line for line in legend if tab in line and line.strip() != tab]
+    assert len(says) == 1, f"the duplicates question is not said once: {says}"
+    assert not re.search(r"\bK\d\d\b", says[0]), "it still asks for a code"
+    # Both row-attached questions name the column their answer goes in. The note
+    # column is last on the tab, and was column six until the code went.
+    assert sum(header[-1].lower() in line.lower() for line in legend) >= 2
     retired = [
         record
         for record in sheet["superseded_instructions"]
-        if header[0].lower() in record["text"].lower()
+        if record["until"] == "2026-11-05" and tab in record["text"]
     ]
-    assert retired, "nothing records an instruction that asked for the code"
+    assert retired, "nothing records the instruction that asked for the code"
 
     # Everything retired on either day may not come back onto a built sheet.
     everything = "\n".join(
@@ -489,15 +582,24 @@ def test_the_unit_column_is_gone_and_what_it_recorded_is_not(catalog, czech, cod
     by_id = {c["id"]: c for c in catalog["candidates"]}
 
     # Gone from the sheet, with the reason kept where a rebuild will find it.
+    # Two of them since 2026-11-05, when the code column went as well, and the
+    # one this test is about is picked by its date rather than by being the
+    # only one: `next(iter(...))` became whichever the dict yielded first the
+    # moment a second was recorded.
     removed = sheet["removed_columns"]
-    assert len(removed) == 1
-    label, record = next(iter(removed.items()))
-    assert label not in sheet["header"]
-    assert record["on"] == "2026-11-02"
+    assert len(removed) == 2, "the unit column and the code column"
+    label = {entry["on"]: name for name, entry in removed.items()}["2026-11-02"]
+    record = removed[label]
     assert len(record["why_it_was_added"].split()) >= 15
     assert len(record["why_it_went"].split()) >= 10
     table = panel_sheet.rows(czech, codes, catalog)
-    assert all(label not in row for row in table if row)
+    # Every removed column, not just this one: a column recorded as gone and
+    # still printed is the fault this record exists to prevent.
+    for name, entry in removed.items():
+        assert name not in sheet["header"], name
+        assert name not in sheet["overview_header"], name
+        assert len(entry["why_it_went"].split()) >= 10, name
+        assert all(name not in row for row in table if row), name
     assert all(units[u] not in row for row in table if row for u in units)
 
     # And kept in the data, because the measurement unit is still a fact.
@@ -754,15 +856,16 @@ def test_both_tabs_print_one_order(czech, codes, catalog):
     withdrawn = set(czech["panel_sheet"].get("withdrawn", {}))
     assert sorted(sequence) == sorted(set(codes) - withdrawn)
 
+    # By name since 2026-11-05. Both filters read column A for a code, so both
+    # matched nothing and this compared two empty lists with each other and
+    # with forty-five criteria.
+    names = printed_names(czech, codes)
+    which = by_name(czech)
     rating = [
-        row[0]
-        for row in panel_sheet.rows(czech, codes, catalog)
-        if row and re.fullmatch(r"K[0-9][0-9]", row[0])
+        which[row[0]] for row in panel_sheet.rows(czech, codes, catalog) if row and row[0] in names
     ]
     overview = [
-        row[0]
-        for row in panel_sheet.overview(czech, codes)
-        if row and re.fullmatch(r"K[0-9][0-9]", row[0])
+        which[row[0]] for row in panel_sheet.overview(czech, codes) if row and row[0] in names
     ]
     assert rating == sequence
     assert overview == sequence

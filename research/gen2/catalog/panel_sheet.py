@@ -1,9 +1,13 @@
 """Build the rating sheet for the content-validity panel, one file per rater.
 
 Each rater answers on their own copy, because a shared sheet makes the second
-answer a reaction to the first. Items are shown blind: the code, the Czech name
-and one statement, in a fixed random order drawn from a recorded seed, with no
-state, no origin and no citation, so a rater judges rather than ratifies.
+answer a reaction to the first. Items are shown blind: the Czech name and one
+statement, in a fixed random order drawn from a recorded seed, with no state, no
+origin and no citation, so a rater judges rather than ratifies. The catalog's
+code is not among them since 2026-11-05 -- it is our filing system, and a rater
+reading a column of it is reading us rather than the criterion -- so everything
+a rater sees is identified by name, and `removed_columns` in czech.json records
+what that cost.
 
 The sheet was first built on 2026-10-07 by a script in a temp directory, which
 left three CSV files nobody could regenerate. The order depends on a seed and
@@ -40,12 +44,21 @@ not have found any of them.
   last question in the answer column's colour, because that question says to
   write here and nothing else says where here is.
 
-* **The overview tab's first row.** It holds a paragraph, and the tab's first
-  column is sixty pixels wide because it holds a code. Wrapped into sixty
-  pixels a paragraph is a column of single letters, so the row has to be
-  merged across all four columns before it reads as a sentence. The tab also
-  needs its three heading rows frozen, its own column widths, and the answer
+* **The overview tab's first row.** It holds a paragraph, and until 2026-11-05
+  the tab's first column was sixty pixels wide because it held a code. Wrapped
+  into sixty pixels a paragraph is a column of single letters, so the row has to
+  be merged across all four columns before it reads as a sentence; that is still
+  true, and the first column now holds a name and needs a name's width. The tab
+  also needs its three heading rows frozen, its own column widths, and the answer
   column filled in the colour the rating tab uses for an answer.
+
+* **Podobnost's answer column is a dropdown now, and a CSV carries no dropdown.**
+  It asked the rater to type a code until 2026-11-05 and offers the criteria's
+  names instead, set as data validation over the column, with this tab's own name
+  column as the source. Without that step the column is free text again and the
+  duplicate answer stops being machine-readable -- which is the fault 2026-10-22
+  introduced and 2026-10-26 repaired, so it is not a hypothetical. Set it, then
+  read one cell back.
 
 * **The order of the tabs, and what moving one costs.** The legend is first,
   the two rating tabs alternate between raters by design, and Podobnost is
@@ -99,6 +112,11 @@ TAIL_BLANKS = 5
 #: Recorded before the first answer existed. The order is part of the method:
 #: re-drawing it would make two panels incomparable, so it never changes.
 SEED = 20261007
+
+#: The day the names on the sheet were the names in `poradi.json`. Not the day a
+#: file was written: a criterion renamed after this date and before the answers
+#: come back makes the answers unjoinable, and the date is how anybody notices.
+BUILT_ON = "2026-11-05"
 
 #: The raters, read from a gitignored file so that no name enters this
 #: repository, which is public. Each entry gives a surname and which purpose
@@ -250,7 +268,7 @@ def rows(czech: dict, codes: list[str], catalog: dict, purpose: str = None) -> l
         # nothing but failures makes every property look like a live problem,
         # which can only push an answer up, and the protocol says so.
             example = entry["example"]
-            out.append([code, entry["name"], entry["statement"], example, "", ""])
+            out.append([entry["name"], entry["statement"], example, "", ""])
     # Nothing follows the last candidate. Three open questions stood here with
     # blank rows under each until 2026-10-23, and on a phone the tab stopped
     # looking like a table twenty rows before it ended. Two of them are about a
@@ -284,12 +302,14 @@ def overview(czech: dict, codes: list[str]) -> list[list[str]]:
     investigator's own proposal was to print our candidate pairs beside them,
     which would have asked the panel to agree with us rather than to answer.
 
-    So this prints no pair and no suggestion: the rating tab's order, the code,
-    the name, the one sentence, and two empty columns, one for the other code
-    and one for what makes the pair alike. The second one arrived on 2026-10-26:
-    the reason had been going into the rating tab's note column, which split one
+    So this prints no pair and no suggestion: the rating tab's order, the name,
+    the one sentence, and two empty columns, one for the other criterion and one
+    for what makes the pair alike. The second one arrived on 2026-10-26: the
+    reason had been going into the rating tab's note column, which split one
     answer across two tabs and put half of it in a column meant for something
-    else.
+    else. The first one asked for a code until 2026-11-05 and asks for a name
+    now, which is the one field on the whole sheet where a rater typed an
+    identifier instead of choosing one.
 
     The order comes from `asked`, which is where the rating tab's comes from too,
     so a rater meets the criteria here in the sequence they have just read.
@@ -302,7 +322,7 @@ def overview(czech: dict, codes: list[str]) -> list[list[str]]:
     out = [[sheet["overview_intro"]], [], list(sheet["overview_header"])]
     for code in asked(czech, codes):
         entry = czech["candidates"][code]
-        out.append([code, entry["name"], entry["statement"], "", ""])
+        out.append([entry["name"], entry["statement"], "", ""])
     # The question about what the list is missing sits under the list. It was on
     # the legend from 2026-10-23, where it went when it was cut from under the
     # rating table, and the investigator read its "napiste sem" and said what the
@@ -355,6 +375,20 @@ def main() -> int:
         name = f"hodnoceni-{rater['surname']}-{tab}.csv"
         (OUT_DIR / name).write_text(as_csv(overview(czech, codes)), encoding="utf-8")
         written += 1
+    # What the sheet printed, so an answer can be joined back to a criterion.
+    # `order` is the seed's shuffle of all the candidates and is *not* the printed
+    # sequence: it precedes the three withdrawals and the split into blocks, so
+    # joining answers by position against it would be off by three rows and by a
+    # block boundary. It stays, because the shuffle is the method; `printed` is
+    # added beside it.
+    #
+    # And the names, because with the code off the sheet a name is what a rater's
+    # row carries -- and names are not frozen. K13 was renamed on 2026-11-02 and
+    # czech.json keeps `reworded_on` for that. A rename between this build and the
+    # answers makes the answers unjoinable unless the build wrote down which name
+    # stood for which code, which is what this does.
+    sequence = asked(czech, codes)
+    blocks = czech["panel_sheet"]["blocks"]
     (OUT_DIR / "poradi.json").write_text(
         json.dumps(
             {
@@ -364,6 +398,17 @@ def main() -> int:
                 "purposes": names,
                 "first_tab": "legenda",
                 "tab_order": {r["surname"]: r.get("first") for r in raters()},
+                "printed": sequence,
+                "printed_items": len(sequence),
+                "withdrawn": sorted(czech["panel_sheet"].get("withdrawn", {})),
+                "blocks": [
+                    {"block": b, "codes": [c for c in sequence if blocks["of"][c] == b]}
+                    for b in blocks["order"]
+                ],
+                "names": [
+                    {"code": c, "name": czech["candidates"][c]["name"]} for c in sequence
+                ],
+                "built_on": BUILT_ON,
             },
             ensure_ascii=False,
             indent=1,
