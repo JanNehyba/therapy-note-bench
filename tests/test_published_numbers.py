@@ -1115,15 +1115,19 @@ CLAIMS = (
     ),
     Claim(
         where="docs/gen2.md",
-        phrase="16 generation jobs, and balances an 8-note human sample",
+        phrase="freezes the eight generation jobs the frozen plan allows of the "
+        "sixteen the design does, and balances a four-note human sample",
         kind="elsewhere",
         because="tests/test_gen2_research.py::"
-        "test_balanced_pilot_is_a_plan_not_fabricated_human_data "
-        "checks 16 planned jobs and the 8-note balanced subset under the registered "
-        "protocol, "
-        "whose two eligible cohorts hold two cases each and whose round serves two "
-        "purposes rather than four; no execution is claimed.",
-        covers=("16", "8"),
+        "test_balanced_pilot_is_a_plan_not_fabricated_human_data asserts the planner "
+        "returns eight jobs and a four-note human sample under the registered "
+        "protocol, whose two eligible cohorts hold two cases each and whose round "
+        "serves one implementable purpose since D27. The sentence said sixteen and "
+        "eight until 2026-11-05: D27 halved both on 2026-10-22, the planner and its "
+        "test were changed with it and this document was not, so a registered claim "
+        "named figures no code produced. Sixteen is still the ceiling the design "
+        "allows and is named as that. No execution is claimed.",
+        covers=("eight", "sixteen", "four"),
     ),
     Claim(
         where="docs/gen2.md",
@@ -1277,7 +1281,17 @@ UNACCOUNTED = {
     # Four budgets lowered on 2026-09-01, when the Czech branch left this
     # repository and took its sections of these documents with it. The debt
     # did not get paid; the documents got shorter.
-    "docs/datasets.md": 53,
+    #
+    # Raised from 53 to 58 on 2026-11-05, by the five figures of one citation:
+    # ICASSP 2022, Future Internet 15(3):110 and the DOI. The investigator
+    # objected that this file called AnnoMI a corpus of YouTube videos when it
+    # is motivational interviewing; he was right, and the repair was to read the
+    # paper and say what it says -- video-sharing platforms, the video owners'
+    # consent, and a corpus that holds low-quality counselling on purpose. A
+    # description of a corpus that cites the paper it came from is worth five
+    # figures of debt, and naming the source is the opposite of the fault it
+    # fixes.
+    "docs/datasets.md": 58,
     "docs/landscape.md": 66,
     # Lowered from 146 on 2026-09-02: the saturation and floor-criteria
     # sections were rewritten for the two new systems and state fewer

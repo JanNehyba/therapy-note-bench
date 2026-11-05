@@ -4,11 +4,17 @@ Read this before quoting a number from the leaderboard.
 
 ## The sessions are not real
 
-Both corpora are transcripts of **public YouTube videos** — counselling
-demonstrations and role-play. AnnoMI sessions run around seven minutes. iHOPE
-sessions come from the HOPE dataset of pre-recorded demonstration videos.
-Neither is a real clinical encounter with a real patient, real ambivalence, real
-silences, or real risk.
+Both corpora are transcripts of **demonstrations published on video-sharing
+platforms** — counselling demonstrations and role-play. AnnoMI sessions run around
+seven minutes. iHOPE sessions come from the HOPE dataset of pre-recorded
+demonstration videos. Neither is a real clinical encounter with a real patient,
+real ambivalence, real silences, or real risk.
+
+**And AnnoMI deliberately contains poor counselling as well as good.** Its authors
+chose demonstrations of high *and* low quality motivational interviewing, so a
+model here is sometimes writing a note about a session that went badly. That is a
+property of the corpus and not a flaw in it, and it means a high score is not
+evidence that the sessions were good.
 
 A model that writes good notes here has demonstrated that it writes good notes
 *about demonstration videos*. That is a genuine signal and it is not the same

@@ -1,0 +1,280 @@
+{
+ "marker": "AUTHORED-INSTRUMENT-TEXT",
+ "what_this_is": "The figures behind czech.groupings.pragmatic_clusters, recomputed from the runs. Regenerate with research/gen2/cluster_final.py.",
+ "built_on": "2026-11-05",
+ "runs_used": [
+  "gpt-6-astra:1",
+  "gpt-6-astra:2",
+  "gpt-6-astra:3",
+  "gpt-6-astra:4",
+  "gpt-oss-120b:1",
+  "gpt-oss-120b:2",
+  "mistral-medium-3.5:1",
+  "mistral-medium-3.5:2",
+  "claude-agent:0"
+ ],
+ "criteria": 45,
+ "bootstrap": {
+  "resamples": 200,
+  "seed": 20261105,
+  "unit": "the runs"
+ },
+ "thresholds": {
+  "stable": 0.75,
+  "pattern_but_membership_doubtful": 0.6,
+  "source": "fpc::clusterboot, after Hennig (2007)",
+  "caveat": "Stability is not validity: an inflexible method can be stable and wrong."
+ },
+ "shipped": {
+  "groups": [
+   {
+    "group": "Opora v přepisu",
+    "criteria": [
+     "K01",
+     "K02",
+     "K03",
+     "K04",
+     "K06",
+     "K09",
+     "K18",
+     "K39"
+    ],
+    "size": 8,
+    "cohesion": 0.7855,
+    "stability_over_runs": 0.6897,
+    "verdict": "pattern, membership doubtful"
+   },
+   {
+    "group": "Jazyková správnost a odbornost",
+    "criteria": [
+     "K30",
+     "K34",
+     "K44",
+     "K45",
+     "K46",
+     "K47",
+     "K48"
+    ],
+    "size": 7,
+    "cohesion": 0.7156,
+    "stability_over_runs": 0.7344,
+    "verdict": "pattern, membership doubtful"
+   },
+   {
+    "group": "Bezpečí a ohleduplnost",
+    "criteria": [
+     "K14",
+     "K15",
+     "K17",
+     "K24",
+     "K32"
+    ],
+    "size": 5,
+    "cohesion": 0.4908,
+    "stability_over_runs": 0.7478,
+    "verdict": "pattern, membership doubtful"
+   },
+   {
+    "group": "Forma a splnění zadání",
+    "criteria": [
+     "K12",
+     "K19",
+     "K20",
+     "K40",
+     "K42"
+    ],
+    "size": 5,
+    "cohesion": 0.6321,
+    "stability_over_runs": 0.6952,
+    "verdict": "pattern, membership doubtful"
+   },
+   {
+    "group": "Pokrytí sezení",
+    "criteria": [
+     "K05",
+     "K28",
+     "K35"
+    ],
+    "size": 3,
+    "cohesion": 0.6667,
+    "stability_over_runs": 0.4446,
+    "verdict": "not to be trusted"
+   },
+   {
+    "group": "Úspornost a soudržnost",
+    "criteria": [
+     "K11",
+     "K31",
+     "K33"
+    ],
+    "size": 3,
+    "cohesion": 0.7593,
+    "stability_over_runs": 0.5153,
+    "verdict": "not to be trusted"
+   },
+   {
+    "group": "Použitelnost pro další práci",
+    "criteria": [
+     "K10",
+     "K21",
+     "K25"
+    ],
+    "size": 3,
+    "cohesion": 0.709,
+    "stability_over_runs": 0.647,
+    "verdict": "pattern, membership doubtful"
+   },
+   {
+    "group": "Čitelnost a plynulost",
+    "criteria": [
+     "K13",
+     "K41",
+     "K43"
+    ],
+    "size": 3,
+    "cohesion": 0.5185,
+    "stability_over_runs": 0.3464,
+    "verdict": "not to be trusted"
+   }
+  ],
+  "mean_cohesion": 0.6597,
+  "mean_stability": 0.6026,
+  "above_the_stable_threshold": 0,
+  "outside_any_group": [
+   "K07",
+   "K08",
+   "K16",
+   "K23",
+   "K29",
+   "K36",
+   "K37",
+   "K38"
+  ]
+ },
+ "the_nine_group_cut_it_came_from": {
+  "groups": [
+   {
+    "criteria": [
+     "K01",
+     "K02",
+     "K03",
+     "K04",
+     "K06",
+     "K09",
+     "K18",
+     "K37",
+     "K38",
+     "K39"
+    ],
+    "size": 10,
+    "cohesion": 0.8035,
+    "stability_over_runs": 0.8907,
+    "verdict": "stable"
+   },
+   {
+    "criteria": [
+     "K05",
+     "K28",
+     "K35",
+     "K36"
+    ],
+    "size": 4,
+    "cohesion": 0.7083,
+    "stability_over_runs": 0.671,
+    "verdict": "pattern, membership doubtful"
+   },
+   {
+    "criteria": [
+     "K07",
+     "K16"
+    ],
+    "size": 2,
+    "cohesion": 0.3333,
+    "stability_over_runs": 0.3694,
+    "verdict": "not to be trusted"
+   },
+   {
+    "criteria": [
+     "K08",
+     "K14",
+     "K15",
+     "K17",
+     "K24",
+     "K32"
+    ],
+    "size": 6,
+    "cohesion": 0.5939,
+    "stability_over_runs": 0.7876,
+    "verdict": "stable"
+   },
+   {
+    "criteria": [
+     "K10",
+     "K21",
+     "K25"
+    ],
+    "size": 3,
+    "cohesion": 0.709,
+    "stability_over_runs": 0.7105,
+    "verdict": "pattern, membership doubtful"
+   },
+   {
+    "criteria": [
+     "K11",
+     "K29",
+     "K31",
+     "K33"
+    ],
+    "size": 4,
+    "cohesion": 0.706,
+    "stability_over_runs": 0.7322,
+    "verdict": "pattern, membership doubtful"
+   },
+   {
+    "criteria": [
+     "K12",
+     "K19",
+     "K20",
+     "K40",
+     "K42"
+    ],
+    "size": 5,
+    "cohesion": 0.6321,
+    "stability_over_runs": 0.7174,
+    "verdict": "pattern, membership doubtful"
+   },
+   {
+    "criteria": [
+     "K13",
+     "K30",
+     "K34",
+     "K41",
+     "K43",
+     "K44",
+     "K45",
+     "K46",
+     "K47",
+     "K48"
+    ],
+    "size": 10,
+    "cohesion": 0.5068,
+    "stability_over_runs": 0.7524,
+    "verdict": "stable"
+   },
+   {
+    "criteria": [
+     "K23"
+    ],
+    "size": 1,
+    "cohesion": null,
+    "stability_over_runs": 0.646,
+    "verdict": "pattern, membership doubtful"
+   }
+  ],
+  "mean_cohesion": 0.6241,
+  "mean_stability": 0.6975,
+  "above_the_stable_threshold": 3
+ },
+ "why_the_shipped_one_is_less_stable": "Because the repair took the nesting out, and the nesting was the strongest signal in the pool. K01, K37 and K38 were grouped together in every one of the runs -- a wrong number is also an unsupported claim -- and both their definitions open the same way, `Distinct from K01`, with the reason: K01 records that a claim is distorted and not that what moved was a quantity. Separating them, and K36 from K05 and K28, and K29 from K11, removes the pairs that agreed most and leaves a weaker structure. That is what the repair revealed rather than what it broke: the apparent stability was partly built out of criteria the catalog had already said were one observation counted more than once.",
+ "what_follows_from_it": "The column in the sheet is an ordering for reading and nothing else, which is what the investigator decided a cluster means. No group here clears the threshold `fpc::clusterboot` calls stable, so no paper sentence may call these groups a structure of the instrument, and the panel's own duplicate answers -- which the protocol designates as the criterion and which do not exist yet -- remain the only evidence that could."
+}

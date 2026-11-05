@@ -1,6 +1,6 @@
 # Gen-2: traceable research and versioned measurement
 
-**Software: experimental v0.3.0 / protocol gen2-v3. Research protocol: 2.30.0, amended
+**Software: experimental v0.3.0 / protocol gen2-v3. Research protocol: 2.31.0, amended
 on 2026-11-02 before any pilot run; 2.28.0 to 1.0.0 are retained in history. The newly specified
 review, human pilot and clinical validation are not complete.**
 
@@ -247,7 +247,8 @@ passing offline tests is not clinical validation.
 revisions of the protocol's eligible cohorts, currently two English AnnoMI
 conversations and their two Czech translations, plus two declared generator and
 judge families. It verifies English/Czech translation pairing and provider
-permissions, freezes 16 generation jobs, and balances an 8-note human sample across
+permissions, freezes the eight generation jobs the frozen plan allows of the
+sixteen the design does, and balances a four-note human sample across
 cohorts, purposes, cases and generators. Native Czech sessions are not eligible:
 they are a private track outside the paper and the pilot, and the planner refuses
 them by name. The first round carries every measurement the review supported; the

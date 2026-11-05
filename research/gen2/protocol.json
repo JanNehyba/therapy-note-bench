@@ -1,6 +1,6 @@
 {
   "id": "therapy-note-construct-review",
-  "version": "2.30.0",
+  "version": "2.31.0",
   "status": "protocol_amended_before_pilot_search_partially_executed",
   "recorded_date": "2026-10-14",
   "design": "Instrument development informed by a systematic scoping review, expert proposals and empirical observations",
@@ -83,7 +83,7 @@
     "independent_second_screening": "planned: a second human screener will be recruited; until that person records decisions on the exact sheets, screening is single-reviewer with AI assistance and is reported as such",
     "evidence_verification": "delegated (D9, 2026-09-21): sources and evidence lines stand on the assistant's reading; constructs were decided by the investigator item by item; the quoted passages of the nine reports the pilot rests on are checked verbatim against the retrieved full texts by the core's extraction import (D11)",
     "operational_rules": "delegated (D10, 2026-09-21): the scope, method specifications, rubric items and Czech wording are the assistant's proposal accepted without item-by-item review",
-    "content_validity_panel": "three therapists, neither the author nor the assistant, rating every candidate of the catalog for relevance against the threshold registered in content_validity (D13, 2026-10-07)"
+    "content_validity_panel": "four therapists, none of them the instrument's author and none the assistant, rating every candidate of the catalog for relevance against the threshold registered in content_validity (D13, 2026-10-07)"
   },
   "sequence": [
     "Record the prospective protocol revision and prior exposure before the corresponding research steps",
@@ -239,12 +239,12 @@
     "judge_question_granularity": {
       "status": "declared, not run",
       "what_varies": "how many operational items one judge call decides: batched, every item of a reference mode in one call, as pipeline.score asks today; or split, one item per call, as generation 1's judge asks",
-      "where": "the eight notes of human_note_sample, for each of the two judge families",
+      "where": "the four notes of human_note_sample, for each of the two judge families",
       "criterion": "agreement with the two human raters on the same items",
       "noise_floor": "the judge's own disagreement on blind_repeats of the same items, which is what a difference between the two styles has to exceed to be a difference at all",
       "rule": "decision_ledger D18 rule_declared_in_advance",
       "record_kind": "study_condition",
-      "costs": "judge calls only, of the order of 8 notes times the active items times 2 judge families; no generation call and nothing on e-INFRA",
+      "costs": "judge calls only, of the order of 4 notes times the active items times 2 judge families; no generation call and nothing on e-INFRA",
       "not_implemented": "pipeline.score asks its items as a tuple and has no per-item mode. The condition is declared here before the run, as the protocol's own rule requires, and the code change belongs with the run."
     },
     "guards_before_measurement": {
@@ -319,8 +319,8 @@
     "review_completion": "Only executed searches and verified decisions count as completed; blocked sources remain named gaps",
     "scope": "Report selected and required methods, planned/applicable/assessed units, and incomplete critical-error assessment even in public aggregates"
   },
-  "supersedes": "2.29.0",
-  "amendment_reason": "D39: all four raters will be co-authors of the paper and the panel is preregistered externally before the first answer. None of them is the instrument's author, so the rater profile stands; the promise of a proportion over non-author raters is replaced by a per-criterion index for the three criteria one rater worded.",
+  "supersedes": "2.30.0",
+  "amendment_reason": "D40: six live sentences describing a panel of three and three saying an eight-note human sample are brought to the design in force, which has been four of each since 2026-10-22. One of them under-counted the pairwise kappas the protocol promises to publish, because four raters have six pairs and the sentence said three. No rule and no threshold changes; the decision ledger keeps saying three wherever three was the decision.",
   "retrieval_gaps": "Record reports not retrieved separately from full-text eligibility exclusions; unavailable databases remain named gaps",
   "expert_inputs": "May enter throughout development. Later support does not rewrite historical origin; author or colleague proposals do not imply consensus.",
   "registration": {
@@ -936,6 +936,28 @@
       "what_was_withdrawn": "Two sentences the assistant wrote earlier the same day: that a rater who will be an author is not an independent judge, and that the exposure has the shape of the 0.018 and 0.017 self-preference figures from generation 1. A judge scoring its own vendor's output and a therapist rating a criterion somebody else wrote are not the same exposure, and saying they are inflates a limitation instead of measuring it.",
       "what_is_still_not_read": "Lynn (1986) Table 2's row for four experts. Only the three-expert row was read, on 2026-10-22. The rule in force asks for all four, which no threshold can exceed, so this is recorded rather than resolved.",
       "not_decided_here": "Whether to add a rater who will not be a co-author. The profile does not require it and the investigator was told so; it remains the only way to have a judge with no wording of his own on the three criteria above, and no sheet has been answered, so it stays open."
+    },
+    {
+      "id": "D40",
+      "date": "2026-11-05",
+      "origin": "the assistant, checking something else; the investigator told to finish it",
+      "decision": "Six live sentences that still described a panel of three, and three that still said an eight-note human sample, are brought to the design in force. The panel has been four since D22 on 2026-10-22 and the human sample four since D27 on the same day; the fields were changed and the prose around them was not.",
+      "replaces": "`reviewers.content_validity_panel`, which said three therapists; `retention_rule.agreement`, which promised the three pairwise Cohen's kappas and said three raters twice; `retention_rule.modified_kappa`, which said three raters are not three coins; `what_is_rated.pool_changes_before_the_panel`, which called the threshold a proportion of three; `judge_question_granularity.where` and `.costs`, which said eight notes; and in two other files the same two counts",
+      "affects": [
+        "reviewers.content_validity_panel",
+        "pilot.judge_question_granularity.where and .costs",
+        "content_validity.retention_rule.agreement, in three places",
+        "content_validity.retention_rule.modified_kappa",
+        "content_validity.what_is_rated.pool_changes_before_the_panel",
+        "paper/methods.md, the retention rule and the pilot's two counts",
+        "docs/gen2.md, the pilot plan's two counts",
+        "research/gen2/catalog/operational.json, which named a purpose the pilot dropped"
+      ],
+      "the_arithmetic_one": "`retention_rule.agreement` promised Krippendorff's alpha over three raters with the three pairwise Cohen's kappas beside it. Four raters have six pairs. So the sentence under-counted the estimates the protocol promises to publish by half, for fourteen days, and no code read it.",
+      "what_is_deliberately_left_saying_three": "The decision ledger, wherever three was the decision: an entry is a dated record of what was decided then and rewriting it would falsify the history this protocol exists to keep. Lynn (1986) Table 2's row for three experts, which is a fact about the source. `panel.below_the_typical_range`, which quotes Lynn's floor of three and was already repaired by D39. `panel.design`, which contrasts four of four with three of three on purpose. `chance_levels_under_a_uniform_rater`, which compares the two. The three criteria one rater worded, which are three. And every sentence of the form 'this said three until' -- those are the repair, not the fault.",
+      "why": "The investigator's words on 2026-11-05: 'udelej to a dokonci vse'. He had been told the shape of it earlier the same day and asked for it to be finished.",
+      "what_it_does_not_change": "No rule and no threshold. `4_of_4` and the two `3_of_4` tiers stand exactly as D19 to D22 set them, the chance levels are unchanged, and the human budget of 120 unique annotation units plus 30 blinded repeats inside 8 to 12 hours is untouched. This is a repair of description, and the one place it touches a number the protocol promises to publish -- six pairwise kappas instead of three -- it is the count of pairs four raters have and not a new decision.",
+      "how_it_was_found": "Not by the audit, which re-derives what it knows how to re-derive and does not compare a count in prose with a count in a field. A subagent reading the protocol for an unrelated question listed every sentence containing 'three' and 'eight', and the live ones were separated from the historical by hand. That is the method that found it and it is not a method anything runs."
     }
   ],
   "content_validity": {
@@ -985,7 +1007,7 @@
       "items": "every candidate of the catalog, including those the round does not measure, the one the investigator dropped on 2026-10-05, and K35 and K36, which arrived on 2026-10-07 from a source read in full, and the nine of the language layer, which entered on 2026-10-23 (decision D31)",
       "shown_per_item": "the code, the Czech name, one sentence of definition, one example -- the failing case, from the catalog -- and what the property is judged over, which is one note for forty-five of them, several sessions with one client for one and a model across clients for two; no state, no origin, no citation, no measurement rule and no indication of what the assistant or the investigator thinks. The table is the first row of the tab: what stood above it until 2026-10-22 is under framing below.",
       "why_blind_to_state": "The sheet carries the code, the Czech name, one sentence, the catalog's positive and negative example, and what the property is judged over. It carries no state, no origin, no citation, no measurement rule and none of this project's own relevance ratings. That is the sheet; it is not a controlled condition. The whole catalog, including those ratings, is on a published page, and nothing prevents a rater from finding it. The investigator states that none of the three has seen that page, and the sheet asks them not to look the criteria up before answering. Both of those are reported as what they are -- his statement and a request -- and not as blinding that anyone enforced.",
-      "pool_changes_before_the_panel": "A pool may grow until the first sheet is sent, and two items were added on 2026-10-07. After an answer exists it may not: adding an item then would mean some raters rated it and others did not, and the threshold is a proportion of three. If a property is found after the panel has answered, it waits for a second round and is reported as a later addition.",
+      "pool_changes_before_the_panel": "A pool may grow until the first sheet is sent, and two items were added on 2026-10-07. After an answer exists it may not: adding an item then would mean some raters rated it and others did not, and the threshold is a proportion of four. If a property is found after the panel has answered, it waits for a second round and is reported as a later addition.",
       "purposes_rated": {
         "progress_note": "Part of the record. The care team that takes over and the payer read it, and the client has a right of access to it. This is the purpose the code calls `continuity`, under a name that says what the note is rather than what it is for.",
         "therapeutic_note": "The clinician's own analysis of the session, kept apart from the record, not written to be handed over or billed. Under 45 CFR 164.501 a psychotherapy note is excluded from the client's right of access and excludes by name diagnosis, functional status, treatment plan, symptoms, prognosis and progress, which belong in the record. The code has no profile for it.",
@@ -1055,12 +1077,12 @@
       },
       "missing_answer": "A blank is not an answer, and since 2026-10-22 a rater may say so outright: the scale offers 'nevim', I cannot judge this, coded as missing rather than as a fifth point on the ordinal axis. Either way the index is not computed for that item: it is reported as rated by fewer than four and is not measured. Counting it as not relevant would invent a judgement nobody made, and taking the proportion over the raters who did answer would apply a different rule to that item than to every other -- and an item left blank is likely to be one of the hard ones, so the bias has a direction. What the explicit answer adds is the difference between a criterion that was read and found unjudgeable and one that was skipped.",
       "harm_flag": "a criterion the harm answer identifies is reported with the flag and is not measured in this round whatever its relevance count. The question was a column until 2026-10-22 and the flag was per item; on the same day the question lost its harm clause and its instruction to write the criterion's code, so the flag now reads prose that nothing asked to be machine-readable. Where the answer identifies no criterion it is published verbatim and flags none, which is weaker than the rule it replaces and is stated so.",
-      "agreement": "Krippendorff's alpha on the ordinal four-point answers over all three raters, with the three pairwise Cohen's kappas beside it. The rule used to name Cohen's kappa alone, which is defined for two raters and could not report the panel it described; S12 recommends kappa over the content validity ratio and index and does not say how to apply it to three. Both are published, with the caveat that three raters over a pool this size give an imprecise estimate, and alpha is the one quoted in prose.",
+      "agreement": "Krippendorff's alpha on the ordinal four-point answers over all four raters, with the six pairwise Cohen's kappas beside it -- six and not three, because four raters make six pairs, which the sentence under-counted by half from 2026-10-22 until 2026-11-05. The rule used to name Cohen's kappa alone, which is defined for two raters and could not report the panel it described; S12 recommends kappa over the content validity ratio and index and does not say how to apply it to four. Both are published, with the caveat that four raters over a pool this size give an imprecise estimate, and alpha is the one quoted in prose.",
       "why_the_cut_is_shown_to_the_raters": "The sheet already told them what happens to their answers, and a rater who is not told where the line falls guesses. The cost is named rather than avoided: a rater who knows the cut can answer at the extremes to push an item in or out, which is a risk the alternative does not remove, it only hides.",
       "what_the_rule_does_not_do": "it does not decide whether an item is measurable, only whether the panel judges it relevant. A relevant item with no operational rule stays unmeasured for that reason and the two reasons are reported apart.",
       "supported_by": "Lynn (1986) Table 2, 'Proportion of Experts (Above the Line) Whose Endorsement Is Required to Establish Content Validity Beyond the .05 Level of Significance', whose row for three experts is 1.00. Read on 2026-10-22, the day after this rule was adopted from the chance levels above; the dates are kept so that the agreement can be read as agreement and not as the rule's derivation. See research/gen2/panel-scale-sources.json. The row read is the one for three experts and this panel is four. The row for four was not read, which panel-scale-sources.json records under what it did not read, and the gap binds nothing in force: `4_of_4` asks for every rater, the largest proportion any such table can require, so no unread row can make the rule insufficient. It would bind on any attempt to relax the rule, which would have to read that row first.",
       "agreement_the_field_expects": "Davis (1992) expects of a new instrument that 'investigators should seek 80% or better agreement among reviewers', and counts agreement at both ends of the cut: items both raters put at 1 or 2, plus items both put at 3 or 4. This project reports Krippendorff's alpha over the four ordinal answers, which is stricter and not the same quantity, so the 80% is named as the expectation the field has and not as a threshold this panel is measured against. A percentage agreement computed Davis's way is published beside alpha so that the comparison a reader wants is available.",
-      "modified_kappa": "Polit, Beck and Owen (2007) proposed a modified kappa that corrects the content validity index for chance agreement, which is the fault this project found in its own rule on 2026-10-21. It is computed and published beside Krippendorff's alpha and the pairwise Cohen's kappas. Its assumption is named wherever it appears: it treats chance endorsement as a coin flip, the same null as the chance levels above, and three raters who share a training and a professional culture are not three coins.",
+      "modified_kappa": "Polit, Beck and Owen (2007) proposed a modified kappa that corrects the content validity index for chance agreement, which is the fault this project found in its own rule on 2026-10-21. It is computed and published beside Krippendorff's alpha and the pairwise Cohen's kappas. Its assumption is named wherever it appears: it treats chance endorsement as a coin flip, the same null as the chance levels above, and four raters who share a training and a professional culture are not four coins.",
       "4_of_4": "retained for measurement where an operational rule exists",
       "3_of_4_nobody_against": "three raters answer quite or highly relevant and the fourth answers somewhat relevant. Published as contested with all four reasons, and not measured in this round. This is the shape MentalHealthBench retains on and this project does not.",
       "3_of_4_one_against": "three raters answer quite or highly relevant and the fourth answers not relevant. Published as contested with the dissent given its own weight, and not measured. A yes/no answer could not tell this tier from the one above it, which is what the four points are for.",

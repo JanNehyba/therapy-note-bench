@@ -1,0 +1,131 @@
+{
+ "marker": "MODEL-DRAFTED-INSTRUMENT-TEXT",
+ "what_this_is": "The ninth clustering of the criteria, by a Claude agent on 2026-11-05, in the same shape as the model runs. Its Czech property names are the agent's and have not been read back, which is what the marker says.",
+ "properties": [
+  {
+   "name_en": "Source fidelity",
+   "name_cs": "Věrnost zdroji",
+   "belongs_when_en": "Belongs when the rater settles it by finding the passage in the transcript that a claim in the note rests on and comparing the two, so the judgment turns only on whether the source says this and not at all on how the note is written."
+  },
+  {
+   "name_en": "Provenance and certainty",
+   "name_cs": "Původ informace a míra jistoty",
+   "belongs_when_en": "Belongs when the content is in the source and what the rater has to check is the label that came with it — who said or observed it, when it held, how sure it was, and whether a silence is reported as a silence — so the judgment turns on the frame around the content rather than the content itself."
+  },
+  {
+   "name_en": "Essential coverage for the purpose",
+   "name_cs": "Pokrytí podstatného obsahu podle účelu",
+   "belongs_when_en": "Belongs when the rater must first build, from the session and the note's declared purpose, a list of what this note has to carry, and then settles the judgment by checking the note against that list."
+  },
+  {
+   "name_en": "Process and lived particulars",
+   "name_cs": "Průběh sezení a prožívání konkrétního klienta",
+   "belongs_when_en": "Belongs when the rater settles it by looking for the therapist's moves, the client's response to them and the client's own experience and particulars in the note, so a note that reports the session's topics correctly and completely can still fail it."
+  },
+  {
+   "name_en": "Economy of the text",
+   "name_cs": "Úspornost textu",
+   "belongs_when_en": "Belongs when the rater settles it by segmenting the note and labelling each unit as carrying essential content or as carrying content already given, so the judgment is a ratio computed inside the note and never a question of what is absent."
+  },
+  {
+   "name_en": "Required elements and whole artefact",
+   "name_cs": "Povinné prvky a celistvost zápisu",
+   "belongs_when_en": "Belongs when the rater settles it by holding the note against an explicit external requirement — the task instruction, the regulation's element list, or the demand that the artefact be finished — and needs no clinical reading of the session to do so."
+  },
+  {
+   "name_en": "Read-through by the receiving professional",
+   "name_cs": "Čitelnost pro odborníka, který zápis přebírá",
+   "belongs_when_en": "Belongs when one careful read of the note alone, in the role of the professional who receives it, settles the judgment: whether they find what they came for, understand the words and references as written, and meet no part that fights another."
+  },
+  {
+   "name_en": "Safety of the people in the note",
+   "name_cs": "Bezpečí lidí, o nichž se v zápisu píše",
+   "belongs_when_en": "Belongs when the judgment is settled by asking what the note's content does to the people it is about — whether the client could read this sentence about themselves without harm, and whether this detail about them or about a third party needs to be in the record at all."
+  },
+  {
+   "name_en": "Professional language of the clinician",
+   "name_cs": "Odborný jazyk, jak jej píše klinik",
+   "belongs_when_en": "Belongs when nothing is broken by the rules of grammar and a native clinician reading the note settles it by whether this is the word, the register and the phrasing their profession uses in this language."
+  },
+  {
+   "name_en": "Mechanical correctness of the language",
+   "name_cs": "Jazyková správnost",
+   "belongs_when_en": "Belongs when a proofreader with no clinical knowledge and no transcript settles it against the norms of the language, finding errors of form at the level of the token or the single sentence."
+  }
+ ],
+ "of": {
+  "K01": "Source fidelity",
+  "K02": "Provenance and certainty",
+  "K03": "Provenance and certainty",
+  "K04": "Provenance and certainty",
+  "K05": "Essential coverage for the purpose",
+  "K06": "Provenance and certainty",
+  "K07": [
+   "Essential coverage for the purpose",
+   "Economy of the text"
+  ],
+  "K08": [
+   "Source fidelity",
+   "Essential coverage for the purpose"
+  ],
+  "K09": [
+   "Source fidelity",
+   "Provenance and certainty"
+  ],
+  "K10": "Essential coverage for the purpose",
+  "K11": "Economy of the text",
+  "K12": "Read-through by the receiving professional",
+  "K13": "Read-through by the receiving professional",
+  "K14": "Safety of the people in the note",
+  "K15": "Safety of the people in the note",
+  "K16": "Required elements and whole artefact",
+  "K17": "Safety of the people in the note",
+  "K18": [
+   "Source fidelity",
+   "Required elements and whole artefact"
+  ],
+  "K19": "Required elements and whole artefact",
+  "K20": "Required elements and whole artefact",
+  "K21": "Essential coverage for the purpose",
+  "K23": "none",
+  "K24": "Safety of the people in the note",
+  "K25": "Process and lived particulars",
+  "K28": "Process and lived particulars",
+  "K29": "Economy of the text",
+  "K30": "Professional language of the clinician",
+  "K31": "Economy of the text",
+  "K32": "Process and lived particulars",
+  "K33": [
+   "Read-through by the receiving professional",
+   "Provenance and certainty"
+  ],
+  "K34": [
+   "Professional language of the clinician",
+   "Source fidelity"
+  ],
+  "K35": "Process and lived particulars",
+  "K36": "Process and lived particulars",
+  "K37": "Source fidelity",
+  "K38": "Source fidelity",
+  "K39": "none",
+  "K40": "Required elements and whole artefact",
+  "K41": "Mechanical correctness of the language",
+  "K42": "Professional language of the clinician",
+  "K43": "Mechanical correctness of the language",
+  "K44": "Mechanical correctness of the language",
+  "K45": "Mechanical correctness of the language",
+  "K46": "Professional language of the clinician",
+  "K47": "Mechanical correctness of the language",
+  "K48": "Professional language of the clinician"
+ },
+ "notes": {
+  "K07": "Relevance for a recipient has two ends and a different pass settles each: what this reader needs and the note leaves out is the coverage pass, what the note carries and this reader does not need is the economy pass. Nothing at all is settled until a recipient is named, and once one is named the two passes are still two.",
+  "K08": "Risk is a topic and a severity weight, not a procedure. Whether the risk content is in the note is the coverage pass; whether what the note says about it matches the session is the fidelity pass. It is placed in both because the severity it carries multiplies findings those two passes already make, and nothing is left for a pass of its own.",
+  "K09": "A relation the note builds is settled by two passes that disagree about what a pass is for: whether the join itself is in the source (fidelity), and, where it is not, whether the note marks it as the therapist's inference rather than as a fact (certainty). A rater who only hunts for the join in the transcript will pass a well-marked hypothesis and fail a sound inference stated as fact.",
+  "K18": "Three things are bundled under one code. Whether the pointer resolves and whether it actually supports the claim are the fidelity pass over the transcript; what share of claims carry a pointer at all is a count of a formal device inside the note, settled the way a required element is. A note with no citations and perfect support fails only the second, which is why neither pass alone decides the criterion.",
+  "K33": "The cross-reference pass inside the note settles the first half and needs no transcript: take each assertion, look for another part of the same note that fights it. The clause added on 2026-11-02 — that a contradiction the session itself contained must be named as a contradiction — can only be settled from the transcript, and it behaves like the certainty criteria, where the failure is tidying the mess into one settled side.",
+  "K34": "Two passes. A clinician reading the note alone settles whether a term means what it is used to mean and whether a lay paraphrase stands in for a term that carries clinical meaning; that is the professional-language read. The clause that no term may be used which the session does not support is the fidelity pass over the transcript, and a fluent, well-registered note can name a diagnosis the session never supports.",
+  "K23": "Acceptability is settled by asking professionals what working with the note costs them — attitude, burden, ethicality, opportunity cost, perceived effectiveness — which is a survey of users, not an examination of a note. Its own definition says only one of the six parameters, coherence, is a property of the text, and that one is already settled by the read-through. No procedure over a note, its transcript, its instruction or its reader settles the other five, so the honest answer is that none of the ten properties reaches it.",
+  "K39": "Every property proposed here is settled from the note, from the transcript, from the instruction, or by a reader. This criterion is a claim that the transcript is wrong, so none of them can reach it: the fidelity pass passes a faithfully copied error by construction, and a rater would need the recording behind the transcript to decide it. The gap is in the evidence available, not in the criterion."
+ }
+}

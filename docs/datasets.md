@@ -43,8 +43,22 @@ repository shows only field names.
 
     https://github.com/uccollab/AnnoMI/raw/refs/heads/main/AnnoMI-full.csv
 
-133 expert-annotated motivational-interviewing transcripts, transcribed from
-public YouTube demonstration videos.
+133 expert-annotated motivational-interviewing conversations, professionally
+transcribed from demonstrations published on online video-sharing platforms, with
+the explicit consent of the video owners. The annotators were MI trainers recruited
+through MINT.
+
+**The corpus contains low-quality motivational interviewing on purpose.** Its
+authors chose demonstrations of both high and low quality and supported the labels
+with the videos' titles and the narrators' descriptions. Anything measured here
+inherits that: the sessions a model writes notes about are not uniformly
+competent counselling, and a note can be a good note about a poor session.
+
+Source: Wu et al., ICASSP 2022, extended in *Future Internet* 15(3):110
+(doi:10.3390/fi15030110). Read on 2026-11-05, after the investigator objected that
+this section called the corpus YouTube videos when it is motivational interviewing.
+He was right about what it is; the paper says video-sharing platforms and does not
+name YouTube, and it records the owners' consent, which this file did not.
 
 **The 50 conversations are taken from TN-Eval's released ids, not reconstructed
 by a rule.** Their paper describes the set as "the first 50 conversations from
@@ -203,9 +217,12 @@ affected runs are re-tagged.
 
 ## Ethics and scope
 
-Both corpora are transcripts of **publicly published YouTube videos** —
-counselling demonstrations and role-play, not clinical practice. No patient
-consented to a therapy session; there is no protected health information in
-either corpus. That is why the judge can be an external API here, and it is also
+Both corpora are transcripts of **demonstrations published on video-sharing
+platforms** — counselling demonstrations and role-play, not clinical practice. No
+patient consented to a therapy session; there is no protected health information
+in either corpus. AnnoMI's authors did obtain the video owners' consent, which is
+a different thing from a client's and is recorded in their paper; what the iHOPE
+side rests on has not been read for this repository, so `video-sharing platforms`
+is as far as this sentence goes for it. That is why the judge can be an external API here, and it is also
 the ceiling on what any result from this benchmark can claim. See
 [limitations.md](limitations.md).

@@ -48,7 +48,7 @@ notes, with distinct purposes for continuity, supervision, client communication
 and documentation audit. Software 0.3.0 / gen2-v3 preserves exact research and
 annotation versions and reports incomplete assessment explicitly.
 
-The [research protocol](research/gen2/README.md), version 2.30.0, amended on 2026-11-02
+The [research protocol](research/gen2/README.md), version 2.31.0, amended on 2026-11-05
 with 2.8.0 to 1.0.0 retained in history, combines a planned
 scoping review with attributed expert and empirical inputs. Historical origin and
 supporting evidence remain distinct. The first feasibility round carries every
@@ -287,8 +287,9 @@ Full detail: [docs/methodology.md](docs/methodology.md).
 
 ## What is *not* measured
 
-The two published corpora are transcripts of public YouTube demonstration
-videos, not real clinical sessions. Human agreement in the source data is weak:
+The two published corpora are transcripts of counselling demonstrations published
+on video-sharing platforms, not real clinical sessions, and AnnoMI holds
+low-quality motivational interviewing on purpose as well as high. Human agreement in the source data is weak:
 TN-Eval published a Krippendorff's alpha of 0.08 on Likert completeness between
 its two therapists, and recomputing it here from their released annotations
 gives 0.13. Nothing here measures payer compliance.

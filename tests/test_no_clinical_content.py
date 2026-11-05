@@ -64,6 +64,8 @@ LANGUAGE_CHECK = "research/gen2/catalog/language-source-check-2026-10-22.json"
 READ_ALOUD = "research/gen2/catalog/panel-read-aloud-2026-10-26.json"
 RATER_COMMENTS = "research/gen2/catalog/rater-comments-2026-11-02.json"
 PRAGMATIC_RUNS = "research/gen2/clustering/pragmatic-runs.json"
+AGENT_CLUSTERING = "research/gen2/clustering/claude-agent-clustering.json"
+CLUSTER_FIGURES = "research/gen2/clustering/final.json"
 CORE = "packages/therapy-note-eval-core/src/therapy_note_eval/"
 ALLOWED_CZECH: dict[str, str] = {
     CORE + "profiles.py": "Original bilingual profile instructions",
@@ -96,6 +98,14 @@ ALLOWED_CZECH: dict[str, str] = {
     "dated, because the inductive half of item generation is legitimate only if declared",
     RATER_COMMENTS: "AUTHORED-INSTRUMENT-TEXT: what the first rater wrote back about the "
     "instrument, quoted from his own note column. It quotes no note and no client",
+    AGENT_CLUSTERING: "MODEL-DRAFTED-INSTRUMENT-TEXT: the ninth clustering of the "
+    "criteria, by a Claude agent, with the Czech names it proposed for its own groups. "
+    "Same marker and same reason as the model runs beside it: a model wrote the Czech and "
+    "nobody has read it back. It quotes no note and no client",
+    CLUSTER_FIGURES: "AUTHORED-INSTRUMENT-TEXT: the cohesion and stability of the groups "
+    "that are in the sheet, quoting their Czech names from czech.json where the "
+    "investigator's own naming lives. Derived: research/gen2/cluster_final.py recomputes "
+    "it, and the names are the only Czech in it",
     PRAGMATIC_RUNS: "MODEL-DRAFTED-INSTRUMENT-TEXT: Czech names for groups of criteria, "
     "proposed by the models that clustered them, with the answers they gave verbatim. "
     "Its own marker because the other exceptions were written by a person and this was "
@@ -298,6 +308,8 @@ def test_czech_exceptions_are_only_authored_gen2_resources(tracked_files):
         READ_ALOUD,
         RATER_COMMENTS,
         PRAGMATIC_RUNS,
+        AGENT_CLUSTERING,
+        CLUSTER_FIGURES,
     }
     # The bibliographic exception is a separate list with a separate rule, and
     # nothing published is on it.
@@ -317,6 +329,17 @@ def test_czech_exceptions_are_only_authored_gen2_resources(tracked_files):
     assert "MODEL-DRAFTED-INSTRUMENT-TEXT" in (REPO_ROOT / PRAGMATIC_RUNS).read_text(
         encoding="utf-8"
     )
+    # The agent's own clustering is the same kind of text and carries the same
+    # marker; the figures about the groups quote names a person chose, so they
+    # carry the authored one. Having two markers is only worth it if they are
+    # kept apart, which is what the two negative assertions here do.
+    assert "MODEL-DRAFTED-INSTRUMENT-TEXT" in (REPO_ROOT / AGENT_CLUSTERING).read_text(
+        encoding="utf-8"
+    )
+    assert INSTRUMENT_MARKER in (REPO_ROOT / CLUSTER_FIGURES).read_text(encoding="utf-8")
+    assert "MODEL-DRAFTED-INSTRUMENT-TEXT" not in (REPO_ROOT / CLUSTER_FIGURES).read_text(
+        encoding="utf-8"
+    ), "figures quoting authored names may not be marked as a model's draft"
     assert INSTRUMENT_MARKER not in (REPO_ROOT / PRAGMATIC_RUNS).read_text(encoding="utf-8"), (
         "a model's Czech may not be marked as authored"
     )
