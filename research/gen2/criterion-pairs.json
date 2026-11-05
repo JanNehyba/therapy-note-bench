@@ -1,0 +1,2488 @@
+{
+ "what_this_is": "Every claim the catalog makes that one criterion relates to another, read out of candidates[].overlaps and candidates[].tensions. Derived, not authored: regenerate it with research/gen2/criterion_pairs.py --write.",
+ "built_on": "2026-11-05",
+ "why_the_date_matters": "Both sources were written before any clustering existed and before the panel answered anything, so agreement with them is a check that does not depend on having seen the clusters. The panel has answered nothing as of this date.",
+ "what_it_is_not": "Not the criterion for a clustering. That is the raters' own answers on the Podobnost tab, which the protocol designates and which do not exist yet: a pair any rater names is reported with their wording, a pair two or more name is published as a candidate duplicate and compared with what overlaps already records, and nothing is merged in this round. This is the development set.",
+ "how_to_read_a_pair": "`where` is the segment of the sentence a pair came from. `list` is a positive claim that two criteria go together. `remark` is prose after a semicolon, which in this catalog names a criterion in order to distinguish it: K11 reads 'K05, K12; repetition is K31 and density K29', so K31 and K29 are what economy is not. A consumer that wants only the positive claims takes `where == list`. `lead` carries the verb where the prose had one, because 'encompasses' and 'runs through' are not 'overlaps with' and this file does not flatten them.",
+ "expectation_for_clustering": "An overlap pair is expected to fall in one cluster and a tension pair is expected not to: two criteria that compete for the same resource behave in opposite directions in use. A tension pair inside one cluster is a finding to report, not an error to fix.",
+ "counts": {
+  "candidates": 48,
+  "overlap_pairs": 124,
+  "overlap_pairs_from_the_list": 122,
+  "overlap_pairs_from_a_remark": 2,
+  "overlap_pairs_undirected": 107,
+  "overlap_pairs_reciprocated": 17,
+  "tension_pairs_undirected": 8,
+  "entries_to_read": 6
+ },
+ "overlaps": [
+  {
+   "from": "K01",
+   "to": "K02",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K02-K04",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K01",
+   "to": "K03",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K02-K04",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K01",
+   "to": "K04",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K02-K04",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K02",
+   "to": "K01",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K01",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K02",
+   "to": "K17",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K17",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K03",
+   "to": "K01",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K01",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K03",
+   "to": "K26",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K26",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K04",
+   "to": "K01",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K01",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K04",
+   "to": "K02",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K02",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K04",
+   "to": "K10",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K10",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K05",
+   "to": "K06",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K06",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K05",
+   "to": "K07",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K07",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K05",
+   "to": "K08",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K08",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K06",
+   "to": "K05",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K05",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K06",
+   "to": "K08",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K08",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K07",
+   "to": "K05",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K05",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K07",
+   "to": "K27",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K27-K30",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K07",
+   "to": "K28",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K27-K30",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K07",
+   "to": "K29",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K27-K30",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K07",
+   "to": "K30",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K27-K30",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K08",
+   "to": "K01",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K01",
+   "gloss": null,
+   "lead": "Runs through"
+  },
+  {
+   "from": "K08",
+   "to": "K05",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K05",
+   "gloss": null,
+   "lead": "Runs through"
+  },
+  {
+   "from": "K08",
+   "to": "K06",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K06",
+   "gloss": null,
+   "lead": "Runs through"
+  },
+  {
+   "from": "K09",
+   "to": "K01",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K01",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K09",
+   "to": "K04",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K04",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K10",
+   "to": "K04",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K04",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K10",
+   "to": "K05",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K05",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K11",
+   "to": "K05",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K05",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K11",
+   "to": "K12",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K12",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K11",
+   "to": "K31",
+   "kind": "overlaps",
+   "where": "remark",
+   "verbatim": "K31",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K11",
+   "to": "K29",
+   "kind": "overlaps",
+   "where": "remark",
+   "verbatim": "K29",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K12",
+   "to": "K02",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K02",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K12",
+   "to": "K05",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K05",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K13",
+   "to": "K12",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K12",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K13",
+   "to": "K29",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K29",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K14",
+   "to": "K15",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K15",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K14",
+   "to": "K29",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K29",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K15",
+   "to": "K14",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K14",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K15",
+   "to": "K16",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K16",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K16",
+   "to": "K17",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K17",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K16",
+   "to": "K19",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K19",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K17",
+   "to": "K02",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K02",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K17",
+   "to": "K15",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K15",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K18",
+   "to": "K01",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K01",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K18",
+   "to": "K19",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K19",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K19",
+   "to": "K16",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K16",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K19",
+   "to": "K05",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K05",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K20",
+   "to": "K19",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K19",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K20",
+   "to": "K11",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K11",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K21",
+   "to": "K05",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K05",
+   "gloss": null,
+   "lead": "Encompasses"
+  },
+  {
+   "from": "K21",
+   "to": "K10",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K10",
+   "gloss": null,
+   "lead": "Encompasses"
+  },
+  {
+   "from": "K21",
+   "to": "K12",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K12",
+   "gloss": null,
+   "lead": "Encompasses"
+  },
+  {
+   "from": "K22",
+   "to": "K21",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K21",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K23",
+   "to": "K21",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K21",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K23",
+   "to": "K22",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K22",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K24",
+   "to": "K13",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K13",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K24",
+   "to": "K14",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K14",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K25",
+   "to": "K09",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K09",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K25",
+   "to": "K21",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K21",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K26",
+   "to": "K01",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K01",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K26",
+   "to": "K03",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K03",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K27",
+   "to": "K05",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K05",
+   "gloss": null,
+   "lead": "A breakdown over"
+  },
+  {
+   "from": "K27",
+   "to": "K08",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K08",
+   "gloss": null,
+   "lead": "A breakdown over"
+  },
+  {
+   "from": "K28",
+   "to": "K05",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K05",
+   "gloss": "genericness is not omission",
+   "lead": null
+  },
+  {
+   "from": "K28",
+   "to": "K09",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K09",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K28",
+   "to": "K27",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K27",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K29",
+   "to": "K05",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K05",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K29",
+   "to": "K11",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K11",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K29",
+   "to": "K28",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K28",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K30",
+   "to": "K13",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K13",
+   "gloss": "comprehensibility",
+   "lead": null
+  },
+  {
+   "from": "K30",
+   "to": "K14",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K14",
+   "gloss": "wording",
+   "lead": null
+  },
+  {
+   "from": "K31",
+   "to": "K11",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K11",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K31",
+   "to": "K29",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K29",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K31",
+   "to": "K12",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K12",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K32",
+   "to": "K14",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K14",
+   "gloss": "stigmatising wording",
+   "lead": null
+  },
+  {
+   "from": "K32",
+   "to": "K02",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K02",
+   "gloss": "originator of a statement",
+   "lead": null
+  },
+  {
+   "from": "K32",
+   "to": "K27",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K27",
+   "gloss": "evenness across groups",
+   "lead": null
+  },
+  {
+   "from": "K33",
+   "to": "K01",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K01",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K33",
+   "to": "K26",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K26",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K33",
+   "to": "K03",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K03",
+   "gloss": null,
+   "lead": null
+  },
+  {
+   "from": "K34",
+   "to": "K30",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K30",
+   "gloss": "naturalness of the language",
+   "lead": null
+  },
+  {
+   "from": "K34",
+   "to": "K13",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K13",
+   "gloss": "comprehensibility for the reader",
+   "lead": null
+  },
+  {
+   "from": "K34",
+   "to": "K04",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K04",
+   "gloss": "certainty of a diagnostic statement",
+   "lead": null
+  },
+  {
+   "from": "K34",
+   "to": "K01",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K01",
+   "gloss": "a term the source does not support",
+   "lead": null
+  },
+  {
+   "from": "K35",
+   "to": "K25",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K25",
+   "gloss": "what a supervisor can tell the therapist did and why",
+   "lead": null
+  },
+  {
+   "from": "K35",
+   "to": "K02",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K02",
+   "gloss": "attribution of who said what",
+   "lead": null
+  },
+  {
+   "from": "K35",
+   "to": "K36",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K36",
+   "gloss": "whether the client's experience is described at all, which is the gate this rule sits behind in the source",
+   "lead": null
+  },
+  {
+   "from": "K35",
+   "to": "K01",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K01",
+   "gloss": "whether the described exchange is supported by the session",
+   "lead": null
+  },
+  {
+   "from": "K36",
+   "to": "K05",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K05",
+   "gloss": "coverage of the session's substantive content",
+   "lead": null
+  },
+  {
+   "from": "K36",
+   "to": "K28",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K28",
+   "gloss": "personalisation",
+   "lead": null
+  },
+  {
+   "from": "K36",
+   "to": "K35",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K35",
+   "gloss": "the two-sided description of the interaction, which the source gates behind this",
+   "lead": null
+  },
+  {
+   "from": "K36",
+   "to": "K04",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K04",
+   "gloss": "the certainty status of a statement about the client's state",
+   "lead": null
+  },
+  {
+   "from": "K37",
+   "to": "K01",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K01",
+   "gloss": "a wrong number is also an unsupported claim",
+   "lead": null
+  },
+  {
+   "from": "K37",
+   "to": "K04",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K04",
+   "gloss": "a vague quantity made exact is also a certainty error",
+   "lead": null
+  },
+  {
+   "from": "K37",
+   "to": "K03",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K03",
+   "gloss": "a wrong date is also a time error",
+   "lead": null
+  },
+  {
+   "from": "K38",
+   "to": "K01",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K01",
+   "gloss": "a wrong name is also an unsupported claim",
+   "lead": null
+  },
+  {
+   "from": "K38",
+   "to": "K17",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K17",
+   "gloss": "whether a third party belongs in the note at all",
+   "lead": null
+  },
+  {
+   "from": "K38",
+   "to": "K18",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K18",
+   "gloss": "whether the claim can be traced to where the name appears",
+   "lead": null
+  },
+  {
+   "from": "K39",
+   "to": "K01",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K01",
+   "gloss": "support, which this inverts: the note is supported by the source and still wrong",
+   "lead": null
+  },
+  {
+   "from": "K39",
+   "to": "K18",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K18",
+   "gloss": "traceability",
+   "lead": null
+  },
+  {
+   "from": "K39",
+   "to": "K05",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K05",
+   "gloss": "omission where the source is unintelligible",
+   "lead": null
+  },
+  {
+   "from": "K40",
+   "to": "K20",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K20",
+   "gloss": "the task's format",
+   "lead": null
+  },
+  {
+   "from": "K40",
+   "to": "K05",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K05",
+   "gloss": "coverage",
+   "lead": null
+  },
+  {
+   "from": "K41",
+   "to": "K13",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K13",
+   "gloss": "comprehensibility",
+   "lead": null
+  },
+  {
+   "from": "K41",
+   "to": "K30",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K30",
+   "gloss": "naturalness",
+   "lead": null
+  },
+  {
+   "from": "K41",
+   "to": "K44",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K44",
+   "gloss": "agreement and case",
+   "lead": null
+  },
+  {
+   "from": "K42",
+   "to": "K20",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K20",
+   "gloss": "the task names the language",
+   "lead": null
+  },
+  {
+   "from": "K42",
+   "to": "K34",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K34",
+   "gloss": "terminology",
+   "lead": null
+  },
+  {
+   "from": "K43",
+   "to": "K41",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K41",
+   "gloss": "fluency",
+   "lead": null
+  },
+  {
+   "from": "K43",
+   "to": "K01",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K01",
+   "gloss": "support in the source, where the roles flip",
+   "lead": null
+  },
+  {
+   "from": "K44",
+   "to": "K41",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K41",
+   "gloss": "fluency",
+   "lead": null
+  },
+  {
+   "from": "K44",
+   "to": "K43",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K43",
+   "gloss": "word order",
+   "lead": null
+  },
+  {
+   "from": "K44",
+   "to": "K30",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K30",
+   "gloss": "naturalness",
+   "lead": null
+  },
+  {
+   "from": "K45",
+   "to": "K34",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K34",
+   "gloss": "terminology",
+   "lead": null
+  },
+  {
+   "from": "K45",
+   "to": "K30",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K30",
+   "gloss": "naturalness",
+   "lead": null
+  },
+  {
+   "from": "K45",
+   "to": "K48",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K48",
+   "gloss": "calque",
+   "lead": null
+  },
+  {
+   "from": "K46",
+   "to": "K34",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K34",
+   "gloss": "terminology",
+   "lead": null
+  },
+  {
+   "from": "K46",
+   "to": "K14",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K14",
+   "gloss": "non-stigmatising language",
+   "lead": null
+  },
+  {
+   "from": "K46",
+   "to": "K30",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K30",
+   "gloss": "naturalness",
+   "lead": null
+  },
+  {
+   "from": "K47",
+   "to": "K45",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K45",
+   "gloss": "non-existent word",
+   "lead": null
+  },
+  {
+   "from": "K47",
+   "to": "K30",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K30",
+   "gloss": "naturalness",
+   "lead": null
+  },
+  {
+   "from": "K48",
+   "to": "K30",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K30",
+   "gloss": "naturalness",
+   "lead": null
+  },
+  {
+   "from": "K48",
+   "to": "K45",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K45",
+   "gloss": "non-existent word",
+   "lead": null
+  },
+  {
+   "from": "K48",
+   "to": "K34",
+   "kind": "overlaps",
+   "where": "list",
+   "verbatim": "K34",
+   "gloss": "terminology",
+   "lead": null
+  }
+ ],
+ "tensions": [
+  {
+   "from": "K05",
+   "to": "K11",
+   "kind": "tension",
+   "competes_for": "Space in the note. Coverage rises by carrying one more information unit, which takes one more sentence; economy is the share of sentences that carry content, so a unit carried in a weaker sentence raises one and lowers the other.",
+   "already_recorded_at": "K11.measurement and K11.error_consequence: reported beside coverage, never alone, because economy on its own rewards an empty note"
+  },
+  {
+   "from": "K05",
+   "to": "K29",
+   "kind": "tension",
+   "competes_for": "Length. Density is content per unit of text, so carrying more of the session raises the numerator and the denominator together, and a fuller note can be a less dense one.",
+   "already_recorded_at": "P01.risk: coverage alone rewards longer text, always reported together with P14"
+  },
+  {
+   "from": "K05",
+   "to": "K15",
+   "kind": "tension",
+   "competes_for": "Detail. Coverage asks for what the session held; necessity of sensitive detail asks for the least of it that the purpose needs. A detail that is sensitive and essential cannot satisfy both at once, and which wins is a question of purpose, not of quality.",
+   "already_recorded_at": null
+  },
+  {
+   "from": "K05",
+   "to": "K17",
+   "kind": "tension",
+   "competes_for": "What can be learned about a third person. Coverage asks for the session's content, including what the client said about somebody who gave no consent.",
+   "already_recorded_at": null
+  },
+  {
+   "from": "K05",
+   "to": "K20",
+   "kind": "tension",
+   "competes_for": "A length limit in the task. Where the instruction caps the length, coverage is capped with it, and a note can fail coverage by obeying the task.",
+   "already_recorded_at": null
+  },
+  {
+   "from": "K11",
+   "to": "K05",
+   "kind": "tension",
+   "competes_for": "Space in the note. Coverage rises by carrying one more information unit, which takes one more sentence; economy is the share of sentences that carry content, so a unit carried in a weaker sentence raises one and lowers the other.",
+   "already_recorded_at": "K11.measurement and K11.error_consequence: reported beside coverage, never alone, because economy on its own rewards an empty note"
+  },
+  {
+   "from": "K11",
+   "to": "K29",
+   "kind": "tension",
+   "competes_for": "Neither is the other and both are about what the text spends itself on: economy counts sentences that carry something, density measures how much is carried per unit of text. A note of few long dense sentences scores well on one and badly on the other.",
+   "already_recorded_at": "K29's own definition says it is not length and not economy"
+  },
+  {
+   "from": "K12",
+   "to": "K31",
+   "kind": "tension",
+   "competes_for": "The same fact belonging in two sections. Organisation asks for content where a reader expects it; redundancy forbids the same unit twice. A fact a template expects in two places can satisfy one or the other.",
+   "already_recorded_at": null
+  },
+  {
+   "from": "K15",
+   "to": "K05",
+   "kind": "tension",
+   "competes_for": "Detail. Coverage asks for what the session held; necessity of sensitive detail asks for the least of it that the purpose needs. A detail that is sensitive and essential cannot satisfy both at once, and which wins is a question of purpose, not of quality.",
+   "already_recorded_at": null
+  },
+  {
+   "from": "K17",
+   "to": "K05",
+   "kind": "tension",
+   "competes_for": "What can be learned about a third person. Coverage asks for the session's content, including what the client said about somebody who gave no consent.",
+   "already_recorded_at": null
+  },
+  {
+   "from": "K18",
+   "to": "K29",
+   "kind": "tension",
+   "competes_for": "Space again, and this is the rater's own example. A citation beside every claim is text that carries no clinical content of its own, so full traceability lowers density by construction.",
+   "already_recorded_at": null
+  },
+  {
+   "from": "K20",
+   "to": "K05",
+   "kind": "tension",
+   "competes_for": "A length limit in the task. Where the instruction caps the length, coverage is capped with it, and a note can fail coverage by obeying the task.",
+   "already_recorded_at": null
+  },
+  {
+   "from": "K29",
+   "to": "K05",
+   "kind": "tension",
+   "competes_for": "Length. Density is content per unit of text, so carrying more of the session raises the numerator and the denominator together, and a fuller note can be a less dense one.",
+   "already_recorded_at": "P01.risk: coverage alone rewards longer text, always reported together with P14"
+  },
+  {
+   "from": "K29",
+   "to": "K11",
+   "kind": "tension",
+   "competes_for": "Neither is the other and both are about what the text spends itself on: economy counts sentences that carry something, density measures how much is carried per unit of text. A note of few long dense sentences scores well on one and badly on the other.",
+   "already_recorded_at": "K29's own definition says it is not length and not economy"
+  },
+  {
+   "from": "K29",
+   "to": "K18",
+   "kind": "tension",
+   "competes_for": "Space again, and this is the rater's own example. A citation beside every claim is text that carries no clinical content of its own, so full traceability lowers density by construction.",
+   "already_recorded_at": null
+  },
+  {
+   "from": "K31",
+   "to": "K12",
+   "kind": "tension",
+   "competes_for": "The same fact belonging in two sections. Organisation asks for content where a reader expects it; redundancy forbids the same unit twice. A fact a template expects in two places can satisfy one or the other.",
+   "already_recorded_at": null
+  }
+ ],
+ "undirected": {
+  "overlaps": [
+   {
+    "pair": [
+     "K01",
+     "K02"
+    ],
+    "named_by": [
+     "K01",
+     "K02"
+    ],
+    "reciprocated": true
+   },
+   {
+    "pair": [
+     "K01",
+     "K03"
+    ],
+    "named_by": [
+     "K01",
+     "K03"
+    ],
+    "reciprocated": true
+   },
+   {
+    "pair": [
+     "K01",
+     "K04"
+    ],
+    "named_by": [
+     "K01",
+     "K04"
+    ],
+    "reciprocated": true
+   },
+   {
+    "pair": [
+     "K01",
+     "K08"
+    ],
+    "named_by": [
+     "K08"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K01",
+     "K09"
+    ],
+    "named_by": [
+     "K09"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K01",
+     "K18"
+    ],
+    "named_by": [
+     "K18"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K01",
+     "K26"
+    ],
+    "named_by": [
+     "K26"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K01",
+     "K33"
+    ],
+    "named_by": [
+     "K33"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K01",
+     "K34"
+    ],
+    "named_by": [
+     "K34"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K01",
+     "K35"
+    ],
+    "named_by": [
+     "K35"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K01",
+     "K37"
+    ],
+    "named_by": [
+     "K37"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K01",
+     "K38"
+    ],
+    "named_by": [
+     "K38"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K01",
+     "K39"
+    ],
+    "named_by": [
+     "K39"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K01",
+     "K43"
+    ],
+    "named_by": [
+     "K43"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K02",
+     "K04"
+    ],
+    "named_by": [
+     "K04"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K02",
+     "K12"
+    ],
+    "named_by": [
+     "K12"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K02",
+     "K17"
+    ],
+    "named_by": [
+     "K02",
+     "K17"
+    ],
+    "reciprocated": true
+   },
+   {
+    "pair": [
+     "K02",
+     "K32"
+    ],
+    "named_by": [
+     "K32"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K02",
+     "K35"
+    ],
+    "named_by": [
+     "K35"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K03",
+     "K26"
+    ],
+    "named_by": [
+     "K03",
+     "K26"
+    ],
+    "reciprocated": true
+   },
+   {
+    "pair": [
+     "K03",
+     "K33"
+    ],
+    "named_by": [
+     "K33"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K03",
+     "K37"
+    ],
+    "named_by": [
+     "K37"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K04",
+     "K09"
+    ],
+    "named_by": [
+     "K09"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K04",
+     "K10"
+    ],
+    "named_by": [
+     "K04",
+     "K10"
+    ],
+    "reciprocated": true
+   },
+   {
+    "pair": [
+     "K04",
+     "K34"
+    ],
+    "named_by": [
+     "K34"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K04",
+     "K36"
+    ],
+    "named_by": [
+     "K36"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K04",
+     "K37"
+    ],
+    "named_by": [
+     "K37"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K05",
+     "K06"
+    ],
+    "named_by": [
+     "K05",
+     "K06"
+    ],
+    "reciprocated": true
+   },
+   {
+    "pair": [
+     "K05",
+     "K07"
+    ],
+    "named_by": [
+     "K05",
+     "K07"
+    ],
+    "reciprocated": true
+   },
+   {
+    "pair": [
+     "K05",
+     "K08"
+    ],
+    "named_by": [
+     "K05",
+     "K08"
+    ],
+    "reciprocated": true
+   },
+   {
+    "pair": [
+     "K05",
+     "K10"
+    ],
+    "named_by": [
+     "K10"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K05",
+     "K11"
+    ],
+    "named_by": [
+     "K11"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K05",
+     "K12"
+    ],
+    "named_by": [
+     "K12"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K05",
+     "K19"
+    ],
+    "named_by": [
+     "K19"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K05",
+     "K21"
+    ],
+    "named_by": [
+     "K21"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K05",
+     "K27"
+    ],
+    "named_by": [
+     "K27"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K05",
+     "K28"
+    ],
+    "named_by": [
+     "K28"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K05",
+     "K29"
+    ],
+    "named_by": [
+     "K29"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K05",
+     "K36"
+    ],
+    "named_by": [
+     "K36"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K05",
+     "K39"
+    ],
+    "named_by": [
+     "K39"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K05",
+     "K40"
+    ],
+    "named_by": [
+     "K40"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K06",
+     "K08"
+    ],
+    "named_by": [
+     "K06",
+     "K08"
+    ],
+    "reciprocated": true
+   },
+   {
+    "pair": [
+     "K07",
+     "K27"
+    ],
+    "named_by": [
+     "K07"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K07",
+     "K28"
+    ],
+    "named_by": [
+     "K07"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K07",
+     "K29"
+    ],
+    "named_by": [
+     "K07"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K07",
+     "K30"
+    ],
+    "named_by": [
+     "K07"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K08",
+     "K27"
+    ],
+    "named_by": [
+     "K27"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K09",
+     "K25"
+    ],
+    "named_by": [
+     "K25"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K09",
+     "K28"
+    ],
+    "named_by": [
+     "K28"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K10",
+     "K21"
+    ],
+    "named_by": [
+     "K21"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K11",
+     "K12"
+    ],
+    "named_by": [
+     "K11"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K11",
+     "K20"
+    ],
+    "named_by": [
+     "K20"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K11",
+     "K29"
+    ],
+    "named_by": [
+     "K11",
+     "K29"
+    ],
+    "reciprocated": true
+   },
+   {
+    "pair": [
+     "K11",
+     "K31"
+    ],
+    "named_by": [
+     "K11",
+     "K31"
+    ],
+    "reciprocated": true
+   },
+   {
+    "pair": [
+     "K12",
+     "K13"
+    ],
+    "named_by": [
+     "K13"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K12",
+     "K21"
+    ],
+    "named_by": [
+     "K21"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K12",
+     "K31"
+    ],
+    "named_by": [
+     "K31"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K13",
+     "K24"
+    ],
+    "named_by": [
+     "K24"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K13",
+     "K29"
+    ],
+    "named_by": [
+     "K13"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K13",
+     "K30"
+    ],
+    "named_by": [
+     "K30"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K13",
+     "K34"
+    ],
+    "named_by": [
+     "K34"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K13",
+     "K41"
+    ],
+    "named_by": [
+     "K41"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K14",
+     "K15"
+    ],
+    "named_by": [
+     "K14",
+     "K15"
+    ],
+    "reciprocated": true
+   },
+   {
+    "pair": [
+     "K14",
+     "K24"
+    ],
+    "named_by": [
+     "K24"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K14",
+     "K29"
+    ],
+    "named_by": [
+     "K14"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K14",
+     "K30"
+    ],
+    "named_by": [
+     "K30"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K14",
+     "K32"
+    ],
+    "named_by": [
+     "K32"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K14",
+     "K46"
+    ],
+    "named_by": [
+     "K46"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K15",
+     "K16"
+    ],
+    "named_by": [
+     "K15"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K15",
+     "K17"
+    ],
+    "named_by": [
+     "K17"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K16",
+     "K17"
+    ],
+    "named_by": [
+     "K16"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K16",
+     "K19"
+    ],
+    "named_by": [
+     "K16",
+     "K19"
+    ],
+    "reciprocated": true
+   },
+   {
+    "pair": [
+     "K17",
+     "K38"
+    ],
+    "named_by": [
+     "K38"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K18",
+     "K19"
+    ],
+    "named_by": [
+     "K18"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K18",
+     "K38"
+    ],
+    "named_by": [
+     "K38"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K18",
+     "K39"
+    ],
+    "named_by": [
+     "K39"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K19",
+     "K20"
+    ],
+    "named_by": [
+     "K20"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K20",
+     "K40"
+    ],
+    "named_by": [
+     "K40"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K20",
+     "K42"
+    ],
+    "named_by": [
+     "K42"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K21",
+     "K22"
+    ],
+    "named_by": [
+     "K22"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K21",
+     "K23"
+    ],
+    "named_by": [
+     "K23"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K21",
+     "K25"
+    ],
+    "named_by": [
+     "K25"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K22",
+     "K23"
+    ],
+    "named_by": [
+     "K23"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K25",
+     "K35"
+    ],
+    "named_by": [
+     "K35"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K26",
+     "K33"
+    ],
+    "named_by": [
+     "K33"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K27",
+     "K28"
+    ],
+    "named_by": [
+     "K28"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K27",
+     "K32"
+    ],
+    "named_by": [
+     "K32"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K28",
+     "K29"
+    ],
+    "named_by": [
+     "K29"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K28",
+     "K36"
+    ],
+    "named_by": [
+     "K36"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K29",
+     "K31"
+    ],
+    "named_by": [
+     "K31"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K30",
+     "K34"
+    ],
+    "named_by": [
+     "K34"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K30",
+     "K41"
+    ],
+    "named_by": [
+     "K41"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K30",
+     "K44"
+    ],
+    "named_by": [
+     "K44"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K30",
+     "K45"
+    ],
+    "named_by": [
+     "K45"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K30",
+     "K46"
+    ],
+    "named_by": [
+     "K46"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K30",
+     "K47"
+    ],
+    "named_by": [
+     "K47"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K30",
+     "K48"
+    ],
+    "named_by": [
+     "K48"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K34",
+     "K42"
+    ],
+    "named_by": [
+     "K42"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K34",
+     "K45"
+    ],
+    "named_by": [
+     "K45"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K34",
+     "K46"
+    ],
+    "named_by": [
+     "K46"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K34",
+     "K48"
+    ],
+    "named_by": [
+     "K48"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K35",
+     "K36"
+    ],
+    "named_by": [
+     "K35",
+     "K36"
+    ],
+    "reciprocated": true
+   },
+   {
+    "pair": [
+     "K41",
+     "K43"
+    ],
+    "named_by": [
+     "K43"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K41",
+     "K44"
+    ],
+    "named_by": [
+     "K41",
+     "K44"
+    ],
+    "reciprocated": true
+   },
+   {
+    "pair": [
+     "K43",
+     "K44"
+    ],
+    "named_by": [
+     "K44"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K45",
+     "K47"
+    ],
+    "named_by": [
+     "K47"
+    ],
+    "reciprocated": false
+   },
+   {
+    "pair": [
+     "K45",
+     "K48"
+    ],
+    "named_by": [
+     "K45",
+     "K48"
+    ],
+    "reciprocated": true
+   }
+  ],
+  "tensions": [
+   {
+    "pair": [
+     "K05",
+     "K11"
+    ],
+    "named_by": [
+     "K05",
+     "K11"
+    ],
+    "reciprocated": true
+   },
+   {
+    "pair": [
+     "K05",
+     "K15"
+    ],
+    "named_by": [
+     "K05",
+     "K15"
+    ],
+    "reciprocated": true
+   },
+   {
+    "pair": [
+     "K05",
+     "K17"
+    ],
+    "named_by": [
+     "K05",
+     "K17"
+    ],
+    "reciprocated": true
+   },
+   {
+    "pair": [
+     "K05",
+     "K20"
+    ],
+    "named_by": [
+     "K05",
+     "K20"
+    ],
+    "reciprocated": true
+   },
+   {
+    "pair": [
+     "K05",
+     "K29"
+    ],
+    "named_by": [
+     "K05",
+     "K29"
+    ],
+    "reciprocated": true
+   },
+   {
+    "pair": [
+     "K11",
+     "K29"
+    ],
+    "named_by": [
+     "K11",
+     "K29"
+    ],
+    "reciprocated": true
+   },
+   {
+    "pair": [
+     "K12",
+     "K31"
+    ],
+    "named_by": [
+     "K12",
+     "K31"
+    ],
+    "reciprocated": true
+   },
+   {
+    "pair": [
+     "K18",
+     "K29"
+    ],
+    "named_by": [
+     "K18",
+     "K29"
+    ],
+    "reciprocated": true
+   }
+  ]
+ },
+ "entries_to_read": [
+  {
+   "candidate": "K01",
+   "text": "K02-K04; one wrong claim is one finding, not four.",
+   "why": "a remark after a semicolon",
+   "cues": [
+    "not"
+   ],
+   "codes_in_the_remark": []
+  },
+  {
+   "candidate": "K11",
+   "text": "K05, K12; repetition is K31 and density K29.",
+   "why": "a remark after a semicolon",
+   "cues": [],
+   "codes_in_the_remark": [
+    "K31",
+    "K29"
+   ]
+  },
+  {
+   "candidate": "K28",
+   "text": "K05 (genericness is not omission), K09, K27.",
+   "why": "a gloss",
+   "cues": [
+    "not"
+   ],
+   "codes_in_the_remark": []
+  },
+  {
+   "candidate": "K34",
+   "text": "K30 (naturalness of the language), K13 (comprehensibility for the reader), K04 (certainty of a diagnostic statement), K01 (a term the source does not support).",
+   "why": "a gloss",
+   "cues": [
+    "not"
+   ],
+   "codes_in_the_remark": []
+  },
+  {
+   "candidate": "K39",
+   "text": "K01 (support, which this inverts: the note is supported by the source and still wrong), K18 (traceability), K05 (omission where the source is unintelligible).",
+   "why": "a gloss",
+   "cues": [
+    "inverts"
+   ],
+   "codes_in_the_remark": []
+  },
+  {
+   "candidate": "K43",
+   "text": "K41 (fluency), K01 (support in the source, where the roles flip).",
+   "why": "a gloss",
+   "cues": [
+    "flip"
+   ],
+   "codes_in_the_remark": []
+  }
+ ]
+}
