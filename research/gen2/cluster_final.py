@@ -203,6 +203,34 @@ def stability_over_criteria(
     return [round(sum(s) / len(s), 4) if s else None for s in scores]
 
 
+def nearest(found: dict, code: str, groups: dict) -> list[dict]:
+    """How close one criterion sits to each group, and on how many runs that rests.
+
+    The share of a pair is the runs that put the two together over the runs that
+    placed **both**, so a criterion most clusterings left unplaced has a small
+    denominator and its distance is not comparable with one computed over nine
+    runs. `runs_behind_each_pair` publishes that denominator, because the record
+    has quoted these distances since 2026-11-05 as though they all rested on the
+    same evidence, and for the criteria that went unplaced they do not.
+    """
+    rows = []
+    for name, members in groups.items():
+        vals = [found.get((code, m), found.get((m, code), (0, 0))) for m in members]
+        share = sum(got / total if total else 0.0 for got, total in vals) / len(vals)
+        rows.append(
+            {
+                "group": name,
+                "share": round(share, 2),
+                "runs_behind_each_pair": [
+                    min(total for _, total in vals),
+                    max(total for _, total in vals),
+                ],
+            }
+        )
+    rows.sort(key=lambda row: -row["share"])
+    return rows
+
+
 def verdict(mean: float) -> str:
     if mean >= THRESHOLDS["stable"]:
         return "stable"
@@ -272,6 +300,34 @@ def main() -> int:
         }
         for group, score in zip(restricted, restricted_stability, strict=True)
     ]
+
+    # The eight that stand in no group. The record gives a reason for each and
+    # quotes a distance for four of them; those figures were measured against
+    # the nine-group version, before the audit changed what the groups hold, and
+    # two of them no longer reproduce. Derived here so the record can be checked.
+    found = cc.co_clustering(rs)
+    model_runs = [r for r in json.loads(RUNS.read_text(encoding="utf-8"))["runs"] if r.get("of")]
+    agent_of = (
+        json.loads(AGENT.read_text(encoding="utf-8"))["of"] if AGENT.is_file() else {}
+    )
+    standalone = {}
+    for code in sorted(record["outside"]):
+        ranked = nearest(found, code, shipped)
+        answered = agent_of.get(code)
+        standalone[code] = {
+            "model_runs_that_placed_it": sum(1 for r in model_runs if r["of"].get(code)),
+            "model_runs": len(model_runs),
+            "model_runs_answering_no_property_settles_it": sum(
+                1 for r in model_runs if code in (r.get("no_property_settles_it") or [])
+            ),
+            "the_claude_agent": (
+                "two groups at once"
+                if isinstance(answered, list)
+                else "no group" if not answered or str(answered).lower() == "none" else answered
+            ),
+            "closest": ranked[0],
+            "second_closest": ranked[1],
+        }
 
     def mean(values):
         clean = [v for v in values if v is not None]
@@ -345,6 +401,25 @@ def main() -> int:
                     1 for r in like_for_like if r["verdict"] == "stable"
                 ),
             },
+        },
+        "the_eight_that_stand_outside": {
+            "why_this_is_here": (
+                "The record in czech.groupings_pragmatic.outside gives a reason for each of "
+                "these and quotes a distance for four. This derives those distances so the "
+                "prose can be checked against them, and publishes two things the prose left "
+                "out: how many of the runs placed the criterion at all, and how many runs each "
+                "share rests on. A share is the runs that grouped a pair over the runs that "
+                "placed both, so a criterion most clusterings left unplaced has a distance "
+                "computed from a handful of answers. Reading it beside a distance computed "
+                "from nine is the error this project calls treating an absence as a "
+                "measurement, and the record did it. The counts are split by run for the same "
+                "reason: the record quoted them out of nine when they are counts out of the "
+                "eight model runs, and the ninth answer -- the Claude agent's -- is sometimes "
+                "a different kind of answer, two groups at once rather than one or none. A run "
+                "that gave a criterion two groups is left out of that criterion's shares, "
+                "because the method takes one group per criterion per run."
+            ),
+            "criteria": standalone,
         },
         "the_measurement_this_file_was_corrected_for": (
             "Until 2026-11-08 the shipped grouping was compared against a cut of all "

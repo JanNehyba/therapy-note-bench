@@ -409,6 +409,187 @@
    "above_the_stable_threshold": 4
   }
  },
+ "the_eight_that_stand_outside": {
+  "why_this_is_here": "The record in czech.groupings_pragmatic.outside gives a reason for each of these and quotes a distance for four. This derives those distances so the prose can be checked against them, and publishes two things the prose left out: how many of the runs placed the criterion at all, and how many runs each share rests on. A share is the runs that grouped a pair over the runs that placed both, so a criterion most clusterings left unplaced has a distance computed from a handful of answers. Reading it beside a distance computed from nine is the error this project calls treating an absence as a measurement, and the record did it. The counts are split by run for the same reason: the record quoted them out of nine when they are counts out of the eight model runs, and the ninth answer -- the Claude agent's -- is sometimes a different kind of answer, two groups at once rather than one or none. A run that gave a criterion two groups is left out of that criterion's shares, because the method takes one group per criterion per run.",
+  "criteria": {
+   "K07": {
+    "model_runs_that_placed_it": 8,
+    "model_runs": 8,
+    "model_runs_answering_no_property_settles_it": 0,
+    "the_claude_agent": "two groups at once",
+    "closest": {
+     "group": "Pokrytí sezení",
+     "share": 0.32,
+     "runs_behind_each_pair": [
+      7,
+      8
+     ]
+    },
+    "second_closest": {
+     "group": "Použitelnost pro další práci",
+     "share": 0.28,
+     "runs_behind_each_pair": [
+      6,
+      8
+     ]
+    }
+   },
+   "K08": {
+    "model_runs_that_placed_it": 1,
+    "model_runs": 8,
+    "model_runs_answering_no_property_settles_it": 7,
+    "the_claude_agent": "two groups at once",
+    "closest": {
+     "group": "Bezpečí a ohleduplnost",
+     "share": 0.8,
+     "runs_behind_each_pair": [
+      1,
+      1
+     ]
+    },
+    "second_closest": {
+     "group": "Opora v přepisu",
+     "share": 0.0,
+     "runs_behind_each_pair": [
+      1,
+      1
+     ]
+    }
+   },
+   "K16": {
+    "model_runs_that_placed_it": 6,
+    "model_runs": 8,
+    "model_runs_answering_no_property_settles_it": 2,
+    "the_claude_agent": "Required elements and whole artefact",
+    "closest": {
+     "group": "Opora v přepisu",
+     "share": 0.26,
+     "runs_behind_each_pair": [
+      3,
+      7
+     ]
+    },
+    "second_closest": {
+     "group": "Pokrytí sezení",
+     "share": 0.19,
+     "runs_behind_each_pair": [
+      7,
+      7
+     ]
+    }
+   },
+   "K23": {
+    "model_runs_that_placed_it": 4,
+    "model_runs": 8,
+    "model_runs_answering_no_property_settles_it": 4,
+    "the_claude_agent": "no group",
+    "closest": {
+     "group": "Použitelnost pro další práci",
+     "share": 0.28,
+     "runs_behind_each_pair": [
+      3,
+      4
+     ]
+    },
+    "second_closest": {
+     "group": "Opora v přepisu",
+     "share": 0.0,
+     "runs_behind_each_pair": [
+      1,
+      4
+     ]
+    }
+   },
+   "K29": {
+    "model_runs_that_placed_it": 7,
+    "model_runs": 8,
+    "model_runs_answering_no_property_settles_it": 1,
+    "the_claude_agent": "Economy of the text",
+    "closest": {
+     "group": "Úspornost a soudržnost",
+     "share": 0.65,
+     "runs_behind_each_pair": [
+      3,
+      8
+     ]
+    },
+    "second_closest": {
+     "group": "Pokrytí sezení",
+     "share": 0.17,
+     "runs_behind_each_pair": [
+      7,
+      8
+     ]
+    }
+   },
+   "K36": {
+    "model_runs_that_placed_it": 7,
+    "model_runs": 8,
+    "model_runs_answering_no_property_settles_it": 1,
+    "the_claude_agent": "Process and lived particulars",
+    "closest": {
+     "group": "Pokrytí sezení",
+     "share": 0.75,
+     "runs_behind_each_pair": [
+      8,
+      8
+     ]
+    },
+    "second_closest": {
+     "group": "Opora v přepisu",
+     "share": 0.29,
+     "runs_behind_each_pair": [
+      3,
+      8
+     ]
+    }
+   },
+   "K37": {
+    "model_runs_that_placed_it": 8,
+    "model_runs": 8,
+    "model_runs_answering_no_property_settles_it": 0,
+    "the_claude_agent": "Source fidelity",
+    "closest": {
+     "group": "Opora v přepisu",
+     "share": 0.82,
+     "runs_behind_each_pair": [
+      4,
+      9
+     ]
+    },
+    "second_closest": {
+     "group": "Čitelnost a plynulost",
+     "share": 0.15,
+     "runs_behind_each_pair": [
+      9,
+      9
+     ]
+    }
+   },
+   "K38": {
+    "model_runs_that_placed_it": 8,
+    "model_runs": 8,
+    "model_runs_answering_no_property_settles_it": 0,
+    "the_claude_agent": "Source fidelity",
+    "closest": {
+     "group": "Opora v přepisu",
+     "share": 0.82,
+     "runs_behind_each_pair": [
+      4,
+      9
+     ]
+    },
+    "second_closest": {
+     "group": "Čitelnost a plynulost",
+     "share": 0.15,
+     "runs_behind_each_pair": [
+      9,
+      9
+     ]
+    }
+   }
+  }
+ },
  "the_measurement_this_file_was_corrected_for": "Until 2026-11-08 the shipped grouping was compared against a cut of all 45 criteria, and came out at mean 0.60 with nothing above the threshold and three groups not to be trusted. Those figures were wrong, and a claim was built on them: that the repair which separated K37 and K38 from K01, K36 from K05 and K28, and K29 from K11 had cost stability, because the nesting was the strongest signal in the pool. The nesting is real and the catalog does record it -- both definitions open `Distinct from K01` -- and taking it out was right. What is withdrawn is the price. Measured where the two can be compared, the repair neither cost stability nor bought any. The weakest group -- K13, K41, K43 -- scored 0.35 against a ceiling of 0.30, which is how the mismatch was found.",
  "what_follows_from_it": "5 of the 8 groups clear the threshold `fpc::clusterboot` calls stable when the question is changed from which criteria to which models were asked, and the rest do not. That is enough to report the grouping with its figures and not enough to call it a structure of the instrument: the column in the sheet is an ordering for reading, which is what the investigator decided a cluster means, and the panel's own duplicate answers -- which the protocol designates as the criterion and which do not exist yet -- remain the only evidence that could make it more than that."
 }

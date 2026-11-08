@@ -18,6 +18,7 @@ that would have caught it.
 from __future__ import annotations
 
 import json
+import re
 
 import pytest
 
@@ -139,6 +140,53 @@ def test_the_repair_neither_cost_stability_nor_bought_any(final):
     assert "K37" in withdrawn and "K38" in withdrawn and "Distinct from K01" in withdrawn
     assert "neither cost stability nor bought any" in withdrawn
     assert "ceiling of 0.30" in withdrawn
+
+
+def test_every_figure_the_record_quotes_is_one_the_artefact_derives(final, czech):
+    """The eight standalone criteria, where typed prose went stale unnoticed.
+
+    Each reason in `czech.groupings_pragmatic.outside` explains why a criterion
+    sits in no group, and four of them quote a distance. Those distances were
+    measured against the nine-group version; when the audit changed what the
+    groups hold, two of them stopped reproducing -- 0.28 became 0.32 and 0.24
+    became 0.26 -- and nothing noticed for three days, because no test read the
+    prose. This one does: every decimal in a reason has to be a figure the
+    artefact derives for that same criterion.
+    """
+    outside = czech["groupings_pragmatic"]["outside"]
+    derived = final["the_eight_that_stand_outside"]["criteria"]
+    assert set(derived) == set(outside)
+    for code, reason in outside.items():
+        figures = {match.group(0) for match in re.finditer(r"\d\.\d\d", reason)}
+        if not figures:
+            continue
+        row = derived[code]
+        allowed = {f"{row[side]['share']:.2f}" for side in ("closest", "second_closest")}
+        assert figures <= allowed, f"{code}: {sorted(figures)} is not in {sorted(allowed)}"
+
+
+def test_a_distance_that_rests_on_few_runs_says_so(final, czech):
+    """An absence is not a measurement, and a thin denominator is an absence.
+
+    A pair's share is the runs that grouped it over the runs that placed both,
+    so a criterion most clusterings left unplaced has a distance computed from a
+    handful of answers. K08 was placed by one of the eight model runs, and its
+    0.80 to the safety group rests on that one run. The record now says so, and
+    the artefact publishes the denominator next to every share.
+    """
+    derived = final["the_eight_that_stand_outside"]["criteria"]
+    for code, row in derived.items():
+        low, high = row["closest"]["runs_behind_each_pair"]
+        assert 0 <= low <= high <= 9, code
+        placed = row["model_runs_that_placed_it"]
+        assert row["model_runs"] == 8
+        assert placed + row["model_runs_answering_no_property_settles_it"] <= 8
+        if placed <= 4:
+            # Thin evidence has to be named where the reason is read, not only here.
+            reason = czech["groupings_pragmatic"]["outside"][code]
+            assert "rests on" in reason or "single run" in reason, code
+    assert derived["K08"]["closest"]["runs_behind_each_pair"] == [1, 1]
+    assert derived["K08"]["model_runs_that_placed_it"] == 1
 
 
 def test_the_numbers_are_derived_and_the_record_holds_none(final, czech):
