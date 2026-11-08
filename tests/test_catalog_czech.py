@@ -996,6 +996,30 @@ def test_the_table_has_one_row_per_candidate(page, codes):
         assert f"<td class=id>{code}</td>" in page
 
 
+def test_the_page_prints_the_grouping_the_record_says_ships(page, czech):
+    """And not the one that predates most of the pool.
+
+    This page printed `our_groups` until 2026-11-08 -- five groups asserted
+    before the measurement, covering 16 of the 48 -- while the sheet in front of
+    the panel printed the eight measured ones. A reader comparing the two found
+    the same criterion in different groups and nothing said which was current.
+    The page now follows `groupings_pragmatic.grouping`, so naming a different
+    grouping there moves the page with it.
+    """
+    record = czech["groupings_pragmatic"]
+    shipped = czech["groupings"][record["grouping"]]
+    for name, members in shipped.items():
+        assert f"<td class=small>{name}</td>" in page, name
+        assert members
+    superseded = set(czech["groupings"]["our_groups"]) - set(shipped)
+    assert superseded, "our_groups is kept in the record as what was thought before"
+    for name in superseded:
+        assert f"<td class=small>{name}</td>" not in page, name
+    # And the eight that sit in no group say so rather than showing a blank.
+    none = czech["page"]["states"]["none"]
+    assert page.count(f"<td class=small>{none}</td>") >= len(record["outside"])
+
+
 def test_the_plain_tier_has_two_columns_and_covers_everything_the_page_shows(page, czech, codes):
     """The table a reader meets first: a name, and what the thing is.
 

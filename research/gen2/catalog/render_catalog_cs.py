@@ -244,9 +244,15 @@ def render(catalog: dict, czech: dict, operational: dict, stamp: str, digest: st
     written = {r["construct_id"] for r in operational["rules_written_not_in_this_round"]["items"]}
     basis_cz = czech["vocabulary"]["basis"]
     why_cz = czech["vocabulary"]["why_state"]
-    groups = {
-        code: name for name, members in czech["groupings"]["our_groups"].items() for code in members
-    }
+    # The grouping the record names as the one that ships, not a grouping named
+    # here. Until 2026-11-08 this page printed `our_groups`, five groups over 16
+    # of the 48 criteria, asserted rather than measured and predating most of
+    # the pool -- while the sheet in front of the panel printed the eight
+    # measured ones. The same criterion was in a different group depending on
+    # which of the two you were reading. `our_groups` stays in the record with
+    # its date, because it is what was thought before.
+    shipped = czech["groupings"][czech["groupings_pragmatic"]["grouping"]]
+    groups = {code: name for name, members in shipped.items() for code in members}
     cites = sources_for(catalog, page["abstract_only"])
 
     body = []
