@@ -84,6 +84,27 @@ FOUND_BY_READING = {
         "retention decision; lifted into decisions.json on 2026-10-19, nine answered "
         "by the catalog, five open, one partly",
     ],
+    "a figure in prose that no artefact holds": [
+        "language-set-proposal.json states six agreement figures for the Czech scorer in "
+        "prose -- `71 of 104, 68%`, `86 of 104, 83%`, `84 of 101, 83%`, `68 of 102, 67%` -- "
+        "and holds no numeric field at all, so there is nothing to compare them with; "
+        "checked 2026-11-08",
+        "review-2026-09-13/search-log-scopus.json states the share of each file's rows that "
+        "satisfy its own query (98.0%, 90.4%, 99.8%) in prose; the file holds the record "
+        "totals as data and not those shares",
+        "the class as such: C9 can only check a figure somebody has registered against the "
+        "expression that derives it. A net over the prose of research/gen2/** catches 765 "
+        "figures and 313 after excluding other people's published results, and nothing "
+        "separates a measured claim from a threshold or a worked example. What is not in "
+        "RECORD_FIGURES is not checked",
+    ],
+    "a figure read beside a figure that rests on far less": [
+        "the record published K08's distance of 0.80 to the safety group next to distances "
+        "over eight runs until 2026-11-08; it rests on the single run that placed the "
+        "criterion at all. The denominators are now derived in clustering/final.json and "
+        "printed beside every share, and the prose says so where the figure is read -- but "
+        "no check decides how thin is too thin, because that is a judgement",
+    ],
     "a convention with no source": [
         "the panel's four-step relevance scale has no origin recorded in protocol.json, "
         "which is scrupulous about the threshold in the same block",
@@ -256,6 +277,25 @@ VERSION = re.compile(
 )
 
 
+#: The date beside a governing version, and the range of versions a document
+#: says are kept in `history/`. Both are claims about the amendment in force and
+#: both went stale on 2026-11-05, when a patch replaced `2.30.0, amended` with
+#: `2.31.0, amended` and left the date; the range had been wrong for two
+#: amendments. The version string matched all along, which is the whole reason
+#: these two patterns exist: a check that compares one field of a sentence
+#: certifies the sentence.
+#:
+#: The date is only read where it sits beside the governing version, because
+#: "amended on 2026-10-22" in a sentence about the past is a true sentence and
+#: reporting it would repeat the mistake the first C2 made with thirteen of them.
+GOVERNING_DATE = re.compile(r"(\d+\.\d+\.\d+),? amended (?:on )?(\d{4}-\d{2}-\d{2})")
+RETAINED_RANGE = re.compile(r"(\d+\.\d+\.\d+) to (\d+\.\d+\.\d+) are retained")
+
+
+def _version_key(version: str) -> tuple[int, ...]:
+    return tuple(int(part) for part in version.split("."))
+
+
 def c2_version(paths: list[str]) -> list[dict]:
     """Every file that names a protocol version, against the live protocol."""
     protocol = load("research/gen2/protocol.json")
@@ -264,6 +304,41 @@ def c2_version(paths: list[str]) -> list[dict]:
         p.stem.removeprefix("protocol-") for p in (GEN2 / "history").glob("protocol-*.json")
     }
     out = []
+    # The date and the range first, over the whole text with the newlines
+    # flattened: both sentences wrap in the files that carry them, so a
+    # line-by-line scan reads half of each and matches neither.
+    amended_on = protocol["decision_ledger"][-1]["date"]
+    oldest = min(archived, key=_version_key) if archived else live
+    for path in paths:
+        if path.endswith("audit.py"):
+            continue
+        flat = re.sub(r"\s+", " ", text_of(path))
+        for stated_version, stated_date in GOVERNING_DATE.findall(flat):
+            if stated_version != live or stated_date == amended_on:
+                continue
+            out.append(
+                finding(
+                    "C2 amendment date",
+                    path,
+                    stated_date,
+                    "research/gen2/protocol.json decision_ledger[-1].date",
+                    amended_on,
+                    f"the sentence presents {live} as the governing version",
+                )
+            )
+        for low, high in RETAINED_RANGE.findall(flat):
+            if (low, high) == (protocol["supersedes"], oldest):
+                continue
+            out.append(
+                finding(
+                    "C2 retained versions",
+                    path,
+                    f"{low} to {high}",
+                    "research/gen2/protocol.json supersedes, and history/",
+                    f"{protocol['supersedes']} to {oldest}",
+                    "history/ holds every version from the superseded one down",
+                )
+            )
     for path in paths:
         if path.endswith("audit.py"):
             continue
@@ -670,6 +745,216 @@ def c8_served_purposes() -> list[dict]:
     return out
 
 
+# --- C9 a figure in prose that an artefact derives --------------------------
+
+#: A figure a record states in prose, with the expression that derives it. Same
+#: shape as `POOL_CLAIMS` and for the same reason: the entry names the sentence,
+#: so a sentence that stops being published is a finding too.
+#:
+#: **Set membership was tried first and does not work.** The obvious check is
+#: "every figure in this record's prose must be some number the artefact holds",
+#: and it is vacuous: `clustering/final.json` alone holds 54 distinct values at
+#: two places and `semantic.json` 155, so the union permits almost any figure a
+#: sentence could state -- including both of the wrong ones it was written to
+#: catch, 0.24 and 0.38. A figure has to be compared with the number it claims
+#: to be, which is one entry per sentence.
+#:
+#: A wide net was tried too. Over the prose of `research/gen2/**` it catches 765
+#: figures, and 313 after excluding the fields that carry somebody else's
+#: published results: thresholds, worked examples, a source instrument's own
+#: reliability, a criterion's example of a bad note. None of those is a claim
+#: about what we measured, no pattern separates them from one that is, and a
+#: report of 313 rows is a list nobody reads. What is not registered here is
+#: therefore not checked, and `FOUND_BY_READING` says so with the files.
+FINAL = "research/gen2/clustering/final.json"
+READ_ALOUD = "research/gen2/catalog/panel-read-aloud-2026-10-26.json"
+CZECH = "research/gen2/catalog/czech.json"
+INSTRUMENT = "research/gen2/translation/instrument.json"
+
+WORDS = {
+    3: "three",
+    4: "four",
+    5: "five",
+    8: "eight",
+    9: "nine",
+    27: "twenty-seven",
+    48: "forty-eight",
+}
+
+
+def _note() -> str:
+    return load(CZECH)["groupings_pragmatic"]["note"]
+
+
+def _outside(code: str) -> str:
+    return load(CZECH)["groupings_pragmatic"]["outside"][code]
+
+
+def _standalone() -> dict:
+    return load(FINAL)["the_eight_that_stand_outside"]
+
+
+def _word(number: int) -> str:
+    return WORDS.get(number, str(number))
+
+
+def _round_trip() -> dict:
+    return load(INSTRUMENT)["back_translation_check"]["measurement"]["round_trip"]
+
+
+def _without_a_rule() -> int:
+    """Candidates in a state that means no measurement rule exists for them."""
+    catalog = load("research/gen2/catalog/catalog.json")
+    no_rule = {"not_yet_operationalized", "not_measured", "lacking_evidence"}
+    return sum(1 for entry in catalog["candidates"] if entry["state"] in no_rule)
+
+
+def _closest_range() -> str:
+    """The spread of the four nobody placed, less the one resting on a single run."""
+    rows = _standalone()
+    shares = [
+        rows["criteria"][code]["closest"]["share"]
+        for code in rows["nothing_placed_these"]
+        if rows["criteria"][code]["closest"]["runs_behind_each_pair"][0] > 1
+    ]
+    return f"{min(shares):.2f} to {max(shares):.2f}"
+
+
+def _rehomed(group: str) -> str:
+    row = _standalone()["what_rehoming_the_unplaceable_four_would_cost"][group]
+    return f"{row['cohesion_now']:.2f} to {row['cohesion_after']:.2f}"
+
+
+def _pair_percent(pair: str) -> str:
+    return f"{round(_standalone()['the_pairs_the_audit_acted_on'][pair]['share'] * 100)}%"
+
+
+def _pair_runs(pair: str) -> str:
+    return _word(_standalone()["the_pairs_the_audit_acted_on"][pair]["runs_that_placed_both"])
+
+
+def _gaining_group(code: str) -> str:
+    """The group a criterion sits closest to, named as the artefact names it.
+
+    Read rather than written because the names are Czech and no tracked file
+    outside the declared list may carry Czech text. The test that enforces that
+    is `test_only_named_files_contain_czech`, and a group name typed in here
+    would fail it -- correctly: a name typed in a second place is a name that
+    goes stale in one of them.
+    """
+    return _standalone()["criteria"][code]["closest"]["group"]
+
+
+#: (what holds the sentence, how to read it, the sentence with {n}, what derives
+#: n). The sentence may be a callable, for the one that has to name a group in
+#: the investigator's own Czech.
+RECORD_FIGURES = (
+    (
+        CZECH,
+        _note,
+        "{n} independent clusterings",
+        lambda: _word(len(load(FINAL)["runs_used"])).capitalize(),
+    ),
+    (
+        CZECH,
+        _note,
+        "{n} of the eight hold when the question is changed",
+        lambda: _word(load(FINAL)["shipped"]["above_the_stable_threshold"]).capitalize(),
+    ),
+    (CZECH, _note, "their closest group is at {n}", _closest_range),
+    (
+        CZECH,
+        _note,
+        lambda: "`" + _gaining_group("K23") + "` would fall from {n}",
+        lambda: _rehomed(_gaining_group("K23")),
+    ),
+    (
+        CZECH,
+        lambda: _outside("K36"),
+        "grouped with K28 in {n} of runs",
+        lambda: _pair_percent("K28-K36"),
+    ),
+    (
+        CZECH,
+        lambda: _outside("K29"),
+        "grouped with K11 in {n} of runs",
+        lambda: _pair_percent("K11-K29"),
+    ),
+    (
+        CZECH,
+        lambda: _outside("K37"),
+        "grouped with K01 in every one of the {n} runs",
+        lambda: _pair_runs("K01-K37"),
+    ),
+    (
+        READ_ALOUD,
+        lambda: load(READ_ALOUD)["what_this_is"],
+        "all {n} criteria",
+        lambda: _word(len(load(READ_ALOUD)["verbatim_answers"])),
+    ),
+    # The translator's own round trip. The prose and the number are in the same
+    # file, one block apart, which is the easiest kind of figure to leave behind
+    # when the measurement is redone -- and this one was redone twice.
+    (
+        INSTRUMENT,
+        lambda: load(INSTRUMENT)["reason"],
+        "mean chrF {n},",
+        lambda: str(_round_trip()["mean_chrf"]),
+    ),
+    (
+        INSTRUMENT,
+        lambda: load(INSTRUMENT)["reason"],
+        "{n} of forty turns under the 0.50 floor",
+        lambda: _word(_round_trip()["below_floor"]),
+    ),
+    # The count of candidates with no rule, in the record of the read-aloud. It
+    # is right today and it is the kind that moves the next time a rule is
+    # written for one of them, in a file nobody will reopen.
+    (
+        READ_ALOUD,
+        lambda: load(READ_ALOUD)["what_was_not_checked"],
+        "the {n} candidates that carry no measurement rule",
+        lambda: _word(_without_a_rule()),
+    ),
+)
+
+
+def c9_record_figures() -> list[dict]:
+    """Every registered figure in a record, against the artefact that derives it."""
+    out = []
+    for path, reader, sentence, deriver in RECORD_FIGURES:
+        text = re.sub(r"\s+", " ", reader())
+        template = sentence() if callable(sentence) else sentence
+        holds = deriver()
+        if template.format(n=holds) in text:
+            continue
+        # What the sentence says instead. With text after the figure the lazy
+        # capture stops at it; with the figure at the end of the template there
+        # is nothing to stop at, so it takes a bounded run and is cut at the
+        # first clause break -- the first version read one character and
+        # reported that a range of `0.24 to 0.28` said `0`.
+        prefix, _, suffix = template.partition("{n}")
+        pattern = re.escape(prefix) + (
+            r"(.{1,30}?)" + re.escape(suffix) if suffix else r"(.{1,30})"
+        )
+        found = re.search(pattern, text)
+        says = found.group(1) if found else None
+        if says and not suffix:
+            # `\. ` and not `\.`: a period inside a decimal is not a clause end.
+            says = re.split(r"[,;]|\. | and | -- ", says)[0].strip().rstrip(".")
+        out.append(
+            finding(
+                "C9 a figure in a record",
+                path,
+                says or "the sentence is not published",
+                FINAL if path == CZECH else path,
+                holds,
+                template,
+            )
+        )
+    return out
+
+
 CHECKS = (
     ("C1", c1_pool, True),
     ("C2", c2_version, True),
@@ -679,6 +964,7 @@ CHECKS = (
     ("C6", c6_state_words, False),
     ("C7", c7_execution_evidence, False),
     ("C8", c8_served_purposes, False),
+    ("C9", c9_record_figures, False),
 )
 
 

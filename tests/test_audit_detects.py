@@ -132,6 +132,145 @@ def test_a_historical_version_reference_is_not_a_finding(audit, line):
     assert not audit.VERSION.search(line)
 
 
+def test_a_stale_date_beside_the_governing_version_is_found(audit, monkeypatch):
+    """The defect that got past C2 because the version string was right.
+
+    On 2026-11-05 a patch replaced `2.30.0, amended` with `2.31.0, amended` and
+    left the date on the next line at 2026-11-02. C2 compared versions, the
+    version was now correct, and the page kept a wrong date for three days.
+    """
+    live = audit.load("research/gen2/protocol.json")["version"]
+    planted = f"Research protocol: {live}, amended\non 2026-11-02 before any pilot run;"
+    monkeypatch.setattr(audit, "text_of", lambda path: planted)
+    found = [f for f in audit.c2_version(["docs/gen2.md"]) if f["check"] == "C2 amendment date"]
+    assert len(found) == 1
+    assert found[0]["says"] == "2026-11-02"
+    assert (
+        found[0]["holds"]
+        == audit.load("research/gen2/protocol.json")["decision_ledger"][-1]["date"]
+    )
+
+
+def test_a_date_beside_an_older_version_is_not_a_finding(audit, monkeypatch):
+    """Because "amended on" in a sentence about the past is a true sentence."""
+    monkeypatch.setattr(
+        audit, "text_of", lambda path: "protocol 2.1.0, amended on 2026-09-15, lists the"
+    )
+    assert not [
+        f for f in audit.c2_version(["docs/anything.md"]) if f["check"] == "C2 amendment date"
+    ]
+
+
+def test_a_stale_retained_range_is_found(audit, monkeypatch):
+    """The other half of the same sentence, wrong for two amendments."""
+    monkeypatch.setattr(audit, "text_of", lambda path: "2.28.0 to 1.0.0 are retained in history.")
+    found = [f for f in audit.c2_version(["docs/gen2.md"]) if f["check"] == "C2 retained versions"]
+    assert len(found) == 1
+    assert found[0]["says"] == "2.28.0 to 1.0.0"
+    protocol = audit.load("research/gen2/protocol.json")
+    assert found[0]["holds"].startswith(protocol["supersedes"] + " to ")
+
+
+# --- C9, a figure a record states and an artefact derives --------------------
+
+
+def test_a_registered_figure_is_checked_against_the_artefact(audit, monkeypatch):
+    """The sentence as it actually stood on 2026-11-08, planted back.
+
+    Two of its four figures were real -- 0.28 is a criterion's distance to its
+    closest group and 0.71 a group's cohesion -- and two were not: 0.24 was the
+    same distance measured against a grouping that no longer exists, and 0.38
+    was a counterfactual typed in from a session, which recomputes to 0.49.
+    """
+    real = audit.load
+    # The group's name comes from the artefact for the same reason the registry
+    # reads it there: it is Czech, and this file may not carry Czech text.
+    planted = (
+        "Nine independent clusterings. Five of the eight hold when the question is changed, "
+        "and their closest group is at 0.24 to 0.28. `"
+        + audit._gaining_group("K23")
+        + "` would fall from 0.71 to 0.38."
+    )
+
+    def fake(path):
+        if path == audit.CZECH:
+            whole = dict(real(path))
+            grouping = dict(whole["groupings_pragmatic"])
+            grouping["note"] = planted
+            whole["groupings_pragmatic"] = grouping
+            return whole
+        return real(path)
+
+    monkeypatch.setattr(audit, "load", fake)
+    found = {f["holds"]: f["says"] for f in audit.c9_record_figures()}
+    assert found.pop(audit._closest_range()) == "0.24 to 0.28"
+    rehomed = audit._rehomed(audit._gaining_group("K23"))
+    assert found.pop(rehomed) == "0.71 to 0.38"
+    assert not found, f"nothing else should have moved: {found}"
+
+
+def test_the_registry_names_sentences_that_are_actually_published(audit):
+    """Which is the same property as the audit reporting nothing live.
+
+    Asserted on the registry as well, because a check whose registry has gone
+    empty also reports nothing live, and the two look identical from outside.
+    """
+    assert len(audit.RECORD_FIGURES) >= 8
+    for path, reader, sentence, deriver in audit.RECORD_FIGURES:
+        template = sentence() if callable(sentence) else sentence
+        assert "{n}" in template, template
+        text = " ".join(reader().split())
+        assert template.format(n=deriver()) in text, (path, template)
+
+
+def test_a_pair_share_is_checked_as_the_percentage_the_record_writes(audit, monkeypatch):
+    """The record states three pair shares as percentages, and 75% is 6 of 8.
+
+    The first version of this check compared decimals only, so the three
+    sentences the record writes this way were the ones it could not read.
+    """
+    real = audit.load
+
+    def fake(path):
+        if path == audit.CZECH:
+            whole = dict(real(path))
+            grouping = dict(whole["groupings_pragmatic"])
+            outside = dict(grouping["outside"])
+            outside["K36"] = outside["K36"].replace("in 75% of runs", "in 70% of runs")
+            grouping["outside"] = outside
+            whole["groupings_pragmatic"] = grouping
+            return whole
+        return real(path)
+
+    monkeypatch.setattr(audit, "load", fake)
+    found = audit.c9_record_figures()
+    assert [(f["says"], f["holds"]) for f in found] == [("70%", "75%")]
+    assert found[0]["holder"] == audit.FINAL
+
+
+def test_a_sentence_that_stops_being_published_is_a_finding(audit, monkeypatch):
+    """A registry entry is a claim that the record still says this.
+
+    `c1_pool` learned this: a template nobody publishes any more means the
+    registry is describing a sentence that is gone, which is a defect in the
+    registry and has to be visible rather than silently passing.
+    """
+    real = audit.load
+
+    def fake(path):
+        if path == audit.CZECH:
+            whole = dict(real(path))
+            grouping = dict(whole["groupings_pragmatic"])
+            grouping["note"] = "nothing about clusterings at all"
+            whole["groupings_pragmatic"] = grouping
+            return whole
+        return real(path)
+
+    monkeypatch.setattr(audit, "load", fake)
+    says = {f["says"] for f in audit.c9_record_figures()}
+    assert says == {"the sentence is not published"}
+
+
 # --- C6, the Czech word that asserted a measurement --------------------------
 
 

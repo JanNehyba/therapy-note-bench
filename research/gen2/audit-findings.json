@@ -59,7 +59,7 @@
       "line": "because they answer different questions: all 16 constructs proposed for"
     },
     {
-      "path": "paper/methods.md:299",
+      "path": "paper/methods.md:300",
       "says": 31,
       "line": "validation. The investigator decided every construct: 31 on 2026-09-16 and"
     },
@@ -162,6 +162,14 @@
     ],
     "a claim buried in a field meant for something else": [
       "fifteen of the investigator's objections sat in the reason field of a retention decision; lifted into decisions.json on 2026-10-19, nine answered by the catalog, five open, one partly"
+    ],
+    "a figure in prose that no artefact holds": [
+      "language-set-proposal.json states six agreement figures for the Czech scorer in prose -- `71 of 104, 68%`, `86 of 104, 83%`, `84 of 101, 83%`, `68 of 102, 67%` -- and holds no numeric field at all, so there is nothing to compare them with; checked 2026-11-08",
+      "review-2026-09-13/search-log-scopus.json states the share of each file's rows that satisfy its own query (98.0%, 90.4%, 99.8%) in prose; the file holds the record totals as data and not those shares",
+      "the class as such: C9 can only check a figure somebody has registered against the expression that derives it. A net over the prose of research/gen2/** catches 765 figures and 313 after excluding other people's published results, and nothing separates a measured claim from a threshold or a worked example. What is not in RECORD_FIGURES is not checked"
+    ],
+    "a figure read beside a figure that rests on far less": [
+      "the record published K08's distance of 0.80 to the safety group next to distances over eight runs until 2026-11-08; it rests on the single run that placed the criterion at all. The denominators are now derived in clustering/final.json and printed beside every share, and the prose says so where the figure is read -- but no check decides how thin is too thin, because that is a judgement"
     ],
     "a convention with no source": [
       "the panel's four-step relevance scale has no origin recorded in protocol.json, which is scrupulous about the threshold in the same block"
