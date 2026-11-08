@@ -1,10 +1,18 @@
-"""The figures behind the grouping that is in the sheet, and the awkward one.
+"""The figures behind the grouping that is in the sheet, and the guard on them.
 
 `czech.groupings.pragmatic_clusters` carries no number, on purpose: the numbers
 live in `clustering/final.json`, which recomputes them from the runs. These
-tests hold the two that bound what may be said about the groups -- that none of
-them clears the stability threshold, and that the nine-group cut this one was
-derived from clears it three times, so the repair cost stability.
+tests hold what bounds the claims -- how many groups clear the stability
+threshold, and that each group was compared against a set it could actually
+score 1.0 against.
+
+That guard exists because the figures were wrong once. The shipped grouping
+leaves eight criteria out and was compared against a cut of all forty-five, so
+Jaccard charged it for the removals: the weakest group, K13 with K41 and K43,
+scored 0.35 against a ceiling of 0.30. A ceiling below 1.0 now means the
+comparison set is wrong,
+and `test_every_group_was_compared_against_a_set_it_could_match` is the test
+that would have caught it.
 """
 
 from __future__ import annotations
@@ -42,8 +50,8 @@ def test_the_figures_describe_the_grouping_that_shipped(final, czech):
     assert final["shipped"]["outside_any_group"] == sorted(record["outside"])
 
 
-def test_no_group_in_the_sheet_clears_the_stability_threshold(final):
-    """Which is why the column is an ordering and not a structure.
+def test_five_of_the_eight_groups_clear_the_stability_threshold(final):
+    """Enough to publish the grouping with its figures, not enough to call it a structure.
 
     Hennig's method resamples and compares each group with the nearest group of
     the resample; `fpc::clusterboot` calls 0.75 and above stable, 0.60 to 0.75 a
@@ -51,41 +59,86 @@ def test_no_group_in_the_sheet_clears_the_stability_threshold(final):
     resampling unit here is the runs, because the question that matters is
     whether the grouping depends on which models were asked.
 
-    If this ever stops being true the sentences built on it have to be rewritten,
-    in `clustering/final.json`, in `czech.groupings_pragmatic` and in the Czech
-    document for the co-authors.
+    If these counts change the sentences built on them have to be rewritten, in
+    `clustering/final.json`, in `czech.groupings_pragmatic` and in the Czech
+    document for the co-authors -- all three say five of eight.
     """
     assert final["bootstrap"]["unit"] == "the runs"
     assert final["thresholds"]["stable"] == 0.75
-    assert final["shipped"]["above_the_stable_threshold"] == 0
-    assert all(row["verdict"] != "stable" for row in final["shipped"]["groups"])
-    assert (
-        sum(1 for row in final["shipped"]["groups"] if row["verdict"] == "not to be trusted") == 3
-    )
+    rows = final["shipped"]["groups"]
+    assert final["shipped"]["above_the_stable_threshold"] == 5
+    assert sum(1 for row in rows if row["verdict"] == "stable") == 5
+    assert final["shipped"]["worth_no_trust"] == 1
+    assert sum(1 for row in rows if row["verdict"] == "not to be trusted") == 1
     assert "Stability is not validity" in final["thresholds"]["caveat"]
     assert "ordering for reading" in final["what_follows_from_it"]
+    assert "5 of the 8 groups clear" in final["what_follows_from_it"]
 
 
-def test_the_repair_cost_stability_and_the_artefact_says_so(final):
-    """The nine-group cut is more stable and asserts what the catalog denies.
+def test_the_uncertainty_is_in_the_models_and_not_in_the_pool(final):
+    """The sentence the co-authors' document makes, with its measurement.
 
-    Both are published side by side because the comparison is the finding: the
-    strongest co-clustering signal in the pool was a nesting the catalog had
-    already named. K01, K37 and K38 travelled together in every run because a
-    wrong number is also an unsupported claim, and separating them -- which both
-    definitions ask for in the words `Distinct from K01` -- leaves a weaker
-    structure than the one that kept them together.
+    Resampling the runs and resampling the criteria are two questions, and the
+    document says the uncertainty is in the models. That is only sayable while
+    the criterion bootstrap sits clearly above the run bootstrap, so the test
+    holds the comparison rather than either number.
+    """
+    shipped = final["shipped"]
+    assert final["bootstrap"]["the_other_unit"] == "the criteria"
+    assert shipped["mean_stability_over_criteria"] > shipped["mean_stability"] + 0.1
+    rows = shipped["groups"]
+    assert all(row["stability_over_criteria"] is not None for row in rows)
+    assert sum(1 for row in rows if row["stability_over_criteria"] >= 0.75) == 7
+    # And the verdicts are the run bootstrap's, not the flattering one's.
+    for row in rows:
+        by_runs = row["stability_over_runs"] >= final["thresholds"]["stable"]
+        assert (row["verdict"] == "stable") is by_runs, row["group"]
+
+
+def test_every_group_was_compared_against_a_set_it_could_match(final, czech):
+    """The guard on the mistake this file was corrected for.
+
+    A group is scored against a cut of some set of criteria, and a cut of that
+    set can at most draw the group's own members that the set holds. So anything
+    the group holds and the comparison set does not is a point no amount of
+    stability can win back, and the ceiling says how many: 1.0 means the
+    comparison set covers the group, and less than 1.0 means the figure beside
+    it is measuring the wrong thing.
+    """
+    record = czech["groupings_pragmatic"]
+    shipped = czech["groupings"][record["grouping"]]
+    covered = set().union(*(set(members) for members in shipped.values()))
+    assert final["compared_against"]["the_shipped_grouping"] == len(covered)
+    assert final["compared_against"]["the_nine_group_cut"] == final["criteria"]
+    assert len(covered) < final["criteria"], "the grouping leaves criteria out, which is the trap"
+    for row in final["shipped"]["groups"]:
+        assert row["ceiling"] == 1.0, row["group"]
+    for row in final["the_nine_group_cut_it_came_from"]["groups"]:
+        assert row["ceiling"] == 1.0
+
+
+def test_the_repair_neither_cost_stability_nor_bought_any(final):
+    """And the withdrawn claim that it cost stability is recorded, not deleted.
+
+    The nine-group cut asserts what the catalog denies -- K01 with K37 and K38,
+    whose definitions both open `Distinct from K01` -- so the repair had to
+    happen. What it cost was reported from the mismatched comparison and is
+    withdrawn here: cut down to the same thirty-seven criteria and scored
+    against the same resamples, the two groupings give the same figure.
     """
     shipped = final["shipped"]
     nine = final["the_nine_group_cut_it_came_from"]
-    assert nine["above_the_stable_threshold"] > shipped["above_the_stable_threshold"]
-    assert nine["mean_stability"] > shipped["mean_stability"]
-    # And the repair did improve what it was for: the groups hold together more
+    same = nine["restricted_to_the_criteria_the_shipped_grouping_covers"]
+    assert abs(same["mean_stability"] - shipped["mean_stability"]) < 0.05
+    assert shipped["above_the_stable_threshold"] >= same["above_the_stable_threshold"]
+    # The repair did improve what it was for: the groups hold together more
     # tightly, which is the measure that does not reward nesting.
     assert shipped["mean_cohesion"] > nine["mean_cohesion"]
-    why = final["why_the_shipped_one_is_less_stable"]
-    assert "K37" in why and "K38" in why and "Distinct from K01" in why
-    assert "revealed rather than what it broke" in why
+    assert "why_the_shipped_one_is_less_stable" not in final, "the withdrawn claim is back"
+    withdrawn = final["the_measurement_this_file_was_corrected_for"]
+    assert "K37" in withdrawn and "K38" in withdrawn and "Distinct from K01" in withdrawn
+    assert "neither cost stability nor bought any" in withdrawn
+    assert "ceiling of 0.30" in withdrawn
 
 
 def test_the_numbers_are_derived_and_the_record_holds_none(final, czech):
@@ -98,7 +151,7 @@ def test_the_numbers_are_derived_and_the_record_holds_none(final, czech):
     """
     assert "Regenerate with research/gen2/cluster_final.py" in final["what_this_is"]
     record = json.dumps(czech["groupings_pragmatic"], ensure_ascii=False)
-    for figure in ("0.75", "0.60", "0.6597", "0.6026"):
+    for figure in ("0.75", "0.60", "0.6597", "0.7655"):
         assert figure not in record, f"{figure} is typed into the record instead of derived"
     assert len(final["runs_used"]) == 9
     assert final["criteria"] == 45
