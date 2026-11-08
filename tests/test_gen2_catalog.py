@@ -17,6 +17,7 @@ import importlib.util
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -493,6 +494,55 @@ def test_the_comparison_accounts_for_every_earlier_criterion(catalog):
     naturalness = next(row for row in catalog["comparison"] if row["old"].startswith("c16 "))
     assert naturalness["new"] == "K30" and "A07" in naturalness["reason"]
     assert "Dropped on 2026-09-13" in naturalness["reason"]
+
+
+#: The numbers the paper spells out. `.get` rather than indexing so a count that
+#: leaves this range fails on the sentence rather than on a KeyError.
+WORDS = {5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}
+
+
+def _word(number: int) -> str:
+    return WORDS.get(number, str(number))
+
+
+def test_the_paper_counts_the_states_the_catalog_holds(catalog):
+    """The paragraph in paper/methods.md, re-derived from the candidates.
+
+    It was written when ten candidates lacked an operational rule and one
+    awaited a rater. Twenty lack one now and none awaits a rater, so for some
+    weeks the paper's six counts summed to 39 of 48 and called eight states
+    seven -- a paragraph nobody could have believed if they had added it up, and
+    nothing added it up. Each sentence is bound here to the field it describes,
+    and the sum is asserted, because the sum is what gave it away.
+    """
+    text = (REPO / "paper" / "methods.md").read_text(encoding="utf-8")
+    states = Counter(entry["state"] for entry in catalog["candidates"])
+    assert f"one of {_word(len(catalog['candidate_states']))} states" in text
+    phrases = {
+        "proposed": "{n} are proposed for measurement",
+        "not_yet_operationalized": "{n} lack\nan operational rule",
+        "not_measured": "{n} cannot be measured on the present data",
+        "out_of_scope": "{n} are out of\nscope by decision",
+        "lacking_evidence": "{n} lacks evidence",
+    }
+    for state, phrase in phrases.items():
+        assert phrase.format(n=states[state]) in text, (state, states[state])
+    assert sum(states[state] for state in phrases) == len(catalog["candidates"])
+    assert f"the whole pool of\n{len(catalog['candidates'])}" in text
+    empty = sorted(set(catalog["candidate_states"]) - set(states))
+    assert len(empty) == 3 and "the other three states" in text
+
+    # The two sentences either side of it, which hold and are not bound anywhere
+    # else: what decides an answer for the proposed sixteen, and the prior map.
+    decided = Counter(
+        entry.get("decided_by") for entry in catalog["candidates"] if entry["state"] == "proposed"
+    )
+    assert f"of the {states['proposed']}\nproposed, {decided['source']} are decided" in text
+    assert f"{decided['norm']} by a written template, {decided['rater']} by a" in text
+    assert f"and {decided['indicator']} describe rather than grade" in text
+    actions = Counter(row["action"] for row in catalog["comparison"])
+    assert f"{actions['keep']} criteria were kept, {actions['revise']}\nrevised" in text
+    assert f"{actions['merge']} merged where" in text and f"and {actions['add']} added" in text
 
 
 # --- the page ---------------------------------------------------------------

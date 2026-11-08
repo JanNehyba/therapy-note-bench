@@ -231,6 +231,71 @@ def nearest(found: dict, code: str, groups: dict) -> list[dict]:
     return rows
 
 
+#: The four criteria that stand outside because **nothing placed them**, as
+#: against the four the audit took out of groups they had been put in. The split
+#: is written here and checked against the record rather than read out of the
+#: record's prose: a reason gets reworded, and a set inferred from wording then
+#: changes without anybody deciding it. That mistake has been made in this
+#: directory before, which is why the other classifier in it is a table too.
+NOT_PLACED = ("K07", "K08", "K16", "K23")
+TAKEN_OUT_BY_THE_AUDIT = ("K29", "K36", "K37", "K38")
+
+
+def rehoming(table: dict, shipped: dict, found: dict) -> dict:
+    """What forcing the unplaceable four into their closest group would cost.
+
+    This is the evidence for leaving them outside, and until 2026-11-08 the only
+    place it existed was a sentence in the record saying one group's cohesion
+    would drop "from 0.71 to 0.38" -- a figure measured in a session and typed
+    into prose, which no file could check and nobody could reproduce. The
+    counterfactual is: each of the four joins the group it sits closest to, and
+    every group that gains one is measured again.
+
+    It is a counterfactual and not a proposal. A share that rests on one run
+    (K08's) is a bad reason to move a criterion either way, and the number of
+    runs behind each figure is published beside it in `the_eight_that_stand_outside`.
+    """
+    joined = {name: sorted(members) for name, members in shipped.items()}
+    for code in NOT_PLACED:
+        joined[nearest(found, code, shipped)[0]["group"]].append(code)
+    out = {}
+    for name, members in joined.items():
+        gained = sorted(set(members) - set(shipped[name]))
+        if gained:
+            out[name] = {
+                "would_gain": gained,
+                "cohesion_now": cohesion(table, shipped[name]),
+                "cohesion_after": cohesion(table, sorted(members)),
+            }
+    return out
+
+
+#: The pairs the audit acted on, each with the catalog's own reason for keeping
+#: them apart. The record states their shares as percentages -- "grouped with
+#: K28 in 75% of runs" -- and until 2026-11-08 no artefact published a pair
+#: share at all, so those sentences could not be checked against anything.
+PAIRS_THE_AUDIT_ACTED_ON = (
+    ("K01", "K37"),
+    ("K01", "K38"),
+    ("K05", "K36"),
+    ("K28", "K36"),
+    ("K11", "K29"),
+)
+
+
+def pairs(found: dict) -> dict:
+    """Each acted-on pair as the runs that grouped it over the runs that placed both."""
+    out = {}
+    for one, other in PAIRS_THE_AUDIT_ACTED_ON:
+        got, total = found.get((one, other), found.get((other, one), (0, 0)))
+        out[f"{one}-{other}"] = {
+            "runs_that_grouped_them": got,
+            "runs_that_placed_both": total,
+            "share": round(got / total, 2) if total else None,
+        }
+    return out
+
+
 def verdict(mean: float) -> str:
     if mean >= THRESHOLDS["stable"]:
         return "stable"
@@ -310,6 +375,16 @@ def main() -> int:
     agent_of = (
         json.loads(AGENT.read_text(encoding="utf-8"))["of"] if AGENT.is_file() else {}
     )
+    # The split the counterfactual rests on, checked against the record rather
+    # than taken on trust: every code has to be in the record, and the four the
+    # audit removed have to be the ones whose reason says so.
+    assert set(NOT_PLACED) | set(TAKEN_OUT_BY_THE_AUDIT) == set(record["outside"])
+    for code in TAKEN_OUT_BY_THE_AUDIT:
+        reason = record["outside"][code]
+        assert reason.startswith(("Taken out by the audit", "The same, verbatim")), code
+    for code in NOT_PLACED:
+        assert not record["outside"][code].startswith("Taken out by the audit"), code
+
     standalone = {}
     for code in sorted(record["outside"]):
         ranked = nearest(found, code, shipped)
@@ -420,6 +495,17 @@ def main() -> int:
                 "because the method takes one group per criterion per run."
             ),
             "criteria": standalone,
+            "nothing_placed_these": list(NOT_PLACED),
+            "the_audit_took_these_out_of_a_group": list(TAKEN_OUT_BY_THE_AUDIT),
+            "the_pairs_the_audit_acted_on": pairs(found),
+            "what_rehoming_the_unplaceable_four_would_cost": rehoming(table, shipped, found),
+            "what_that_counterfactual_is_for": (
+                "It is the evidence for leaving the four outside rather than forcing them in, "
+                "and it is a counterfactual: nobody proposes moving them. Each joins the group "
+                "it sits closest to and every group that gains one is measured again. Read it "
+                "beside the runs behind each share: K08's closest group rests on one run, which "
+                "is a bad reason to move a criterion in either direction."
+            ),
         },
         "the_measurement_this_file_was_corrected_for": (
             "Until 2026-11-08 the shipped grouping was compared against a cut of all "

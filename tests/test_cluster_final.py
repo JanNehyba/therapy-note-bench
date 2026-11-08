@@ -96,6 +96,36 @@ def test_the_uncertainty_is_in_the_models_and_not_in_the_pool(final):
         assert (row["verdict"] == "stable") is by_runs, row["group"]
 
 
+def test_the_grouping_s_own_note_quotes_no_figure_the_artefact_lacks(final, czech):
+    """The field the first version of this guard did not read.
+
+    `groupings_pragmatic.outside` was bound to the artefact and the note one
+    field above it was not, so the same stale pair of distances sat there for
+    another day -- "0.24 to 0.28" where the artefact derives 0.26 to 0.32 -- and
+    beside them a cohesion of 0.38 that no file held and that does not reproduce:
+    computed as the counterfactual the sentence describes it is 0.49.
+
+    The allowed set is wide on purpose. It is every figure this measurement
+    derives, so the test does not pin the note's wording; what it catches is a
+    figure that exists in no artefact at all, which is what both of those were.
+    """
+    note = czech["groupings_pragmatic"]["note"]
+    standalone = final["the_eight_that_stand_outside"]
+    allowed = set()
+    for row in standalone["criteria"].values():
+        for side in ("closest", "second_closest"):
+            allowed.add(f"{row[side]['share']:.2f}")
+    for row in standalone["what_rehoming_the_unplaceable_four_would_cost"].values():
+        allowed.add(f"{row['cohesion_now']:.2f}")
+        allowed.add(f"{row['cohesion_after']:.2f}")
+    for row in final["shipped"]["groups"]:
+        for key in ("cohesion", "stability_over_runs", "stability_over_criteria", "ceiling"):
+            allowed.add(f"{row[key]:.2f}")
+    quoted = {match.group(0) for match in re.finditer(r"\d\.\d\d?", note)}
+    assert quoted, "the note used to carry figures; if it no longer does, say so here"
+    assert quoted <= allowed, f"{sorted(quoted - allowed)} is in no artefact"
+
+
 def test_every_group_was_compared_against_a_set_it_could_match(final, czech):
     """The guard on the mistake this file was corrected for.
 
