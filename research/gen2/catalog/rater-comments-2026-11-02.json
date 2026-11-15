@@ -55,7 +55,7 @@
    "verbatim": "není jasné, kdo je čtenář. Výáše už je srozumitelnost pro klienta. Specifikovat zde pro terapeuta? Nebo už je to nadbytečné a může pryč?",
    "kind": "answer to the duplicate question, and a question back",
    "reading": "He names K13 and K24 as the same thing, which is the round's duplicate question answered in prose. The catalog records K13 overlapping K24 nowhere; it records K30 and K41. So this pair is his, not ours, and it is the first pair the panel has named.",
-   "disposition": "Left unchanged and returned to him as a question: name the reader as the therapist, or drop it as redundant beside K24. Deciding it here would answer the duplicate question on the panel's behalf."
+   "disposition": "Returned to him as a question and then decided here the same day. The reader was named on 2026-11-02 as the professional who receives the note -- the team taking over care for a progress note, the author for a therapeutic note -- because a criterion too vague to vote on makes the vote worthless: a panel asked about it answers that it needs defining, and the round has to be run again. His second option, dropping it as redundant beside K24, was not taken; K24 was narrowed to the safety and readability of the text for a client earlier the same day, so the two no longer share a question. The duplicate question itself stays with the panel, where the Podobnost tab asks it of every rater. This field read 'left unchanged and returned to him as a question' until 2026-11-15, by which time the catalog had recorded the naming for thirteen days."
   },
   {
    "candidate": "K32",
@@ -76,12 +76,16 @@
   },
   {
    "verbatim": "Pokud by zápis měl splňovat všechna kritéria, tak by musel být hodně dlouhý, všechno doloženo citacemi atd.",
-   "disposition": "Open. The catalog records `overlaps` and has no field for a tension, where satisfying one criterion makes another worse: economy against coverage, traceability against length. Proposed for the meeting, not decided here."
+   "disposition": "Applied on 2026-11-02, hours after this entry was written. The catalog gained a `tensions` field and a `tensions_policy`: nine candidates carry eight pairs, each with the resource the two compete for -- space in the note for coverage against economy, the same fact in two sections for organisation against redundancy, detail for coverage against the necessity of sensitive detail, and five more. Three of the eight were already stated in four separate places, none of them reachable from the criterion it constrains. What the policy does not do is weigh a pair: which side gives way is for the panel and the meeting. This field said the catalog has no field for a tension until 2026-11-15."
   },
   {
    "verbatim": "máš nějaký důvod, proč jsi zamíchal formální (jazyková) a obsahová kritéria? Mně by se to asi líp hodnotilo, kdyby to bylo oddělené",
    "disposition": "Applied on 2026-11-02: the sheet is in two blocks, content and language with form. The cut follows what a rater needs in front of them to answer."
   }
  ],
- "what_is_still_open": "K13, which he asked back about, and the tension field. Both are for the meeting he proposed with the other two."
+ "open_items": [
+  "the weighing of a tension pair",
+  "K32"
+ ],
+ "what_is_still_open": "Which side of a tension pair gives way, which `tensions_policy` leaves to the panel and the meeting, and the test he proposed for K32: run the criterion over Czech notes in the pilot and decide from the output. `open_items` holds the same two in a form a check can read, because this field named K13 and the tension field until 2026-11-15 when both had been closed on 2026-11-02 -- K13 by naming its reader, the tension by the field that now holds it -- and no check read the sentence against the catalog. The investigator states that the meeting proposed in these notes has since taken place; nothing in this repository records it or what it decided, so no decision of its is written here."
 }

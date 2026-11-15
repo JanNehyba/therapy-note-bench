@@ -955,6 +955,94 @@ def c9_record_figures() -> list[dict]:
     return out
 
 
+# --- C10 the first rater's notes against the catalog that answered them -----
+
+RATER_COMMENTS = "research/gen2/catalog/rater-comments-2026-11-02.json"
+CATALOG = "research/gen2/catalog/catalog.json"
+
+
+def _reader_is_named() -> bool:
+    return any(
+        "The reader was named" in candidate.get("definition", "")
+        for candidate in load(CATALOG)["candidates"]
+        if candidate["id"] == "K13"
+    )
+
+
+#: What the record may call open, and the expression that decides whether it
+#: still is. A disposition is prose and cannot be re-derived in general; these
+#: are the two the catalog settles. They are declared one by one, and matched
+#: against `open_items` by equality rather than against the prose beside it,
+#: because the corrected prose names both items in a clause about their own
+#: history -- a substring test would fire on the sentence that records the fix.
+OPEN_ITEMS_THE_CATALOG_SETTLES = (
+    (
+        "K13",
+        _reader_is_named,
+        f"{CATALOG} K13.definition records that the reader was named on 2026-11-02",
+    ),
+    (
+        "the tension field",
+        lambda: "tensions_policy" in load(CATALOG),
+        f"{CATALOG} carries tensions_policy, and nine candidates carry `tensions`",
+    ),
+)
+
+
+def c10_rater_comments() -> list[dict]:
+    """His notes, their count, and what the record still calls open.
+
+    Written on 2026-11-02 and overtaken the same day: two of the items it calls
+    open were closed hours later, and the sentence saying so stood for thirteen
+    days because no check read a disposition against the instrument. Most of a
+    disposition is an argument and stays unchecked; what is checkable is the
+    count, the candidates it names, and the open list.
+    """
+    record = load(RATER_COMMENTS)
+    ids = {candidate["id"] for candidate in load(CATALOG)["candidates"]}
+    out = []
+
+    stated = record["counts"]["comments"]
+    if stated != len(record["comments"]):
+        out.append(
+            finding(
+                "C10 the rater's notes",
+                f"{RATER_COMMENTS} counts.comments",
+                stated,
+                f"{RATER_COMMENTS} comments",
+                len(record["comments"]),
+                "the count counts the list it sits on",
+            )
+        )
+
+    for comment in record["comments"]:
+        if comment["candidate"] not in ids:
+            out.append(
+                finding(
+                    "C10 the rater's notes",
+                    f"{RATER_COMMENTS} comments",
+                    comment["candidate"],
+                    f"{CATALOG} candidates",
+                    "absent",
+                    "a note is recorded against a candidate the catalog does not hold",
+                )
+            )
+
+    for name, settled, where in OPEN_ITEMS_THE_CATALOG_SETTLES:
+        if name in record["open_items"] and settled():
+            out.append(
+                finding(
+                    "C10 the rater's notes",
+                    f"{RATER_COMMENTS} open_items",
+                    f"{name} is open",
+                    where,
+                    "it is decided",
+                    "the record calls an item open that the instrument has settled",
+                )
+            )
+    return out
+
+
 CHECKS = (
     ("C1", c1_pool, True),
     ("C2", c2_version, True),
@@ -965,6 +1053,7 @@ CHECKS = (
     ("C7", c7_execution_evidence, False),
     ("C8", c8_served_purposes, False),
     ("C9", c9_record_figures, False),
+    ("C10", c10_rater_comments, False),
 )
 
 

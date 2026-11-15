@@ -491,3 +491,64 @@ def test_the_catalog_dropping_a_purpose_from_its_record_is_compared(audit, monke
     found = audit.c8_served_purposes()
     assert [f["says"] for f in found] == [["client", "supervision"]]
     assert found[0]["holds"] == ["audit", "client", "supervision"]
+
+
+def test_an_item_the_catalog_settled_is_not_left_open(audit, monkeypatch):
+    """The open list as it actually stood, planted back.
+
+    Both items were closed hours after the record was written, and the sentence
+    that called them open stood for thirteen days. What makes them checkable is
+    that the catalog settles each one in a field: K13's definition records the
+    naming of its reader, and `tensions_policy` exists or it does not.
+    """
+    real = audit.load
+
+    def planted(path: str):
+        value = real(path)
+        if path == audit.RATER_COMMENTS:
+            value["open_items"] = ["K13", "the tension field", "K32"]
+        return value
+
+    monkeypatch.setattr(audit, "load", planted)
+    found = audit.c10_rater_comments()
+    assert [f["says"] for f in found] == ["K13 is open", "the tension field is open"]
+    assert {f["holds"] for f in found} == {"it is decided"}
+    # K32 is open and must not be reported: its test has not been run.
+    assert not any("K32" in f["says"] for f in found)
+
+
+def test_an_item_the_catalog_has_not_settled_stays_open(audit):
+    """The other half. The record as it stands reports nothing."""
+    assert audit.c10_rater_comments() == []
+
+
+def test_a_note_against_a_candidate_the_catalog_lacks_is_found(audit, monkeypatch):
+    """A code renamed in the catalog and not in the notes unjoins the two."""
+    real = audit.load
+
+    def planted(path: str):
+        value = real(path)
+        if path == audit.CATALOG:
+            value["candidates"] = [c for c in value["candidates"] if c["id"] != "K32"]
+        return value
+
+    monkeypatch.setattr(audit, "load", planted)
+    found = audit.c10_rater_comments()
+    assert [f["says"] for f in found] == ["K32"]
+    assert found[0]["holds"] == "absent"
+
+
+def test_the_count_of_his_notes_counts_the_list(audit, monkeypatch):
+    """The C3 shape, on a record that states its own length."""
+    real = audit.load
+
+    def planted(path: str):
+        value = real(path)
+        if path == audit.RATER_COMMENTS:
+            value["counts"] = dict(value["counts"], comments=6)
+        return value
+
+    monkeypatch.setattr(audit, "load", planted)
+    found = audit.c10_rater_comments()
+    assert [f["says"] for f in found] == [6]
+    assert found[0]["holds"] == 7
