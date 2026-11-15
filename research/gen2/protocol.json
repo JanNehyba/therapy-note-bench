@@ -3,6 +3,17 @@
   "version": "2.31.0",
   "status": "protocol_amended_before_pilot_search_partially_executed",
   "recorded_date": "2026-10-14",
+  "aim": {
+    "recorded_on": "2026-11-15",
+    "stated_by": "the investigator, in his own words, when he read the conceptual document and found that it described the procedure and never said what the study is for",
+    "develop": "A second generation of criteria by which the quality of a session note written by a language model can be measured, in English and in Czech.",
+    "establish": "Which models are usable for that in the routine outcome monitoring (ROM) of clinical and counselling conversations.",
+    "small_language": "Whether a small language comes out as English does, or differently.",
+    "which_of_the_three_this_round_answers": "The first. The second is the purpose of the line of work and not a question of this round: `pilot.interpretation` reads 'Feasibility and measurement development, not confirmatory validation or model ranking', and `reporting.overall_quality_score` is false, so no round of this design produces the ordering the second would need. The third is approached and not settled: the Czech branch is a machine translation of the same two conversations, which licenses a statement about a difference between languages on one content and nothing about Czech in general.",
+    "why_no_hypotheses": "`design` is instrument development. A hypothesis needs an instrument whose measurements are known to mean something, and `registration.confirmatory_preregistration` requires the confirmatory study to register its own.",
+    "how_rom_is_read_here": "The investigator wrote ROM. It is recorded here as routine outcome monitoring, which is the assistant's reading of the abbreviation and not his words. No file in this repository used the term before today. If he meant something else, this field is what has to change, and the conceptual document with it.",
+    "what_held_this_before_today": "Nothing. A reader of the record could tell what the review asked, what the pilot may conclude and what the panel decides, and could not tell what the work is for. The conceptual document said it first and nothing in the repository stood behind it; that is the defect this field closes, and it is the same shape as a figure typed into prose that no artefact recomputes."
+  },
   "design": "Instrument development informed by a systematic scoping review, expert proposals and empirical observations",
   "prior_exposure": "The investigator and coding assistant have seen existing instruments, prior Gen-2 drafts and a colleague's QA suggestion. This is not a claim of hypothesis-free discovery or blinded authorship.",
   "conduct_framework": "JBI scoping review guidance, full-text verification pending",
@@ -987,6 +998,21 @@
       "why": "His question was where the three points were, because the four of them decide them together; they were in no document a person can be sent, because D41 had taken them out of the one that goes to the panel. On the cost: the relevance rating is unaffected, and what is affected is the duplicate question for the two criteria whose whole point is that nothing grouped with them.",
       "what_it_does_not_change": "D41, which stands: the grouping's stability figures and the correction of the nine-group version stay out of the document. What goes back in are the three open questions with the figures that make them decidable, not this project's analysis of the grouping as a whole.",
       "how_it_was_found": "The investigator asked where the three points were and said the panel would decide them with him. The assistant had written them into a separate document, which he refused as a third artefact nobody had asked for."
+    },
+    {
+      "id": "D43",
+      "date": "2026-11-15",
+      "origin": "investigator",
+      "decision": "The protocol states the study's aim in three parts -- develop the second generation of criteria, establish which models serve routine outcome monitoring of clinical and counselling conversations, and find out whether a small language behaves as English does -- and says which of the three this round answers. The conceptual document opens with that aim and is bulleted throughout, because its reader is a co-author deciding whether the design makes sense, not a reader of our process.",
+      "replaces": "A document that ran from the procedure to the limits without saying what any of it was for, and spent its length on how the criteria were chosen and what was discussed with which rater.",
+      "affects": [
+        "aim",
+        "the conceptual document, which is not in this repository"
+      ],
+      "why": "His words: the overall aim of the study, the goal, any hypotheses, where it is heading, how it will be analysed and how it will be evaluated were all missing, and the space went on process. An aim stated only in a document outside this repository is a claim with nothing behind it.",
+      "what_it_does_not_change": "`pilot.interpretation`, which still refuses model ranking, and `reporting.overall_quality_score`, still false. Naming 'which models' as the aim of the line of work is not a licence for this round to answer it, and the document says so in the same place it states the aim.",
+      "what_it_corrected_beside_it": "Nothing in the end, and the attempt belongs in the record. The document said twelve criteria have a measurement rule. The assistant called that wrong on 2026-11-15 and published sixteen in its place, having counted the catalog's state `proposed`, which means an entry of the pilot proposal awaiting human selection and not a rule anyone could apply. `catalog/operational.json` is what holds the figure, and `state.py` already derived it: 12 have a rule this round, 7 have one written for a later round, 3 have one with a proxy that was not adopted and 23 have none, which is the 45 on the sheet. The twelve was right. The document now prints all four counts from that file, and the lesson is the narrower one: a figure that no artefact recomputes is unverified rather than wrong, and it is settled by finding the file that holds it, not by recomputing it from a field that looks close.",
+      "how_it_was_found": "The investigator read the rewritten document and said so, in those words."
     }
   ],
   "content_validity": {

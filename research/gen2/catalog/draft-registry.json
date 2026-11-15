@@ -4015,7 +4015,7 @@
       "deterministic_checks": []
     }
   ],
-  "protocol_revision": "eaa22ece039ab0083eb4a585efa9b397cce32650b85e348a9389fe780b10500b",
+  "protocol_revision": "944b49dfede5a83dbd19ab67807c20355338ff3755d8cfb7f46cd63d29016a11",
   "version": "registry-v2",
   "literature_freeze": null,
   "methods": [
