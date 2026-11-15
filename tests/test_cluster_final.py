@@ -233,3 +233,53 @@ def test_the_numbers_are_derived_and_the_record_holds_none(final, czech):
         assert figure not in record, f"{figure} is typed into the record instead of derived"
     assert len(final["runs_used"]) == 9
     assert final["criteria"] == 45
+
+
+def test_the_three_the_grouping_leaves_to_the_authors_are_derived_and_undecided(final, czech):
+    """The agenda the document used to carry, bound to the artefacts behind it.
+
+    It lived in a document for the authors until D41 stripped that document for
+    the panel, and a question with no artefact is a question that gets lost or
+    silently answered. Which three are on the list is a judgement; every figure
+    beside them is derived, so this test fails rather than letting one drift.
+    """
+    import importlib.util
+    import sys
+
+    spec = importlib.util.spec_from_file_location("gen2_cluster_final", GEN2 / "cluster_final.py")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules.setdefault("gen2_cluster_final", module)
+    spec.loader.exec_module(module)
+
+    block = final["what_the_authors_have_to_decide"]
+    assert tuple(block["criteria"]) == module.FOR_THE_AUTHORS
+    assert "not taken place" in block["status"]
+    assert "None of the three is decided" in block["status"]
+
+    # The two unplaceable ones repeat no figure: each is read from the block
+    # that derives the distances, so the two cannot disagree.
+    outside = final["the_eight_that_stand_outside"]["criteria"]
+    for code in ("K08", "K23"):
+        row = block["criteria"][code]
+        source = outside[code]
+        assert row["placed_by_model_runs"] == source["model_runs_that_placed_it"]
+        assert row["of_model_runs"] == source["model_runs"]
+        assert row["closest_share"] == source["closest"]["share"]
+        assert row["closest_share_rests_on_runs"] == source["closest"]["runs_behind_each_pair"]
+        # The point of the entry: the share rests on fewer runs than the pool has.
+        assert max(row["closest_share_rests_on_runs"]) < row["of_model_runs"]
+
+    # K34's question is that two tracked records put it in different places.
+    k34 = block["criteria"]["K34"]
+    shipped = czech["groupings"][czech["groupings_pragmatic"]["grouping"]]
+    group_of = {code: name for name, members in shipped.items() for code in members}
+    assert k34["block_on_the_sheet"] == czech["panel_sheet"]["blocks"]["of"]["K34"]
+    assert k34["group_in_the_measured_grouping"] == group_of["K34"]
+    assert k34["block_on_the_sheet"] == "obsah"
+    assert k34["group_in_the_measured_grouping"] != "obsah"
+
+    catalog = json.loads((GEN2 / "catalog" / "catalog.json").read_text(encoding="utf-8"))
+    entry = next(c for c in catalog["candidates"] if c["id"] == "K34")
+    assert k34["mode_the_catalog_states"] == entry["mode"]
+    assert k34["inputs_the_catalog_states"] == entry["inputs"]
+    assert "not yet defined" in k34["mode_the_catalog_states"]

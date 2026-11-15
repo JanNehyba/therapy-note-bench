@@ -62,6 +62,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 RUNS = HERE / "clustering" / "pragmatic-runs.json"
 CZECH = HERE / "catalog" / "czech.json"
+CATALOG = HERE / "catalog" / "catalog.json"
 OUT = HERE / "clustering" / "final.json"
 
 #: The ninth clustering, by a Claude agent, kept beside the eight model runs
@@ -129,8 +130,7 @@ def cut(table: dict, pool: list[str], k: int) -> list[set[str]]:
 
     size = len(pool)
     matrix = [
-        [0.0 if i == j else 1 - table[(pool[i], pool[j])] for j in range(size)]
-        for i in range(size)
+        [0.0 if i == j else 1 - table[(pool[i], pool[j])] for j in range(size)] for i in range(size)
     ]
     labels = fcluster(linkage(squareform(matrix), method="average"), k, criterion="maxclust")
     out: dict[int, set[str]] = {}
@@ -304,6 +304,49 @@ def verdict(mean: float) -> str:
     return "not to be trusted"
 
 
+#: The three the grouping cannot settle. Which three are on the list is a
+#: judgement and is declared here rather than computed; every figure beside them
+#: is derived, so a drift in the runs or the catalog changes a number instead of
+#: leaving a sentence nobody re-read. They stood in a document written for the
+#: authors until 2026-11-15, when D41 took this project's judgements of
+#: individual criteria out of it before it went to the panel -- and then the
+#: questions had nowhere left to be read.
+FOR_THE_AUTHORS = ("K08", "K23", "K34")
+
+
+def agenda(standalone: dict, czech: dict, shipped: dict) -> dict:
+    """What each of the three rests on, read from the artefacts that hold it."""
+    catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
+    k34 = next(c for c in catalog["candidates"] if c["id"] == "K34")
+    block_of = czech["panel_sheet"]["blocks"]["of"]
+    group_of = {code: name for name, members in shipped.items() for code in members}
+
+    out: dict[str, dict] = {}
+    for code in ("K08", "K23"):
+        row = standalone[code]
+        out[code] = {
+            "question": (
+                "whether it belongs in a group at all, or is rated outside one and said to be"
+            ),
+            "placed_by_model_runs": row["model_runs_that_placed_it"],
+            "of_model_runs": row["model_runs"],
+            "runs_answering_that_no_property_settles_it": row[
+                "model_runs_answering_no_property_settles_it"
+            ],
+            "the_claude_agent": row["the_claude_agent"],
+            "closest_share": row["closest"]["share"],
+            "closest_share_rests_on_runs": row["closest"]["runs_behind_each_pair"],
+        }
+    out["K34"] = {
+        "question": "which block it belongs in, and which of the two procedures measures it",
+        "block_on_the_sheet": block_of["K34"],
+        "group_in_the_measured_grouping": group_of["K34"],
+        "mode_the_catalog_states": k34["mode"],
+        "inputs_the_catalog_states": k34["inputs"],
+    }
+    return out
+
+
 def main() -> int:
     cc = _consensus()
     rs = runs()
@@ -372,9 +415,7 @@ def main() -> int:
     # two of them no longer reproduce. Derived here so the record can be checked.
     found = cc.co_clustering(rs)
     model_runs = [r for r in json.loads(RUNS.read_text(encoding="utf-8"))["runs"] if r.get("of")]
-    agent_of = (
-        json.loads(AGENT.read_text(encoding="utf-8"))["of"] if AGENT.is_file() else {}
-    )
+    agent_of = json.loads(AGENT.read_text(encoding="utf-8"))["of"] if AGENT.is_file() else {}
     # The split the counterfactual rests on, checked against the record rather
     # than taken on trust: every code has to be in the record, and the four the
     # audit removed have to be the ones whose reason says so.
@@ -398,7 +439,9 @@ def main() -> int:
             "the_claude_agent": (
                 "two groups at once"
                 if isinstance(answered, list)
-                else "no group" if not answered or str(answered).lower() == "none" else answered
+                else "no group"
+                if not answered or str(answered).lower() == "none"
+                else answered
             ),
             "closest": ranked[0],
             "second_closest": ranked[1],
@@ -506,6 +549,22 @@ def main() -> int:
                 "beside the runs behind each share: K08's closest group rests on one run, which "
                 "is a bad reason to move a criterion in either direction."
             ),
+        },
+        "what_the_authors_have_to_decide": {
+            "why_this_is_here": (
+                "Three things the grouping cannot settle. They stood in a document written "
+                "for the authors until 2026-11-15, when D41 took this project's judgements "
+                "of individual criteria out of it before it went to the panel; the questions "
+                "survived the removal and had nowhere left to be read. Which three are on "
+                "the list is a judgement. Every figure beside them is derived here."
+            ),
+            "status": (
+                "None of the three is decided. The meeting the first rater proposed in his "
+                "notes of 2026-11-02 had not taken place as of 2026-11-15, which the "
+                "investigator stated after a record in this repository had said the opposite "
+                "for a day: the assistant took a remark of his for a fact and wrote it down."
+            ),
+            "criteria": agenda(standalone, czech, shipped),
         },
         "the_measurement_this_file_was_corrected_for": (
             "Until 2026-11-08 the shipped grouping was compared against a cut of all "

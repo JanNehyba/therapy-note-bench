@@ -660,6 +660,43 @@
   },
   "what_that_counterfactual_is_for": "It is the evidence for leaving the four outside rather than forcing them in, and it is a counterfactual: nobody proposes moving them. Each joins the group it sits closest to and every group that gains one is measured again. Read it beside the runs behind each share: K08's closest group rests on one run, which is a bad reason to move a criterion in either direction."
  },
+ "what_the_authors_have_to_decide": {
+  "why_this_is_here": "Three things the grouping cannot settle. They stood in a document written for the authors until 2026-11-15, when D41 took this project's judgements of individual criteria out of it before it went to the panel; the questions survived the removal and had nowhere left to be read. Which three are on the list is a judgement. Every figure beside them is derived here.",
+  "status": "None of the three is decided. The meeting the first rater proposed in his notes of 2026-11-02 had not taken place as of 2026-11-15, which the investigator stated after a record in this repository had said the opposite for a day: the assistant took a remark of his for a fact and wrote it down.",
+  "criteria": {
+   "K08": {
+    "question": "whether it belongs in a group at all, or is rated outside one and said to be",
+    "placed_by_model_runs": 1,
+    "of_model_runs": 8,
+    "runs_answering_that_no_property_settles_it": 7,
+    "the_claude_agent": "two groups at once",
+    "closest_share": 0.8,
+    "closest_share_rests_on_runs": [
+     1,
+     1
+    ]
+   },
+   "K23": {
+    "question": "whether it belongs in a group at all, or is rated outside one and said to be",
+    "placed_by_model_runs": 4,
+    "of_model_runs": 8,
+    "runs_answering_that_no_property_settles_it": 4,
+    "the_claude_agent": "no group",
+    "closest_share": 0.28,
+    "closest_share_rests_on_runs": [
+     3,
+     4
+    ]
+   },
+   "K34": {
+    "question": "which block it belongs in, and which of the two procedures measures it",
+    "block_on_the_sheet": "obsah",
+    "group_in_the_measured_grouping": "Jazyková správnost a odbornost",
+    "mode_the_catalog_states": "ordinal per note, or categorical per term; not yet defined",
+    "inputs_the_catalog_states": "note, transcript"
+   }
+  }
+ },
  "the_measurement_this_file_was_corrected_for": "Until 2026-11-08 the shipped grouping was compared against a cut of all 45 criteria, and came out at mean 0.60 with nothing above the threshold and three groups not to be trusted. Those figures were wrong, and a claim was built on them: that the repair which separated K37 and K38 from K01, K36 from K05 and K28, and K29 from K11 had cost stability, because the nesting was the strongest signal in the pool. The nesting is real and the catalog does record it -- both definitions open `Distinct from K01` -- and taking it out was right. What is withdrawn is the price. Measured where the two can be compared, the repair neither cost stability nor bought any. The weakest group -- K13, K41, K43 -- scored 0.35 against a ceiling of 0.30, which is how the mismatch was found.",
  "what_follows_from_it": "5 of the 8 groups clear the threshold `fpc::clusterboot` calls stable when the question is changed from which criteria to which models were asked, and the rest do not. That is enough to report the grouping with its figures and not enough to call it a structure of the instrument: the column in the sheet is an ordering for reading, which is what the investigator decided a cluster means, and the panel's own duplicate answers -- which the protocol designates as the criterion and which do not exist yet -- remain the only evidence that could make it more than that."
 }
