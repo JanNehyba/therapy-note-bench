@@ -254,7 +254,7 @@ they are a private track outside the paper and the pilot, and the planner refuse
 them by name. The first round carries every measurement the review supported; the
 executable count is recorded at freeze, never capped, and what the human budget
 cannot cover is reported as not measured. The 120 unique decisions and 30 repeats are
-a budget of annotation units taken from the reviewed protocol; two psychologists
+a budget of annotation units taken from the reviewed protocol; two Czech experts
 additionally rate the human sample in a crossover over languages with an overlap
 block and blinded repeats, as a feasibility anchor rather than validation.
 Assignment of annotation units still requires reviewed banks and segmentations.

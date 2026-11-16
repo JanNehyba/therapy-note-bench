@@ -215,7 +215,7 @@ budget of annotation units bounded by time, not a count of notes. This is not th
 preparation exceeds it, amend and reduce the sample; report the actual coverage
 rather than marking unreviewed units complete.
 
-The human anchor is two Czech psychologists (decision D2). Each rates one language
+The human anchor is two Czech experts in the field (decision D2). Each rates one language
 of each conversation in a crossover, so every conversation is rated in both
 languages and no rater sees a conversation twice; an overlap block rated by both in
 the same language is the only source of between-rater agreement, and blinded

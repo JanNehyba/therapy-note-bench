@@ -88,7 +88,7 @@
         "status": "to be recruited; not yet named (D2)"
       }
     ],
-    "raters": "two Czech psychologists for the human anchor (D2); neither screens",
+    "raters": "two Czech experts in the field for the human anchor (D2); neither screens",
     "clinical_panel": "not planned (D2)",
     "ai_role": "assist retrieval, extraction and discrepancy detection; never impersonate a human decision",
     "independent_second_screening": "planned: a second human screener will be recruited; until that person records decisions on the exact sheets, screening is single-reviewer with AI assistance and is reported as such",
@@ -212,7 +212,7 @@
     "human_decisions_basis": "A budget of annotation units (item, claim and QA decisions) bounded by the investigator's 8-12 hours, not a count of notes; fewer notes leave more units per note, and unit assignment is frozen after reviewed banks exist. Narrowing to two purposes on 2026-09-16 halved the generated notes and the human sample; the unit budget is unchanged, so the units per note rose again (decision D8). Dropping audit on 2026-10-22 halved both again, to eight notes and four rated by a human, because the therapeutic note that replaces it has no profile to generate from; the unit budget is unchanged a second time and the sixteen return with that profile (decision D27). Until then the units per note are higher than any round this design was sized for, which is a reason to write the profile and not a result.",
     "human_anchor": {
       "raters": 2,
-      "rater_profile": "Czech psychologists; neither is the instrument author",
+      "rater_profile": "Czech experts in the field; neither is the instrument author. Until 2026-11-16 this said 'Czech psychologists', which the investigator corrected as untrue when the conceptual document repeated it.",
       "design": [
         "crossover over languages: each rater receives one language of each conversation, so every conversation is rated in both languages and no rater sees a conversation twice",
         "overlap block: a subset of notes rated by both raters in the same language; the only source of between-rater agreement, which the crossover alone does not measure",
