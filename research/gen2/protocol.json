@@ -294,6 +294,21 @@
       "reason": "one client; no consent or ethics documentation",
       "decision": "D1"
     },
+    "real_czech_branch": {
+      "status": "in the design (D49); not run, and runs on no source until that source's consent and ethics documentation exists",
+      "sources": [
+        "DeePsy transcripts",
+        "PRINS transcripts, possibly"
+      ],
+      "sessions": "up to about 100, an estimate nobody has checked against a source",
+      "processed_only_on": [
+        "einfra",
+        "local"
+      ],
+      "what_it_answers": "whether what was measured on the translated AnnoMI holds on real Czech sessions; languages are not compared on it, because its content differs from the English",
+      "not_the_d1_set": "the one-client set of native_czech_track stays permanently private and is not part of this branch",
+      "decision": "D49"
+    },
     "translation_instrument": {
       "direction": "en->cs",
       "status": "recorded on 2026-09-21: glm-5.3 on e-INFRA, chosen by the assistant under D10 from the second back-translation check; see research/gen2/translation/instrument.json",
@@ -1100,6 +1115,21 @@
       "found_when_he_asked": "catalog/prompt-coverage.json shows the assembled continuity instruction stating most of the criteria measured at that purpose, through its priorities and shared rules as much as through its sections, and D29's own entry says no source stands behind the four section names. Of the established structures, SOAP alone has a published task text, TN-Eval's, which generation 1 reproduces verbatim, and a guide for counsellors in a peer-reviewed journal (Cameron and turtle-song 2002, found by citation and not read). The definitions of DAP and BIRP found on 2026-11-16 were published by software vendors, and no survey of how many therapists use which structure was found. TN-Eval's Objective section asks for appearance and speech, which a transcript cannot show. No structure is mandatory in the Czech Republic.",
       "what_it_costs": "D29's reason comes back: the two notes now differ in form as well as in purpose, so a criterion that scores differently between them cannot be put down to the purpose alone, and the paper has to say so wherever it compares them.",
       "what_it_does_not_change": "The progress note's format, D28, and the panel sheet."
+    },
+    {
+      "id": "D49",
+      "date": "2026-11-16",
+      "origin": "investigator",
+      "decision": "Real Czech sessions are a branch of the design: transcripts from DeePsy and possibly PRINS, up to about 100 sessions as an estimate, used to check that what is measured on the translated AnnoMI holds on real Czech sessions. Languages are not compared on them. They are processed only where their consent allows, which is e-INFRA or this machine.",
+      "replaces": "A conceptual document that counted a real-Czech branch while this protocol knew only the one-client set D1 keeps private, so the two said different things about the third aim.",
+      "affects": [
+        "data.real_czech_branch, new",
+        "the conceptual document, whose session and note counts assume the branch",
+        "the load on the investigator's e-INFRA key, because every call on this branch stays there"
+      ],
+      "why": "Asked whether the document or D1 was right, he answered 'souhlasim s cestinou'. The translation carries English content in Czech words, so by itself it cannot say how models handle real Czech sessions, which is what the third aim asks.",
+      "what_it_does_not_change": "D1. The one-client set on this machine stays permanently private, outside the pilot and the paper.",
+      "what_is_not_in_this_repository": "Consent or ethics documentation for the DeePsy or PRINS transcripts. The branch runs on neither source until that documentation exists, and nothing here claims that it does."
     }
   ],
   "content_validity": {
