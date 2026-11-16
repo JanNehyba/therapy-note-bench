@@ -500,9 +500,11 @@ def test_the_rating_tab_is_the_table_and_the_questions_are_on_the_legend(catalog
     # formal criteria from the ones about content. Each block opens with a blank
     # row and its name, so the criteria are no longer one contiguous run.
     blocks = sheet["blocks"]
-    # In the seed's order, not the catalog's: the sheet is shuffled from seed
-    # 20261007 and the blocks only cut that one list in two.
-    asked = [c for c in panel_sheet.order(codes) if c not in set(sheet["withdrawn"])]
+    # Not the catalog's order and, since 2026-11-16, not the seed's either: the
+    # grouped criteria print in the measured `reading_order` and the ungrouped
+    # ones keep the seed's shuffle behind them. The seed still draws that
+    # shuffle, which is why it is still what this list starts from.
+    asked = panel_sheet.asked(czech, codes)
     names = printed_names(czech, codes)
     which = by_name(czech)
     rows_of_criteria = [row for row in table if row and row[0] in names]
@@ -850,6 +852,77 @@ def test_the_order_is_the_recorded_seed_and_does_not_move(codes):
     assert panel_sheet.order(codes) != sorted(codes)
     assert sorted(panel_sheet.order(codes)) == sorted(codes)
     assert panel_sheet.order(codes, seed=1) != panel_sheet.order(codes)
+
+
+def test_the_rows_print_the_measured_grouping_and_the_ungrouped_stand_last(czech, codes):
+    """The sheet's row order is the clustering artefact's, not a second one.
+
+    The investigator read the sheet on 2026-11-16 and refused the shuffle: the
+    criteria of one group were scattered down the tab while a column beside
+    each of them named that group. What he asked for is the groups together,
+    the closest criteria side by side, and the ones in no group at the end.
+
+    The order could have been written out by hand here, and then the sheet and
+    the measurement behind it would have been two things that happened to
+    agree. So this derives the sequence from `clustering/final.json` -- the
+    groups by cohesion, each group's own `reading_order`, the eight the record
+    leaves outside kept in the seed's shuffle -- and the sheet has to match it.
+    Re-run `cluster_final.py` and this test says whether the sheet still shows
+    what was measured.
+    """
+    final = json.loads(
+        (REPO / "research" / "gen2" / "clustering" / "final.json").read_text(encoding="utf-8")
+    )
+    within = {row["group"]: row["reading_order"] for row in final["shipped"]["groups"]}
+    by_cohesion = [
+        row["group"] for row in sorted(final["shipped"]["groups"], key=lambda r: -r["cohesion"])
+    ]
+    assert final["reading_order"]["groups"] == by_cohesion, "the groups are ordered by cohesion"
+
+    withdrawn = set(czech["panel_sheet"].get("withdrawn", {}))
+    grouped = [c for g in by_cohesion for c in within[g] if c not in withdrawn]
+    outside = set(czech["groupings_pragmatic"]["outside"]) - withdrawn
+    tail = [c for c in panel_sheet.order(codes) if c in outside]
+    blocks = czech["panel_sheet"]["blocks"]
+    expected = [c for b in blocks["order"] for c in grouped + tail if blocks["of"][c] == b]
+    assert panel_sheet.asked(czech, codes) == expected
+
+    # Inside a block a group is one unbroken run, which is the whole point of
+    # the sort, and the ungrouped ones never sit between two groups.
+    for block in blocks["order"]:
+        seen = [c for c in expected if blocks["of"][c] == block]
+        where = [next((g for g, m in within.items() if c in m), None) for c in seen]
+        runs = [g for i, g in enumerate(where) if i == 0 or g != where[i - 1]]
+        assert len(runs) == len(set(runs)), f"a group is split in {block}: {runs}"
+        assert None not in runs[:-1], f"ungrouped criteria sit inside the groups of {block}"
+
+
+def test_a_group_is_one_light_colour_and_no_two_groups_share_it(czech):
+    """The colour is the other half of what the sort is for.
+
+    A CSV carries no colour, so the fills are written into the workbooks by
+    hand from `shading`, and the one thing that cannot go wrong quietly is two
+    groups in the same colour: the sheet would then show a boundary where there
+    is none and hide one where there is. The fills are keyed by position in the
+    same `reading_order` the rows are sorted by, so they cannot drift from it.
+    """
+    found = panel_sheet.shading(czech)
+    groups = czech["groupings"][czech["groupings_pragmatic"]["grouping"]]
+    seen = {}
+    for name, members in groups.items():
+        colours = {found[code] for code in members}
+        assert len(colours) == 1, f"{name} is not one colour"
+        colour = colours.pop()
+        assert colour != panel_sheet.OUTSIDE_SHADING, f"{name} wears the ungrouped grey"
+        assert colour not in seen, f"{name} and {seen.get(colour)} share {colour}"
+        seen[colour] = name
+    for code in czech["groupings_pragmatic"]["outside"]:
+        assert found[code] == panel_sheet.OUTSIDE_SHADING, code
+    # Light, because a rater reads black text on these for hours. The darkest
+    # channel of any fill stays well above half.
+    for colour in (*panel_sheet.GROUP_SHADING, panel_sheet.OUTSIDE_SHADING):
+        channels = [int(colour[i : i + 2], 16) for i in (1, 3, 5)]
+        assert min(channels) >= 200, colour
 
 
 def test_both_tabs_print_one_order(czech, codes, catalog):

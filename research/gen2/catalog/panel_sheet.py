@@ -12,17 +12,28 @@ what that cost.
 The sheet was first built on 2026-10-07 by a script in a temp directory, which
 left three CSV files nobody could regenerate. The order depends on a seed and
 the panel's answers depend on the order, so a sheet that cannot be rebuilt is a
-sheet whose results cannot be checked. It is generated from `catalog.json` and
-`czech.json` and carries no wording of its own; the Czech lives in the data, as
-it does for every other script here, so this file stays public-safe.
+sheet whose results cannot be checked. It is generated from `catalog.json`,
+`czech.json` and -- for the order the rows print in, since 2026-11-16 --
+`clustering/final.json`, and carries no wording of its own; the Czech lives in
+the data, as it does for every other script here, so this file stays
+public-safe. It is also why the fills are a list keyed by position and not by
+group name.
 
 Writes into a gitignored directory: the sheets go to people, and what comes back
 is answers about an instrument, which belong in the record and not in a view.
 
-**Six things are not in this table and a rebuild has to carry them by hand.**
+**Seven things are not in this table and a rebuild has to carry them by hand.**
 Four of them were wrong in a live workbook on 2026-10-23 and two more on
 2026-10-26, and none was a value, so comparing the sheet with this file would
-not have found any of them.
+not have found any of them. The seventh arrived with the sort on 2026-11-16.
+
+* **The group fills.** A CSV carries no colour, and the sort is only half of
+  what the investigator asked for: the rows of one group adjacent *and* in one
+  light colour. `shading` gives the fill per code from the same
+  `reading_order`, so a workbook written with one and not the other would show
+  stripes that cut across the groups. Write them over columns A to D and leave
+  the answer and note columns as they are, because those two are where a rater
+  types and a fill there reads as a cell that is already filled in.
 
 * **Merges.** The old layout merged each question under the table across the
   row. When the list grew from thirty-nine criteria to forty-eight those merges
@@ -95,6 +106,10 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 OUT_DIR = REPO / "local" / "panel"
 
+#: The measured grouping's figures, which since 2026-11-16 also hold the order
+#: the rows print in. Read, never recomputed here: see `reading_order`.
+FINAL = HERE.parent / "clustering" / "final.json"
+
 
 def _catalog_module():
     spec = importlib.util.spec_from_file_location("gen2_catalog", HERE / "catalog.py")
@@ -157,6 +172,21 @@ def order(codes: list[str], seed: int = SEED) -> list[str]:
     return shuffled
 
 
+def reading_order() -> dict:
+    """The measured sequence: groups by cohesion, each group's members chained.
+
+    `cluster_final.py` derives both from the pair table it computes cohesion
+    from, so the sheet's row order is a view of that measurement rather than a
+    second grouping standing beside it. Read here and not recomputed: a sheet
+    that worked out its own order would be the place the two could drift.
+    """
+    final = json.loads(FINAL.read_text(encoding="utf-8"))
+    return {
+        "groups": final["reading_order"]["groups"],
+        "within": {row["group"]: row["reading_order"] for row in final["shipped"]["groups"]},
+    }
+
+
 def asked(czech: dict, codes: list[str]) -> list[str]:
     """Every code the sheet asks about, in the order both tabs print it.
 
@@ -168,11 +198,27 @@ def asked(czech: dict, codes: list[str]) -> list[str]:
     just read. Neither file could show it: each was consistent with itself,
     and the four workbooks carried the divergence for a day.
 
-    The order is the seed's shuffle cut into the blocks, content first. `rows`
-    prints a heading before each block and `overview` prints this sequence
-    flat, which is what "no grouping and no suggestion" means after the split:
-    the grouping is the rating tab's, and this tab follows it rather than
-    inventing a second one.
+    **The order is the measured grouping since 2026-11-16, and was the seed's
+    shuffle until then.** The investigator read the sheet and refused the
+    shuffle: a column that names each criterion's group while the rows stand
+    scattered does not show him a grouping. So inside each block the grouped
+    criteria come first, in `reading_order` -- the groups by cohesion, each
+    group's members chained from its closest pair -- and the criteria the
+    record leaves outside any group follow, in the seed's shuffle, because
+    nothing measured places them and a sequence for them would be invented.
+
+    The seed does not move: `order` still draws it, it still fixes which
+    ungrouped criterion follows which, and `poradi.json` still records it. What
+    changed is that the grouped ones are re-sorted out of it, which is why
+    `printed` is written beside it rather than derived from it.
+
+    `rows` prints a heading before each block and `overview` prints this
+    sequence flat. The cost of that is in the protocol and in
+    `final.reading_order.what_printing_it_costs`: the tab that asks which two
+    criteria are the same thing now stands a group's members side by side, so
+    the panel's duplicate answers can still disagree with our grouping but are
+    no longer blind to it. The column named it from 2026-11-05, so the sort
+    adds the adjacency and not the disclosure.
     """
     sheet = czech["panel_sheet"]
     blocks = sheet["blocks"]
@@ -181,7 +227,25 @@ def asked(czech: dict, codes: list[str]) -> list[str]:
     missing = [code for code in shuffled if code not in blocks["of"]]
     if missing:
         raise SystemExit(f"no block for {' '.join(missing)}")
-    return [c for b in blocks["order"] for c in shuffled if blocks["of"][c] == b]
+    measured = reading_order()
+    rank = {
+        code: place
+        for place, code in enumerate(c for g in measured["groups"] for c in measured["within"][g])
+    }
+    grouped = sorted((c for c in shuffled if c in rank), key=lambda c: rank[c])
+    tail = [c for c in shuffled if c not in rank]
+    # A criterion reaches the tail only by standing outside every group in the
+    # record. Anything else there is a criterion the grouping lost -- renamed,
+    # added, or dropped from a group -- and it would print at the bottom of its
+    # block looking like a decision somebody made.
+    outside = set(czech["groupings_pragmatic"]["outside"]) - withdrawn
+    if set(tail) != outside:
+        raise SystemExit(
+            "the tail is not what the record leaves outside a group: "
+            f"{' '.join(sorted(set(tail) ^ outside))}"
+        )
+    ordered = grouped + tail
+    return [c for b in blocks["order"] for c in ordered if blocks["of"][c] == b]
 
 
 def legend(czech: dict, codes: list[str]) -> list[list[str]]:
@@ -245,6 +309,48 @@ def clusters(czech: dict) -> dict[str, str]:
     return found
 
 
+#: One light fill per group, in `reading_order`'s sequence, and a grey for the
+#: criteria that stand in no group. Keyed by position and not by name, because
+#: the group names are Czech and the Czech lives in the data: this file stays
+#: readable by anyone the repository is public to. Light on purpose -- the text
+#: in those cells is black and a rater reads it for hours. A ninth group would
+#: raise rather than reuse one of these, because two groups in one colour is
+#: exactly the fault the colour is here to prevent.
+GROUP_SHADING = (
+    "#e3f0fb",
+    "#e6f4ea",
+    "#fff4e5",
+    "#f3e8fd",
+    "#e7f6f5",
+    "#fdf2f8",
+    "#fdf9e3",
+    "#fde8e6",
+)
+OUTSIDE_SHADING = "#f1f3f4"
+
+
+def shading(czech: dict) -> dict[str, str]:
+    """{code: the fill its row gets on the rating tabs}.
+
+    A CSV carries no colour, so this is for whoever writes the workbooks, and
+    it is here rather than in that script so the colour and the order come from
+    one place. Both are read off `reading_order`: a group's rows are adjacent
+    *and* one colour, and if the order ever changed without the colours the
+    sheet would show stripes across group boundaries.
+    """
+    measured = reading_order()
+    if len(measured["groups"]) > len(GROUP_SHADING):
+        raise SystemExit("more groups than fills; add a colour rather than reusing one")
+    found = {
+        code: colour
+        for colour, group in zip(GROUP_SHADING, measured["groups"], strict=False)
+        for code in measured["within"][group]
+    }
+    for code in czech["groupings_pragmatic"]["outside"]:
+        found[code] = OUTSIDE_SHADING
+    return found
+
+
 def rows(czech: dict, codes: list[str], catalog: dict, purpose: str = None) -> list[list[str]]:
     """One rating tab: two rows of heading, then every candidate.
 
@@ -273,13 +379,14 @@ def rows(czech: dict, codes: list[str], catalog: dict, purpose: str = None) -> l
     # the one list in two. `blocks_note` in czech.json records the five places
     # where the cut differs from family F4 and why each of them was decided.
     blocks = sheet["blocks"]
-    # The cluster column, added 2026-11-05. The rows are NOT sorted by it: the
-    # Podobnost tab prints this tab's order, which D34 registered, and that tab
-    # asks which two criteria are the same thing. Sorting here would stand a
-    # group's members side by side there and answer the panel's question with
-    # our own grouping -- and the panel's answer is what this grouping is to be
-    # checked against. Sheets sorts on a column with one click, so a rater who
-    # wants them grouped can have it without us deciding it.
+    # The cluster column, added 2026-11-05. Until 2026-11-16 the rows were NOT
+    # sorted by it, so that the Podobnost tab -- which prints this tab's order,
+    # as D34 registered -- would not stand a group's members side by side while
+    # asking which two criteria are the same thing. The investigator read the
+    # sheet and overruled it: a column of group names beside scattered rows
+    # shows nobody a grouping, and he is the reader this sheet is for. `asked`
+    # sorts, `GROUP_SHADING` colours, and what it costs the duplicate question
+    # is recorded in the protocol instead of being avoided here.
     group = clusters(czech)
     sequence = asked(czech, codes)
     for block in blocks["order"]:
@@ -288,13 +395,13 @@ def rows(czech: dict, codes: list[str], catalog: dict, purpose: str = None) -> l
         for code in [c for c in sequence if blocks["of"][c] == block]:
             entry = czech["candidates"][code]
             # One example, and it is the failing one. A pair of them -- this way,
-        # not that way -- was two cells of reading for every criterion and the
-        # investigator cut it. The failing case is the informative half: a
-        # criterion written as the absence of a fault has a positive example
-        # that reads as an ordinary sentence and says nothing about what is
-        # being asked. The cost is recorded rather than hidden: a column of
-        # nothing but failures makes every property look like a live problem,
-        # which can only push an answer up, and the protocol says so.
+            # not that way -- was two cells of reading for every criterion and the
+            # investigator cut it. The failing case is the informative half: a
+            # criterion written as the absence of a fault has a positive example
+            # that reads as an ordinary sentence and says nothing about what is
+            # being asked. The cost is recorded rather than hidden: a column of
+            # nothing but failures makes every property look like a live problem,
+            # which can only push an answer up, and the protocol says so.
             example = entry["example"]
             # Second, not first: column A stays the criterion, so the block
             # headings and the tail line up with it as they did, and the group
@@ -436,9 +543,7 @@ def main() -> int:
                     {"block": b, "codes": [c for c in sequence if blocks["of"][c] == b]}
                     for b in blocks["order"]
                 ],
-                "names": [
-                    {"code": c, "name": czech["candidates"][c]["name"]} for c in sequence
-                ],
+                "names": [{"code": c, "name": czech["candidates"][c]["name"]} for c in sequence],
                 "built_on": BUILT_ON,
             },
             ensure_ascii=False,
