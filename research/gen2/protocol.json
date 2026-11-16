@@ -1032,6 +1032,21 @@
       "what_it_does_not_change": "The seed. `order` still draws the shuffle, the shuffle still fixes which ungrouped criterion follows which, and `poradi.json` records it beside the printed sequence, which is why the two are written separately. Nor the two blocks, nor what the sheet shows about a criterion, nor the retention rule, nor what a named duplicate does to the pool: a pair two raters name is published as a candidate against the catalog's own overlap record and nothing is merged in this round.",
       "why_it_could_be_done_now": "No rating answer exists in any of the four workbooks. Four notes stood in the first rater's progress-note tab and travelled with their criteria. After the first answer a sort would have to carry answers with rows, and the registration has to be out before that answer anyway.",
       "what_two_rows_now_show": "K34 and K19 sit alone in the content block wearing their group's colour, because a block is decided by what a rater needs in front of them and a group by what the runs put together. For K34 that is the question already on the meeting's agenda, and the sheet now shows it instead of describing it."
+    },
+    {
+      "id": "D45",
+      "date": "2026-11-16",
+      "origin": "investigator",
+      "decision": "The criteria are settled before a measurement rule is written for them. A criterion the panel may drop gets no rule, and the question 'how is this measured' is asked of the set that survives the panel. Until then the round can measure the 12 criteria of 45 that already have a usable rule, and every number it produces says so.",
+      "replaces": "An assistant's reading that a criterion on the sheet without a measurement rule is a gap to be filled now, which it put to him as an open question about one criterion.",
+      "affects": [
+        "catalog/operational.json, whose unwritten rules are not a backlog for this round",
+        "the pilot, which reports on the criteria that have a rule and names the rest",
+        "the conceptual document, which states the consequence in the open questions"
+      ],
+      "why": "His words: 'teprve az si ujasnime jaka kriteria, tak vymyslime postupy mereni jako jak to kriterium se meri'. Writing a rule for a criterion the panel throws out is work spent on an instrument nobody will use, and a rule written while the criterion is still in question tends to settle the question by itself.",
+      "what_it_costs": "The round before the panel answers measures 12 criteria and not 45, so it cannot report the instrument as a whole. That has to be said wherever one of its numbers appears, because a reader who has seen the 45-criterion sheet will otherwise read a 12-criterion result as the sheet's result.",
+      "what_it_does_not_change": "The three criteria whose rule is written for a later round and the three that have a proxy nobody adopted keep their entries and their reasons. This is about when a rule is written, not about withdrawing one."
     }
   ],
   "content_validity": {

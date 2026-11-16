@@ -60,7 +60,7 @@
     "revision": "93a2140f2b91565c396a3181bcf0e2b948eeeaa114b2fc087cc2638961e35e54"
    },
    "embedding_digest": "8bc7c247894e97bf184f5421c909c5416d07e709f6de35b107f2f2f9b75970c4",
-   "registry_revision": "591bc72a38647071432e84dd676cbca71a8f4348bb3ae63ed1d0ddc592a95563",
+   "registry_revision": "0fd9d539853703c54eb35fe20f274a366ec1251fe6e2ed73efc5142c12a05207",
    "method": "average",
    "distance": "cosine",
    "seed": 20260911,
@@ -1368,7 +1368,7 @@
     "revision": "e3cbccecfc11c6cf15211fd86bc13c6b9650d98b0bb25a6d7365f4513068858c"
    },
    "embedding_digest": "3a5a8fda4c40309885955b663fd78d10d1465da4e24b322eb7b2e5a18a25fd4f",
-   "registry_revision": "591bc72a38647071432e84dd676cbca71a8f4348bb3ae63ed1d0ddc592a95563",
+   "registry_revision": "0fd9d539853703c54eb35fe20f274a366ec1251fe6e2ed73efc5142c12a05207",
    "method": "average",
    "distance": "cosine",
    "seed": 20260911,
