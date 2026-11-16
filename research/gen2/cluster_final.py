@@ -383,9 +383,19 @@ def agenda(standalone: dict, czech: dict, shipped: dict) -> dict:
     for code in ("K08", "K23"):
         row = standalone[code]
         out[code] = {
+            # Half of this was settled by D46, which left the four nothing placed
+            # outside the groups. What the meeting still has is the other half:
+            # whether a criterion nothing places is an item in the list at all,
+            # or a layer that weights the others and is reported as one. For K08
+            # the record already calls it cross-cutting on three grounds, and
+            # `operational.json` already counts risk as its own layer, which is
+            # a rule that no decision has yet matched.
             "question": (
-                "whether it belongs in a group at all, or is rated outside one and said to be"
+                "not where it sits -- D46 left it outside the groups -- but whether a "
+                "criterion nothing places is an item in the list or a layer that weights "
+                "the others, and is reported as one"
             ),
+            "what_d46_settled": "that it is rated outside a group and the sheet says so",
             "placed_by_model_runs": row["model_runs_that_placed_it"],
             "of_model_runs": row["model_runs"],
             "runs_answering_that_no_property_settles_it": row[
@@ -626,10 +636,15 @@ def main() -> int:
                 "the list is a judgement. Every figure beside them is derived here."
             ),
             "status": (
-                "None of the three is decided. The meeting the first rater proposed in his "
-                "notes of 2026-11-02 had not taken place as of 2026-11-15, which the "
-                "investigator stated after a record in this repository had said the opposite "
-                "for a day: the assistant took a remark of his for a fact and wrote it down."
+                "None of the three is decided, and on 2026-11-16 one half of two of them "
+                "was: D46 left K08 and K23 outside the groups and the sheet says so, which "
+                "is where they sit and not what they are. What stays open for all three is "
+                "what this file cannot settle -- for K08 and K23 whether a criterion nothing "
+                "places is an item or a layer, for K34 its block and its procedure. The "
+                "meeting the first rater proposed in his notes of 2026-11-02 had not taken "
+                "place as of 2026-11-16, which the investigator stated after a record in "
+                "this repository had said the opposite for a day: the assistant took a "
+                "remark of his for a fact and wrote it down."
             ),
             "criteria": agenda(standalone, czech, shipped),
         },

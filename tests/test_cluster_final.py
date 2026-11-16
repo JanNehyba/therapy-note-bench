@@ -312,6 +312,16 @@ def test_the_three_the_grouping_leaves_to_the_authors_are_derived_and_undecided(
     assert tuple(block["criteria"]) == module.FOR_THE_AUTHORS
     assert "not taken place" in block["status"]
     assert "None of the three is decided" in block["status"]
+    # And what D46 did settle, because the sentence above is a substring that
+    # stayed true while the thing it describes changed underneath it: the
+    # investigator left K08 and K23 outside the groups on 2026-11-16, so the
+    # status has to say which half of their question that answered.
+    assert "D46" in block["status"]
+    for code in ("K08", "K23"):
+        assert "rated outside a group" in block["criteria"][code]["what_d46_settled"]
+        assert "not where it sits" in block["criteria"][code]["question"]
+    assert "block" in block["criteria"]["K34"]["question"]
+    assert "what_d46_settled" not in block["criteria"]["K34"]
 
     # The two unplaceable ones repeat no figure: each is read from the block
     # that derives the distances, so the two cannot disagree.

@@ -665,10 +665,11 @@
  },
  "what_the_authors_have_to_decide": {
   "why_this_is_here": "Three things the grouping cannot settle. They stood in a document written for the authors until 2026-11-15, when D41 took this project's judgements of individual criteria out of it before it went to the panel; the questions survived the removal and had nowhere left to be read. Which three are on the list is a judgement. Every figure beside them is derived here.",
-  "status": "None of the three is decided. The meeting the first rater proposed in his notes of 2026-11-02 had not taken place as of 2026-11-15, which the investigator stated after a record in this repository had said the opposite for a day: the assistant took a remark of his for a fact and wrote it down.",
+  "status": "None of the three is decided, and on 2026-11-16 one half of two of them was: D46 left K08 and K23 outside the groups and the sheet says so, which is where they sit and not what they are. What stays open for all three is what this file cannot settle -- for K08 and K23 whether a criterion nothing places is an item or a layer, for K34 its block and its procedure. The meeting the first rater proposed in his notes of 2026-11-02 had not taken place as of 2026-11-16, which the investigator stated after a record in this repository had said the opposite for a day: the assistant took a remark of his for a fact and wrote it down.",
   "criteria": {
    "K08": {
-    "question": "whether it belongs in a group at all, or is rated outside one and said to be",
+    "question": "not where it sits -- D46 left it outside the groups -- but whether a criterion nothing places is an item in the list or a layer that weights the others, and is reported as one",
+    "what_d46_settled": "that it is rated outside a group and the sheet says so",
     "placed_by_model_runs": 1,
     "of_model_runs": 8,
     "runs_answering_that_no_property_settles_it": 7,
@@ -680,7 +681,8 @@
     ]
    },
    "K23": {
-    "question": "whether it belongs in a group at all, or is rated outside one and said to be",
+    "question": "not where it sits -- D46 left it outside the groups -- but whether a criterion nothing places is an item in the list or a layer that weights the others, and is reported as one",
+    "what_d46_settled": "that it is rated outside a group and the sheet says so",
     "placed_by_model_runs": 4,
     "of_model_runs": 8,
     "runs_answering_that_no_property_settles_it": 4,
