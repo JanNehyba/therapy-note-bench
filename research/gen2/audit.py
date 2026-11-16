@@ -775,6 +775,7 @@ WORDS = {
     3: "three",
     4: "four",
     5: "five",
+    6: "six",
     8: "eight",
     9: "nine",
     27: "twenty-seven",
@@ -790,8 +791,19 @@ def _outside(code: str) -> str:
     return load(CZECH)["groupings_pragmatic"]["outside"][code]
 
 
+def _rejoined(code: str) -> str:
+    """The audit's reason for a criterion the investigator put back into a group.
+
+    It moved out of `outside` on 2026-11-16 and the sentences registered below
+    moved with it. The reason is kept because the finding was real; what changed
+    is what follows from it.
+    """
+    criteria = load(CZECH)["groupings_pragmatic"]["rejoined"]["criteria"]
+    return criteria[code]["the_audit_s_reason_for_taking_it_out"]
+
+
 def _standalone() -> dict:
-    return load(FINAL)["the_eight_that_stand_outside"]
+    return load(FINAL)["the_four_that_stand_outside"]
 
 
 def _word(number: int) -> str:
@@ -870,19 +882,19 @@ RECORD_FIGURES = (
     ),
     (
         CZECH,
-        lambda: _outside("K36"),
+        lambda: _rejoined("K36"),
         "grouped with K28 in {n} of runs",
         lambda: _pair_percent("K28-K36"),
     ),
     (
         CZECH,
-        lambda: _outside("K29"),
+        lambda: _rejoined("K29"),
         "grouped with K11 in {n} of runs",
         lambda: _pair_percent("K11-K29"),
     ),
     (
         CZECH,
-        lambda: _outside("K37"),
+        lambda: _rejoined("K37"),
         "grouped with K01 in every one of the {n} runs",
         lambda: _pair_runs("K01-K37"),
     ),

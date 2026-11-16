@@ -28,7 +28,7 @@
   "caveat": "Stability is not validity: an inflexible method can be stable and wrong."
  },
  "compared_against": {
-  "the_shipped_grouping": 37,
+  "the_shipped_grouping": 41,
   "the_nine_group_cut": 45,
   "why": "Each grouping's stability is measured against a cut of the criteria that grouping covers. The shipped one leaves eight criteria out, so a cut over all 45 would put them back into groups the shipped ones exclude and the Jaccard would be charged for the removals rather than for instability. The `ceiling` beside every score is the highest it could reach against the set it was compared with; anything below 1.0 means the wrong set was used."
  },
@@ -44,11 +44,15 @@
      "K06",
      "K09",
      "K18",
+     "K37",
+     "K38",
      "K39"
     ],
     "reading_order": [
      "K01",
      "K18",
+     "K37",
+     "K38",
      "K39",
      "K02",
      "K04",
@@ -56,10 +60,10 @@
      "K09",
      "K06"
     ],
-    "size": 8,
-    "cohesion": 0.7855,
-    "stability_over_runs": 0.914,
-    "stability_over_criteria": 0.987,
+    "size": 10,
+    "cohesion": 0.8035,
+    "stability_over_runs": 0.9072,
+    "stability_over_criteria": 0.9741,
     "ceiling": 1.0,
     "verdict": "stable"
    },
@@ -85,8 +89,8 @@
     ],
     "size": 7,
     "cohesion": 0.7156,
-    "stability_over_runs": 0.7894,
-    "stability_over_criteria": 0.8885,
+    "stability_over_runs": 0.7786,
+    "stability_over_criteria": 0.9191,
     "ceiling": 1.0,
     "verdict": "stable"
    },
@@ -108,8 +112,8 @@
     ],
     "size": 5,
     "cohesion": 0.4908,
-    "stability_over_runs": 0.8411,
-    "stability_over_criteria": 0.8586,
+    "stability_over_runs": 0.8521,
+    "stability_over_criteria": 0.8897,
     "ceiling": 1.0,
     "verdict": "stable"
    },
@@ -131,48 +135,52 @@
     ],
     "size": 5,
     "cohesion": 0.6321,
-    "stability_over_runs": 0.7345,
-    "stability_over_criteria": 0.9198,
+    "stability_over_runs": 0.7581,
+    "stability_over_criteria": 0.9186,
     "ceiling": 1.0,
-    "verdict": "pattern, membership doubtful"
+    "verdict": "stable"
    },
    {
     "group": "Pokrytí sezení",
     "criteria": [
      "K05",
      "K28",
-     "K35"
+     "K35",
+     "K36"
     ],
     "reading_order": [
-     "K05",
+     "K35",
+     "K36",
      "K28",
-     "K35"
+     "K05"
     ],
-    "size": 3,
-    "cohesion": 0.6667,
-    "stability_over_runs": 0.7706,
-    "stability_over_criteria": 0.9865,
+    "size": 4,
+    "cohesion": 0.7083,
+    "stability_over_runs": 0.7433,
+    "stability_over_criteria": 0.982,
     "ceiling": 1.0,
-    "verdict": "stable"
+    "verdict": "pattern, membership doubtful"
    },
    {
     "group": "Úspornost a soudržnost",
     "criteria": [
      "K11",
+     "K29",
      "K31",
      "K33"
     ],
     "reading_order": [
      "K31",
      "K33",
-     "K11"
+     "K11",
+     "K29"
     ],
-    "size": 3,
-    "cohesion": 0.7593,
-    "stability_over_runs": 0.6701,
-    "stability_over_criteria": 0.867,
+    "size": 4,
+    "cohesion": 0.706,
+    "stability_over_runs": 0.7562,
+    "stability_over_criteria": 0.9004,
     "ceiling": 1.0,
-    "verdict": "pattern, membership doubtful"
+    "verdict": "stable"
    },
    {
     "group": "Použitelnost pro další práci",
@@ -188,8 +196,8 @@
     ],
     "size": 3,
     "cohesion": 0.709,
-    "stability_over_runs": 0.884,
-    "stability_over_criteria": 0.9974,
+    "stability_over_runs": 0.8785,
+    "stability_over_criteria": 0.9913,
     "ceiling": 1.0,
     "verdict": "stable"
    },
@@ -207,26 +215,22 @@
     ],
     "size": 3,
     "cohesion": 0.5185,
-    "stability_over_runs": 0.5204,
-    "stability_over_criteria": 0.7347,
+    "stability_over_runs": 0.4997,
+    "stability_over_criteria": 0.7432,
     "ceiling": 1.0,
     "verdict": "not to be trusted"
    }
   ],
-  "mean_cohesion": 0.6597,
-  "mean_stability": 0.7655,
-  "mean_stability_over_criteria": 0.9049,
-  "above_the_stable_threshold": 5,
+  "mean_cohesion": 0.6605,
+  "mean_stability": 0.7717,
+  "mean_stability_over_criteria": 0.9148,
+  "above_the_stable_threshold": 6,
   "worth_no_trust": 1,
   "outside_any_group": [
    "K07",
    "K08",
    "K16",
-   "K23",
-   "K29",
-   "K36",
-   "K37",
-   "K38"
+   "K23"
   ]
  },
  "the_nine_group_cut_it_came_from": {
@@ -372,10 +376,12 @@
       "K06",
       "K09",
       "K18",
+      "K37",
+      "K38",
       "K39"
      ],
-     "size": 8,
-     "stability_over_runs": 0.8973,
+     "size": 10,
+     "stability_over_runs": 0.8765,
      "ceiling": 1.0,
      "verdict": "stable"
     },
@@ -383,10 +389,11 @@
      "criteria": [
       "K05",
       "K28",
-      "K35"
+      "K35",
+      "K36"
      ],
-     "size": 3,
-     "stability_over_runs": 0.6973,
+     "size": 4,
+     "stability_over_runs": 0.6476,
      "ceiling": 1.0,
      "verdict": "pattern, membership doubtful"
     },
@@ -399,7 +406,7 @@
       "K32"
      ],
      "size": 5,
-     "stability_over_runs": 0.8917,
+     "stability_over_runs": 0.8991,
      "ceiling": 1.0,
      "verdict": "stable"
     },
@@ -410,20 +417,21 @@
       "K25"
      ],
      "size": 3,
-     "stability_over_runs": 0.8601,
+     "stability_over_runs": 0.8432,
      "ceiling": 1.0,
      "verdict": "stable"
     },
     {
      "criteria": [
       "K11",
+      "K29",
       "K31",
       "K33"
      ],
-     "size": 3,
-     "stability_over_runs": 0.5785,
+     "size": 4,
+     "stability_over_runs": 0.7195,
      "ceiling": 1.0,
-     "verdict": "not to be trusted"
+     "verdict": "pattern, membership doubtful"
     },
     {
      "criteria": [
@@ -434,7 +442,7 @@
       "K42"
      ],
      "size": 5,
-     "stability_over_runs": 0.6984,
+     "stability_over_runs": 0.7363,
      "ceiling": 1.0,
      "verdict": "pattern, membership doubtful"
     },
@@ -452,18 +460,18 @@
       "K48"
      ],
      "size": 10,
-     "stability_over_runs": 0.787,
+     "stability_over_runs": 0.8073,
      "ceiling": 1.0,
      "verdict": "stable"
     }
    ],
    "why": "The two means above are measured against different sets, so they do not compare. This cuts the nine-group cut down to the same thirty-seven criteria and scores it against the same resamples as the shipped grouping, which is the comparison that is allowed.",
-   "mean_stability": 0.7729,
+   "mean_stability": 0.7899,
    "above_the_stable_threshold": 4
   }
  },
- "the_eight_that_stand_outside": {
-  "why_this_is_here": "The record in czech.groupings_pragmatic.outside gives a reason for each of these and quotes a distance for four. This derives those distances so the prose can be checked against them, and publishes two things the prose left out: how many of the runs placed the criterion at all, and how many runs each share rests on. A share is the runs that grouped a pair over the runs that placed both, so a criterion most clusterings left unplaced has a distance computed from a handful of answers. Reading it beside a distance computed from nine is the error this project calls treating an absence as a measurement, and the record did it. The counts are split by run for the same reason: the record quoted them out of nine when they are counts out of the eight model runs, and the ninth answer -- the Claude agent's -- is sometimes a different kind of answer, two groups at once rather than one or none. A run that gave a criterion two groups is left out of that criterion's shares, because the method takes one group per criterion per run.",
+ "the_four_that_stand_outside": {
+  "why_this_is_here": "The record in czech.groupings_pragmatic.outside gives a reason for each of these and quotes a distance for them. This derives those distances so the prose can be checked against them, and publishes two things the prose left out: how many of the runs placed the criterion at all, and how many runs each share rests on. A share is the runs that grouped a pair over the runs that placed both, so a criterion most clusterings left unplaced has a distance computed from a handful of answers. Reading it beside a distance computed from nine is the error this project calls treating an absence as a measurement, and the record did it. The counts are split by run for the same reason: the record quoted them out of nine when they are counts out of the eight model runs, and the ninth answer -- the Claude agent's -- is sometimes a different kind of answer, two groups at once rather than one or none. A run that gave a criterion two groups is left out of that criterion's shares, because the method takes one group per criterion per run.",
   "criteria": {
    "K07": {
     "model_runs_that_placed_it": 8,
@@ -471,18 +479,18 @@
     "model_runs_answering_no_property_settles_it": 0,
     "the_claude_agent": "two groups at once",
     "closest": {
-     "group": "Pokrytí sezení",
-     "share": 0.32,
-     "runs_behind_each_pair": [
-      7,
-      8
-     ]
-    },
-    "second_closest": {
      "group": "Použitelnost pro další práci",
      "share": 0.28,
      "runs_behind_each_pair": [
       6,
+      8
+     ]
+    },
+    "second_closest": {
+     "group": "Pokrytí sezení",
+     "share": 0.27,
+     "runs_behind_each_pair": [
+      7,
       8
      ]
     }
@@ -516,7 +524,7 @@
     "the_claude_agent": "Required elements and whole artefact",
     "closest": {
      "group": "Opora v přepisu",
-     "share": 0.26,
+     "share": 0.24,
      "runs_behind_each_pair": [
       3,
       7
@@ -524,7 +532,7 @@
     },
     "second_closest": {
      "group": "Pokrytí sezení",
-     "share": 0.19,
+     "share": 0.18,
      "runs_behind_each_pair": [
       7,
       7
@@ -552,94 +560,6 @@
       4
      ]
     }
-   },
-   "K29": {
-    "model_runs_that_placed_it": 7,
-    "model_runs": 8,
-    "model_runs_answering_no_property_settles_it": 1,
-    "the_claude_agent": "Economy of the text",
-    "closest": {
-     "group": "Úspornost a soudržnost",
-     "share": 0.65,
-     "runs_behind_each_pair": [
-      3,
-      8
-     ]
-    },
-    "second_closest": {
-     "group": "Pokrytí sezení",
-     "share": 0.17,
-     "runs_behind_each_pair": [
-      7,
-      8
-     ]
-    }
-   },
-   "K36": {
-    "model_runs_that_placed_it": 7,
-    "model_runs": 8,
-    "model_runs_answering_no_property_settles_it": 1,
-    "the_claude_agent": "Process and lived particulars",
-    "closest": {
-     "group": "Pokrytí sezení",
-     "share": 0.75,
-     "runs_behind_each_pair": [
-      8,
-      8
-     ]
-    },
-    "second_closest": {
-     "group": "Opora v přepisu",
-     "share": 0.29,
-     "runs_behind_each_pair": [
-      3,
-      8
-     ]
-    }
-   },
-   "K37": {
-    "model_runs_that_placed_it": 8,
-    "model_runs": 8,
-    "model_runs_answering_no_property_settles_it": 0,
-    "the_claude_agent": "Source fidelity",
-    "closest": {
-     "group": "Opora v přepisu",
-     "share": 0.82,
-     "runs_behind_each_pair": [
-      4,
-      9
-     ]
-    },
-    "second_closest": {
-     "group": "Čitelnost a plynulost",
-     "share": 0.15,
-     "runs_behind_each_pair": [
-      9,
-      9
-     ]
-    }
-   },
-   "K38": {
-    "model_runs_that_placed_it": 8,
-    "model_runs": 8,
-    "model_runs_answering_no_property_settles_it": 0,
-    "the_claude_agent": "Source fidelity",
-    "closest": {
-     "group": "Opora v přepisu",
-     "share": 0.82,
-     "runs_behind_each_pair": [
-      4,
-      9
-     ]
-    },
-    "second_closest": {
-     "group": "Čitelnost a plynulost",
-     "share": 0.15,
-     "runs_behind_each_pair": [
-      9,
-      9
-     ]
-    }
    }
   },
   "nothing_placed_these": [
@@ -648,12 +568,48 @@
    "K16",
    "K23"
   ],
-  "the_audit_took_these_out_of_a_group": [
-   "K29",
-   "K36",
-   "K37",
-   "K38"
-  ],
+  "these_went_back_into_a_group_on_2026_11_16": {
+   "K29": {
+    "rejoined": "Úspornost a soudržnost",
+    "share": 0.65,
+    "runs_behind_each_pair": [
+     3,
+     8
+    ],
+    "cohesion_without_it": 0.7593,
+    "cohesion_with_it": 0.706
+   },
+   "K36": {
+    "rejoined": "Pokrytí sezení",
+    "share": 0.75,
+    "runs_behind_each_pair": [
+     8,
+     8
+    ],
+    "cohesion_without_it": 0.6667,
+    "cohesion_with_it": 0.7083
+   },
+   "K37": {
+    "rejoined": "Opora v přepisu",
+    "share": 0.84,
+    "runs_behind_each_pair": [
+     4,
+     9
+    ],
+    "cohesion_without_it": 0.7938,
+    "cohesion_with_it": 0.8035
+   },
+   "K38": {
+    "rejoined": "Opora v přepisu",
+    "share": 0.84,
+    "runs_behind_each_pair": [
+     4,
+     9
+    ],
+    "cohesion_without_it": 0.7938,
+    "cohesion_with_it": 0.8035
+   }
+  },
   "the_pairs_the_audit_acted_on": {
    "K01-K37": {
     "runs_that_grouped_them": 9,
@@ -686,8 +642,8 @@
     "would_gain": [
      "K16"
     ],
-    "cohesion_now": 0.7855,
-    "cohesion_after": 0.6684
+    "cohesion_now": 0.8035,
+    "cohesion_after": 0.7003
    },
    "Bezpečí a ohleduplnost": {
     "would_gain": [
@@ -696,19 +652,13 @@
     "cohesion_now": 0.4908,
     "cohesion_after": 0.5939
    },
-   "Pokrytí sezení": {
-    "would_gain": [
-     "K07"
-    ],
-    "cohesion_now": 0.6667,
-    "cohesion_after": 0.4911
-   },
    "Použitelnost pro další práci": {
     "would_gain": [
+     "K07",
      "K23"
     ],
     "cohesion_now": 0.709,
-    "cohesion_after": 0.4934
+    "cohesion_after": 0.3794
    }
   },
   "what_that_counterfactual_is_for": "It is the evidence for leaving the four outside rather than forcing them in, and it is a counterfactual: nobody proposes moving them. Each joins the group it sits closest to and every group that gains one is measured again. Read it beside the runs behind each share: K08's closest group rests on one run, which is a bad reason to move a criterion in either direction."
@@ -754,19 +704,19 @@
   "what_this_is": "The sequence the panel sheet prints, derived here so that the sheet's row order is a view of this measurement and not a second grouping beside it. The investigator asked for it on 2026-11-16: the groups together, the closest criteria side by side, the ungrouped ones last.",
   "groups": [
    "Opora v přepisu",
-   "Úspornost a soudržnost",
    "Jazyková správnost a odbornost",
    "Použitelnost pro další práci",
    "Pokrytí sezení",
+   "Úspornost a soudržnost",
    "Forma a splnění zadání",
    "Čitelnost a plynulost",
    "Bezpečí a ohleduplnost"
   ],
   "groups_ordered_by": "cohesion, highest first -- the mean pair share inside the group, which is the one figure here that says how much a group is one thing",
   "within_a_group_ordered_by": "a greedy chain from the group's closest pair, on the same pair table; `reading_order` beside each group holds the result",
-  "what_it_does_not_order": "The 8 criteria in no group. Nothing measured places them -- that is why they stand outside -- so the sheet keeps them in the seed's shuffled order at the end of their block and this file claims no sequence for them.",
+  "what_it_does_not_order": "The 4 criteria in no group. Nothing measured places them -- that is why they stand outside -- so the sheet keeps them in the seed's shuffled order at the end of their block and this file claims no sequence for them.",
   "what_printing_it_costs": "The sheet's order is also the order of the tab that asks the panel which two criteria are the same thing, so from 2026-11-16 that tab stands a group's members side by side. The duplicate answers can still disagree with the grouping, but they are no longer blind to it. The sheet has named each criterion's group in a column since 2026-11-05, so what the sort adds is adjacency rather than the disclosure, and the protocol records the trade rather than this file alone."
  },
  "the_measurement_this_file_was_corrected_for": "Until 2026-11-08 the shipped grouping was compared against a cut of all 45 criteria, and came out at mean 0.60 with nothing above the threshold and three groups not to be trusted. Those figures were wrong, and a claim was built on them: that the repair which separated K37 and K38 from K01, K36 from K05 and K28, and K29 from K11 had cost stability, because the nesting was the strongest signal in the pool. The nesting is real and the catalog does record it -- both definitions open `Distinct from K01` -- and taking it out was right. What is withdrawn is the price. Measured where the two can be compared, the repair neither cost stability nor bought any. The weakest group -- K13, K41, K43 -- scored 0.35 against a ceiling of 0.30, which is how the mismatch was found.",
- "what_follows_from_it": "5 of the 8 groups clear the threshold `fpc::clusterboot` calls stable when the question is changed from which criteria to which models were asked, and the rest do not. That is enough to report the grouping with its figures and not enough to call it a structure of the instrument: the column in the sheet is an ordering for reading, which is what the investigator decided a cluster means, and the panel's own duplicate answers -- which the protocol designates as the criterion and which do not exist yet -- remain the only evidence that could make it more than that."
+ "what_follows_from_it": "6 of the 8 groups clear the threshold `fpc::clusterboot` calls stable when the question is changed from which criteria to which models were asked, and the rest do not. That is enough to report the grouping with its figures and not enough to call it a structure of the instrument: the column in the sheet is an ordering for reading, which is what the investigator decided a cluster means, and the panel's own duplicate answers -- which the protocol designates as the criterion and which do not exist yet -- remain the only evidence that could make it more than that."
 }

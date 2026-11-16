@@ -258,14 +258,45 @@ def nearest(found: dict, code: str, groups: dict) -> list[dict]:
     return rows
 
 
-#: The four criteria that stand outside because **nothing placed them**, as
-#: against the four the audit took out of groups they had been put in. The split
-#: is written here and checked against the record rather than read out of the
-#: record's prose: a reason gets reworded, and a set inferred from wording then
-#: changes without anybody deciding it. That mistake has been made in this
-#: directory before, which is why the other classifier in it is a table too.
+#: The four criteria that stand outside because **nothing placed them**. Written
+#: here and checked against the record rather than read out of the record's
+#: prose: a reason gets reworded, and a set inferred from wording then changes
+#: without anybody deciding it. That mistake has been made in this directory
+#: before, which is why the other classifier in it is a table too.
 NOT_PLACED = ("K07", "K08", "K16", "K23")
-TAKEN_OUT_BY_THE_AUDIT = ("K29", "K36", "K37", "K38")
+
+#: The four the audit had taken out of groups, which the investigator put back
+#: on 2026-11-16 with both counterfactuals measured in front of him. They are
+#: inside groups now, so they are not in `outside` any more; the audit's reason
+#: for each one is kept in `czech.groupings_pragmatic.rejoined`, because the
+#: finding was real and what changed is what follows from it.
+REJOINED = ("K29", "K36", "K37", "K38")
+
+
+def went_back(table: dict, shipped: dict, found: dict, record: dict) -> dict:
+    """What the four the audit had removed cost the groups that took them back.
+
+    The evidence for the investigator's decision of 2026-11-16, derived so the
+    record's prose can be checked against it: how close each one sits to the
+    group it rejoined, how many runs that share rests on, and what the group's
+    cohesion was without it and is with it. Two of the three receiving groups
+    come out tighter, which is the measure that does not reward nesting, and the
+    third comes out looser -- both are published rather than the mean alone.
+    """
+    out = {}
+    for code in REJOINED:
+        group = record["rejoined"]["criteria"][code]["rejoined"]
+        members = shipped[group]
+        without = sorted(set(members) - {code})
+        row = next(r for r in nearest(found, code, {group: without}) if r["group"] == group)
+        out[code] = {
+            "rejoined": group,
+            "share": row["share"],
+            "runs_behind_each_pair": row["runs_behind_each_pair"],
+            "cohesion_without_it": cohesion(table, without),
+            "cohesion_with_it": cohesion(table, members),
+        }
+    return out
 
 
 def rehoming(table: dict, shipped: dict, found: dict) -> dict:
@@ -280,7 +311,7 @@ def rehoming(table: dict, shipped: dict, found: dict) -> dict:
 
     It is a counterfactual and not a proposal. A share that rests on one run
     (K08's) is a bad reason to move a criterion either way, and the number of
-    runs behind each figure is published beside it in `the_eight_that_stand_outside`.
+    runs behind each figure is published beside it in `the_four_that_stand_outside`.
     """
     joined = {name: sorted(members) for name, members in shipped.items()}
     for code in NOT_PLACED:
@@ -447,15 +478,18 @@ def main() -> int:
     found = cc.co_clustering(rs)
     model_runs = [r for r in json.loads(RUNS.read_text(encoding="utf-8"))["runs"] if r.get("of")]
     agent_of = json.loads(AGENT.read_text(encoding="utf-8"))["of"] if AGENT.is_file() else {}
-    # The split the counterfactual rests on, checked against the record rather
-    # than taken on trust: every code has to be in the record, and the four the
-    # audit removed have to be the ones whose reason says so.
-    assert set(NOT_PLACED) | set(TAKEN_OUT_BY_THE_AUDIT) == set(record["outside"])
-    for code in TAKEN_OUT_BY_THE_AUDIT:
-        reason = record["outside"][code]
-        assert reason.startswith(("Taken out by the audit", "The same, verbatim")), code
+    # Checked against the record rather than taken on trust: the four outside
+    # are the four nothing placed, and the four that went back are in groups
+    # with the audit's own reason kept beside each one.
+    assert set(NOT_PLACED) == set(record["outside"]), sorted(record["outside"])
     for code in NOT_PLACED:
         assert not record["outside"][code].startswith("Taken out by the audit"), code
+    rejoined = record["rejoined"]["criteria"]
+    assert set(REJOINED) == set(rejoined), sorted(rejoined)
+    for code in REJOINED:
+        reason = rejoined[code]["the_audit_s_reason_for_taking_it_out"]
+        assert reason.startswith(("Taken out by the audit", "The same, verbatim")), code
+        assert code in shipped[rejoined[code]["rejoined"]], code
 
     standalone = {}
     for code in sorted(record["outside"]):
@@ -551,10 +585,10 @@ def main() -> int:
                 ),
             },
         },
-        "the_eight_that_stand_outside": {
+        "the_four_that_stand_outside": {
             "why_this_is_here": (
                 "The record in czech.groupings_pragmatic.outside gives a reason for each of "
-                "these and quotes a distance for four. This derives those distances so the "
+                "these and quotes a distance for them. This derives those distances so the "
                 "prose can be checked against them, and publishes two things the prose left "
                 "out: how many of the runs placed the criterion at all, and how many runs each "
                 "share rests on. A share is the runs that grouped a pair over the runs that "
@@ -570,7 +604,9 @@ def main() -> int:
             ),
             "criteria": standalone,
             "nothing_placed_these": list(NOT_PLACED),
-            "the_audit_took_these_out_of_a_group": list(TAKEN_OUT_BY_THE_AUDIT),
+            "these_went_back_into_a_group_on_2026_11_16": went_back(
+                table, shipped, found, record
+            ),
             "the_pairs_the_audit_acted_on": pairs(found),
             "what_rehoming_the_unplaceable_four_would_cost": rehoming(table, shipped, found),
             "what_that_counterfactual_is_for": (

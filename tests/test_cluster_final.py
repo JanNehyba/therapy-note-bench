@@ -7,7 +7,7 @@ threshold, and that each group was compared against a set it could actually
 score 1.0 against.
 
 That guard exists because the figures were wrong once. The shipped grouping
-leaves eight criteria out and was compared against a cut of all forty-five, so
+leaves four criteria out and was compared against a cut of all forty-five, so
 Jaccard charged it for the removals: the weakest group, K13 with K41 and K43,
 scored 0.35 against a ceiling of 0.30. A ceiling below 1.0 now means the
 comparison set is wrong,
@@ -100,7 +100,7 @@ def test_the_reading_order_is_the_pair_table_and_not_a_reading_of_the_names(fina
     )
 
 
-def test_five_of_the_eight_groups_clear_the_stability_threshold(final):
+def test_six_of_the_eight_groups_clear_the_stability_threshold(final):
     """Enough to publish the grouping with its figures, not enough to call it a structure.
 
     Hennig's method resamples and compares each group with the nearest group of
@@ -111,18 +111,19 @@ def test_five_of_the_eight_groups_clear_the_stability_threshold(final):
 
     If these counts change the sentences built on them have to be rewritten, in
     `clustering/final.json`, in `czech.groupings_pragmatic` and in the Czech
-    document for the co-authors -- all three say five of eight.
+    document for the co-authors. It was five of eight until 2026-11-16, when the four
+    the audit had taken out of groups went back and the count became six.
     """
     assert final["bootstrap"]["unit"] == "the runs"
     assert final["thresholds"]["stable"] == 0.75
     rows = final["shipped"]["groups"]
-    assert final["shipped"]["above_the_stable_threshold"] == 5
-    assert sum(1 for row in rows if row["verdict"] == "stable") == 5
+    assert final["shipped"]["above_the_stable_threshold"] == 6
+    assert sum(1 for row in rows if row["verdict"] == "stable") == 6
     assert final["shipped"]["worth_no_trust"] == 1
     assert sum(1 for row in rows if row["verdict"] == "not to be trusted") == 1
     assert "Stability is not validity" in final["thresholds"]["caveat"]
     assert "ordering for reading" in final["what_follows_from_it"]
-    assert "5 of the 8 groups clear" in final["what_follows_from_it"]
+    assert "6 of the 8 groups clear" in final["what_follows_from_it"]
 
 
 def test_the_uncertainty_is_in_the_models_and_not_in_the_pool(final):
@@ -159,7 +160,7 @@ def test_the_grouping_s_own_note_quotes_no_figure_the_artefact_lacks(final, czec
     figure that exists in no artefact at all, which is what both of those were.
     """
     note = czech["groupings_pragmatic"]["note"]
-    standalone = final["the_eight_that_stand_outside"]
+    standalone = final["the_four_that_stand_outside"]
     allowed = set()
     for row in standalone["criteria"].values():
         for side in ("closest", "second_closest"):
@@ -167,6 +168,13 @@ def test_the_grouping_s_own_note_quotes_no_figure_the_artefact_lacks(final, czec
     for row in standalone["what_rehoming_the_unplaceable_four_would_cost"].values():
         allowed.add(f"{row['cohesion_now']:.2f}")
         allowed.add(f"{row['cohesion_after']:.2f}")
+    # And the four that went back into a group on 2026-11-16: the note quotes
+    # the spread of their shares as the reason they went, so that spread has to
+    # be derived too. It was not, and this test said so.
+    for row in standalone["these_went_back_into_a_group_on_2026_11_16"].values():
+        allowed.add(f"{row['share']:.2f}")
+        allowed.add(f"{row['cohesion_without_it']:.2f}")
+        allowed.add(f"{row['cohesion_with_it']:.2f}")
     for row in final["shipped"]["groups"]:
         for key in ("cohesion", "stability_over_runs", "stability_over_criteria", "ceiling"):
             allowed.add(f"{row[key]:.2f}")
@@ -233,7 +241,7 @@ def test_every_figure_the_record_quotes_is_one_the_artefact_derives(final, czech
     artefact derives for that same criterion.
     """
     outside = czech["groupings_pragmatic"]["outside"]
-    derived = final["the_eight_that_stand_outside"]["criteria"]
+    derived = final["the_four_that_stand_outside"]["criteria"]
     assert set(derived) == set(outside)
     for code, reason in outside.items():
         figures = {match.group(0) for match in re.finditer(r"\d\.\d\d", reason)}
@@ -253,7 +261,7 @@ def test_a_distance_that_rests_on_few_runs_says_so(final, czech):
     0.80 to the safety group rests on that one run. The record now says so, and
     the artefact publishes the denominator next to every share.
     """
-    derived = final["the_eight_that_stand_outside"]["criteria"]
+    derived = final["the_four_that_stand_outside"]["criteria"]
     for code, row in derived.items():
         low, high = row["closest"]["runs_behind_each_pair"]
         assert 0 <= low <= high <= 9, code
@@ -307,7 +315,7 @@ def test_the_three_the_grouping_leaves_to_the_authors_are_derived_and_undecided(
 
     # The two unplaceable ones repeat no figure: each is read from the block
     # that derives the distances, so the two cannot disagree.
-    outside = final["the_eight_that_stand_outside"]["criteria"]
+    outside = final["the_four_that_stand_outside"]["criteria"]
     for code in ("K08", "K23"):
         row = block["criteria"][code]
         source = outside[code]

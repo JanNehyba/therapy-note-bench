@@ -185,11 +185,15 @@ def test_a_registered_figure_is_checked_against_the_artefact(audit, monkeypatch)
     real = audit.load
     # The group's name comes from the artefact for the same reason the registry
     # reads it there: it is Czech, and this file may not carry Czech text.
+    # The planted figures have to be wrong ones, and the pair this test used
+    # until 2026-11-16 -- 0.24 to 0.28 beside 0.71 to 0.38 -- became the truth
+    # when the regrouping moved what the groups hold. A test that plants the
+    # right answer asserts nothing, so these are figures no artefact derives.
     planted = (
-        "Nine independent clusterings. Five of the eight hold when the question is changed, "
-        "and their closest group is at 0.24 to 0.28. `"
+        "Nine independent clusterings. Six of the eight hold when the question is changed, "
+        "and their closest group is at 0.11 to 0.19. `"
         + audit._gaining_group("K23")
-        + "` would fall from 0.71 to 0.38."
+        + "` would fall from 0.90 to 0.95."
     )
 
     def fake(path):
@@ -203,9 +207,9 @@ def test_a_registered_figure_is_checked_against_the_artefact(audit, monkeypatch)
 
     monkeypatch.setattr(audit, "load", fake)
     found = {f["holds"]: f["says"] for f in audit.c9_record_figures()}
-    assert found.pop(audit._closest_range()) == "0.24 to 0.28"
+    assert found.pop(audit._closest_range()) == "0.11 to 0.19"
     rehomed = audit._rehomed(audit._gaining_group("K23"))
-    assert found.pop(rehomed) == "0.71 to 0.38"
+    assert found.pop(rehomed) == "0.90 to 0.95"
     assert not found, f"nothing else should have moved: {found}"
 
 
@@ -235,9 +239,15 @@ def test_a_pair_share_is_checked_as_the_percentage_the_record_writes(audit, monk
         if path == audit.CZECH:
             whole = dict(real(path))
             grouping = dict(whole["groupings_pragmatic"])
-            outside = dict(grouping["outside"])
-            outside["K36"] = outside["K36"].replace("in 75% of runs", "in 70% of runs")
-            grouping["outside"] = outside
+            # K36's reason moved into `rejoined` on 2026-11-16, when the
+            # investigator put the four the audit had removed back into their
+            # groups. The registered sentence moved with it.
+            rejoined = dict(grouping["rejoined"])
+            criteria = {code: dict(row) for code, row in rejoined["criteria"].items()}
+            key = "the_audit_s_reason_for_taking_it_out"
+            criteria["K36"][key] = criteria["K36"][key].replace("in 75% of runs", "in 70% of runs")
+            rejoined["criteria"] = criteria
+            grouping["rejoined"] = rejoined
             whole["groupings_pragmatic"] = grouping
             return whole
         return real(path)

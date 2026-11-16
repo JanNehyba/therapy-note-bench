@@ -1413,4 +1413,9 @@ def test_the_cluster_column_is_accounted_for_and_not_on_the_duplicates_tab(catal
     assert about[0] == record["legend_line"], (
         "the sentence on the legend is not the one the record says explains the column"
     )
-    assert len(record["why_the_rows_are_not_sorted_by_it"].split()) >= 30
+    # Sorted by it since 2026-11-16, and the field that said why they were not
+    # is kept as what the sort replaced: a reversed decision whose reason is
+    # deleted is a decision nobody can weigh again.
+    assert len(record["why_the_rows_are_sorted_by_it"].split()) >= 30
+    assert len(record["what_the_sort_replaced"].split()) >= 30
+    assert "D44" in record["why_the_rows_are_sorted_by_it"]
