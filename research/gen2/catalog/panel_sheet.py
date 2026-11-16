@@ -334,17 +334,23 @@ def shading(czech: dict) -> dict[str, str]:
 
     A CSV carries no colour, so this is for whoever writes the workbooks, and
     it is here rather than in that script so the colour and the order come from
-    one place. Both are read off `reading_order`: a group's rows are adjacent
-    *and* one colour, and if the order ever changed without the colours the
-    sheet would show stripes across group boundaries.
+    one place: a workbook written with the sort and not the fills would show
+    stripes cutting across the groups.
+
+    **Keyed by the group's place in the record, not by its cohesion.** The first
+    version keyed the fills to `reading_order`, which is the cohesion ranking,
+    and on 2026-11-16 four criteria moved between groups: the ranking shifted,
+    and six of the eight groups would have changed colour with it although
+    nobody decided that. A fill that moves when a figure moves is a fill nobody
+    can learn. The record's own order moves only when somebody edits the record.
     """
-    measured = reading_order()
-    if len(measured["groups"]) > len(GROUP_SHADING):
+    groups = czech["groupings"][czech["groupings_pragmatic"]["grouping"]]
+    if len(groups) > len(GROUP_SHADING):
         raise SystemExit("more groups than fills; add a colour rather than reusing one")
     found = {
         code: colour
-        for colour, group in zip(GROUP_SHADING, measured["groups"], strict=False)
-        for code in measured["within"][group]
+        for colour, members in zip(GROUP_SHADING, groups.values(), strict=False)
+        for code in members
     }
     for code in czech["groupings_pragmatic"]["outside"]:
         found[code] = OUTSIDE_SHADING
