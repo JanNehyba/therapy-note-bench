@@ -255,7 +255,7 @@
       "noise_floor": "the judge's own disagreement on blind_repeats of the same items, which is what a difference between the two styles has to exceed to be a difference at all",
       "rule": "decision_ledger D18 rule_declared_in_advance",
       "record_kind": "study_condition",
-      "costs": "judge calls only, of the order of 4 notes times the active items times 2 judge families; no generation call and nothing on e-INFRA",
+      "costs": "judge calls only, of the order of 4 notes times the active items times 2 judge families, and no generation call. Until 2026-11-16 this said nothing went on e-INFRA; since D50 every judge is an e-INFRA model, so these calls go there too.",
       "not_implemented": "pipeline.score asks its items as a tuple and has no per-item mode. The condition is declared here before the run, as the protocol's own rule requires, and the code change belongs with the run."
     },
     "guards_before_measurement": {
@@ -1130,6 +1130,20 @@
       "why": "Asked whether the document or D1 was right, he answered 'souhlasim s cestinou'. The translation carries English content in Czech words, so by itself it cannot say how models handle real Czech sessions, which is what the third aim asks.",
       "what_it_does_not_change": "D1. The one-client set on this machine stays permanently private, outside the pilot and the paper.",
       "what_is_not_in_this_repository": "Consent or ethics documentation for the DeePsy or PRINS transcripts. The branch runs on neither source until that documentation exists, and nothing here claims that it does."
+    },
+    {
+      "id": "D50",
+      "date": "2026-11-16",
+      "origin": "investigator",
+      "decision": "Every judge of generation 2 is a model served by e-INFRA, on every branch alike: the English AnnoMI, its Czech translation and the real Czech sessions. The two are chosen by their agreement with the two therapists who rated TN-Eval's notes, the way generation 1 chose its judges, and the model that translated the transcripts may not be one of them.",
+      "replaces": "The conceptual document's proposal to judge the public AnnoMI and its translation outside e-INFRA, as generation 1 did, and only the real Czech sessions inside it.",
+      "affects": [
+        "pilot.judge_question_granularity.costs, which said the comparison puts nothing on e-INFRA",
+        "the conceptual document, sections on the judges and on how many judgements there are"
+      ],
+      "why": "His words: 'pokud vime, tak bych to sjednotil v dokumentu, ze to budou vsechno modely e-infra ... sice je to jen u internich dat, ale dava smysl to mit stejne'. The real Czech branch (D49) exists to check that what holds on the translation holds on real sessions, and that comparison is only readable if the same judges scored both.",
+      "what_it_costs": "Generation 1 checked only Google and OpenAI models against the therapists (docs/judges.json); no e-INFRA model has ever been checked as a judge, so that check comes before anything else and its result may undo this entry. Every judge is also a model under test, so its preference for its own family has to be measured on every table rather than now and then. And all judging lands on the investigator's e-INFRA key, which is why the batched style pipeline.score already uses, one call per note, matters here; judge_question_granularity compares it with one call per item before it is relied on.",
+      "what_it_does_not_change": "Generation 1's tables and judges, and the pilot's two judge families."
     }
   ],
   "content_validity": {
