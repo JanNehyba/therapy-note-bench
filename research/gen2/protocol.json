@@ -1146,13 +1146,28 @@
       },
       "read_our_analysis_before_answering": {
         "recorded_on": "2026-11-15",
+        "amended_on": "2026-11-16",
         "raters": 4,
         "of_how_many_criteria": 45,
         "criteria": {
           "K08": "one of the eight model runs placed it, seven answered that no property settles it, and the ninth run gave it two groups at once; its closest share of 0.80 rests on that single run",
           "K23": "four of the eight model runs placed it; its closest share of 0.28 rests on three of the four runs that placed both members of the pair"
         },
-        "what_they_read": "The section `Tri veci k rozhodnuti` of the conceptual document the investigator sends the panel. For these two criteria it states how few of the nine clusterings placed them at all and how few runs their closest distance rests on.",
+        "what_they_read": "Two things now, and they are not the same thing. Until 2026-11-16 it was one: the section `Tri veci k rozhodnuti` of the conceptual document, which for K08 and K23 stated how few of the nine clusterings placed them at all and how few runs their closest distance rests on. The document was rewritten twice on 2026-11-16 and that section is now one bullet among the open questions: it still names the two criteria and says what is open about them, and it states no figure. The figures above are kept because they are what the panel read while the section stood, and an exposure is not undone by taking the sentence down. The second thing is the sheet, which from 2026-11-16 prints for every criterion outside a group the group it sits closest to, in brackets after the word for standing alone.",
+        "the_sheet_names_a_nearest_group": {
+          "since": "2026-11-16",
+          "what_the_cell_says": "The word for standing alone and, in brackets, the group it sits closest to. The template is czech.groupings_pragmatic.outside_label_nearest and the name comes from clustering/final.json the_four_that_stand_outside.criteria[code].closest.group, which is derived from the pair table; neither is written here, because this file carries no Czech.",
+          "criteria": [
+            "K07",
+            "K08",
+            "K16",
+            "K23"
+          ],
+          "why_it_is_here": "The investigator asked for it twice after reading the four that stand outside, and it is recorded here because this field exists to hold what a rater sees before they answer. It widens what was two criteria in a document to four on the sheet, and it is read by every rater rather than by whoever opens the document. It carries no share: the legend says the link is weak, which is the whole of what the cell claims.",
+          "which_answer_it_bears_on": "The duplicate question, for these four. A bracket that names a group is a hint about what groups with what, which is what that question asks; it says nothing about how essential a criterion is, so the relevance answers are untouched.",
+          "how_it_is_reported": "The duplicate answers for these four are published with the note that the sheet named a nearest group beside each of them. For K08 and K23 that note is in addition to the one D42 already requires, not instead of it.",
+          "why_the_name_is_not_quoted_here": "test_only_named_files_contain_czech, which failed when it was. The group names are instrument text in czech.json and a name quoted in a second file is a name that goes stale in one of them."
+        },
         "which_answer_it_bears_on": "The duplicate question, and only it. Relevance is asked of each criterion on its own, and a reader of that section learns nothing about how essential a criterion is; the two paragraphs are about what groups with what, which is what the duplicate question asks. A group is not a duplicate either -- two criteria in one group are not thereby the same thing -- so this is evidence that bears on the answer and not the answer itself.",
         "how_it_is_reported": "For these two criteria only, the duplicate answers are published with the note that they were given after the rater had read our analysis. Nothing is withheld and nothing is merged.",
         "why_not_a_blanket_caveat": "A caveat printed over forty-five rows for two of them tells a reader the whole panel is compromised, which is a larger claim than the record supports. That is the reasoning `wordings_a_rater_shaped` already gives for three other criteria, and the assistant made the larger claim first: on 2026-11-15 it called this the panel's blinding falling, which covers the relevance rating it does not touch. The investigator refused the larger claim.",
