@@ -1047,6 +1047,24 @@
       "why": "His words: 'teprve az si ujasnime jaka kriteria, tak vymyslime postupy mereni jako jak to kriterium se meri'. Writing a rule for a criterion the panel throws out is work spent on an instrument nobody will use, and a rule written while the criterion is still in question tends to settle the question by itself.",
       "what_it_costs": "The round before the panel answers measures 12 criteria and not 45, so it cannot report the instrument as a whole. That has to be said wherever one of its numbers appears, because a reader who has seen the 45-criterion sheet will otherwise read a 12-criterion result as the sheet's result.",
       "what_it_does_not_change": "The three criteria whose rule is written for a later round and the three that have a proxy nobody adopted keep their entries and their reasons. This is about when a rule is written, not about withdrawing one."
+    },
+    {
+      "id": "D46",
+      "date": "2026-11-16",
+      "origin": "investigator",
+      "decision": "The four criteria the audit had taken out of groups go back into them -- K29, K36, K37, K38 -- and the four nothing ever placed stay outside: K07, K08, K16, K23. The grouping covers 41 of 45 criteria in 8 groups, and the sheet's order and fills follow it.",
+      "replaces": "Eight criteria standing alone on the sheet, four of them because nothing placed them and four because the audit of 2026-11-05 found the grouping asserting what the catalog's own definitions deny.",
+      "affects": [
+        "czech.groupings.pragmatic_clusters and czech.groupings_pragmatic, which gains `rejoined`",
+        "clustering/final.json, where every figure is recomputed",
+        "the panel sheet in four workbooks: the order, the fills and the tail",
+        "the conceptual document, which stated eight groups and eight criteria outside"
+      ],
+      "why": "His words: he was not satisfied with eight standing alone and asked what it would look like if everything had to be in a group. Two counterfactuals were measured and put to him before anything changed. Forcing all eight in drops mean cohesion and rests, for three of them, on a share computed from almost nothing. A fresh cut of all forty-five ends with two of its nine groups being an untrustworthy pair and a single criterion, so standing alone does not go away by forcing it. He chose the middle: the ones with evidence go back, the ones without stay out.",
+      "measured_before_the_decision": "The shares behind the four that went back run from 0.65 to 0.84 over many runs, against 0.24 to 0.28 for the three that stay and have more than one run behind them. Cohesion is 0.6605 where it was 0.6597, and that figure is comparable because it does not depend on a cut. Stability is 0.7717 with 6 of 8 groups above the threshold, where it was 0.7655 with five, and those two are not a before and after of one quantity: each is measured against a cut of the criteria its own grouping covers, 41 now and thirty-seven then. Every ceiling is 1.0, which is what says neither figure is being penalised for coverage. Two of the three groups that took a criterion back came out tighter and one came out looser.",
+      "what_it_costs": "The panel is asked which two criteria are the same thing, and four pairs the catalog records as deliberately distinct are now adjacent on the sheet and in one colour: K01 with K37 and with K38, K11 with K29, and K05 and K28 with K36. A rater naming one of those pairs is no longer independent evidence, because we put the pair in front of them. This is the same cost D44 recorded for the sort, sharpened: there the grouping was disclosed, here the pairs the catalog argues about are put side by side.",
+      "what_it_does_not_change": "The audit's four findings, which stand as findings with their reasons kept in `czech.groupings_pragmatic.rejoined`; no definition in the catalog; and what a group means -- an ordering for reading, so a group says two criteria are met together on the sheet and not that they are one criterion. Nothing is merged, the retention rule is untouched, and the panel's duplicate answers are still what could make the grouping more than an ordering.",
+      "why_it_could_be_done_now": "No rating answer exists in any of the four workbooks, so nothing had to be carried. After the first answer a regrouping would move the rows under a rater who had already answered some of them."
     }
   ],
   "content_validity": {
