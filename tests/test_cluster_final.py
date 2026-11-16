@@ -51,6 +51,55 @@ def test_the_figures_describe_the_grouping_that_shipped(final, czech):
     assert final["shipped"]["outside_any_group"] == sorted(record["outside"])
 
 
+def test_the_reading_order_is_the_pair_table_and_not_a_reading_of_the_names(final, czech):
+    """The sheet's row order has to come from the measurement beside it.
+
+    The investigator asked on 2026-11-16 for the closest criteria to stand side
+    by side. A plausible order could have been written out by reading the names
+    -- and it would have been a second grouping printed on top of the measured
+    one, which is the fault this whole file exists to prevent. So the order is
+    a chain over the same pair table `cohesion` averages, and what this pins is
+    that it still is one: each group's order opens with that group's closest
+    pair, and no criterion is added or lost by the sort.
+
+    `criteria` stays sorted beside it, because the join to `czech.json` is by
+    membership and must not depend on how a sheet reads.
+    """
+    import importlib.util  # noqa: PLC0415
+    import sys  # noqa: PLC0415
+    from itertools import combinations  # noqa: PLC0415
+
+    spec = importlib.util.spec_from_file_location("gen2_cluster_final", GEN2 / "cluster_final.py")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules.setdefault("gen2_cluster_final", module)
+    spec.loader.exec_module(module)
+
+    pool = sorted(
+        {code for row in final["shipped"]["groups"] for code in row["criteria"]}
+        | set(final["shipped"]["outside_any_group"])
+    )
+    assert len(pool) == final["criteria"]
+    table = module.shares(module._consensus(), module.runs(), pool)
+    for row in final["shipped"]["groups"]:
+        order = row["reading_order"]
+        assert sorted(order) == row["criteria"], row["group"]
+        assert module.chain(table, row["criteria"]) == order, row["group"]
+        if len(order) > 2:
+            closest = max(combinations(row["criteria"], 2), key=lambda pair: table[pair])
+            assert set(order[:2]) == set(closest), row["group"]
+    # And the groups themselves read in the order of the one figure that says
+    # how much a group is one thing.
+    assert final["reading_order"]["groups"] == [
+        row["group"] for row in sorted(final["shipped"]["groups"], key=lambda r: -r["cohesion"])
+    ]
+    assert "cohesion" in final["reading_order"]["groups_ordered_by"]
+    # The eight outside stand last and this file claims no order for them.
+    assert (
+        str(len(final["shipped"]["outside_any_group"]))
+        in (final["reading_order"]["what_it_does_not_order"])
+    )
+
+
 def test_five_of_the_eight_groups_clear_the_stability_threshold(final):
     """Enough to publish the grouping with its figures, not enough to call it a structure.
 

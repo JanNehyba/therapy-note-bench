@@ -46,6 +46,16 @@
      "K18",
      "K39"
     ],
+    "reading_order": [
+     "K01",
+     "K18",
+     "K39",
+     "K02",
+     "K04",
+     "K03",
+     "K09",
+     "K06"
+    ],
     "size": 8,
     "cohesion": 0.7855,
     "stability_over_runs": 0.914,
@@ -64,6 +74,15 @@
      "K47",
      "K48"
     ],
+    "reading_order": [
+     "K30",
+     "K48",
+     "K46",
+     "K34",
+     "K47",
+     "K44",
+     "K45"
+    ],
     "size": 7,
     "cohesion": 0.7156,
     "stability_over_runs": 0.7894,
@@ -79,6 +98,13 @@
      "K17",
      "K24",
      "K32"
+    ],
+    "reading_order": [
+     "K15",
+     "K17",
+     "K14",
+     "K32",
+     "K24"
     ],
     "size": 5,
     "cohesion": 0.4908,
@@ -96,6 +122,13 @@
      "K40",
      "K42"
     ],
+    "reading_order": [
+     "K19",
+     "K20",
+     "K40",
+     "K42",
+     "K12"
+    ],
     "size": 5,
     "cohesion": 0.6321,
     "stability_over_runs": 0.7345,
@@ -106,6 +139,11 @@
    {
     "group": "Pokrytí sezení",
     "criteria": [
+     "K05",
+     "K28",
+     "K35"
+    ],
+    "reading_order": [
      "K05",
      "K28",
      "K35"
@@ -124,6 +162,11 @@
      "K31",
      "K33"
     ],
+    "reading_order": [
+     "K31",
+     "K33",
+     "K11"
+    ],
     "size": 3,
     "cohesion": 0.7593,
     "stability_over_runs": 0.6701,
@@ -138,6 +181,11 @@
      "K21",
      "K25"
     ],
+    "reading_order": [
+     "K21",
+     "K25",
+     "K10"
+    ],
     "size": 3,
     "cohesion": 0.709,
     "stability_over_runs": 0.884,
@@ -148,6 +196,11 @@
    {
     "group": "Čitelnost a plynulost",
     "criteria": [
+     "K13",
+     "K41",
+     "K43"
+    ],
+    "reading_order": [
      "K13",
      "K41",
      "K43"
@@ -696,6 +749,23 @@
     "inputs_the_catalog_states": "note, transcript"
    }
   }
+ },
+ "reading_order": {
+  "what_this_is": "The sequence the panel sheet prints, derived here so that the sheet's row order is a view of this measurement and not a second grouping beside it. The investigator asked for it on 2026-11-16: the groups together, the closest criteria side by side, the ungrouped ones last.",
+  "groups": [
+   "Opora v přepisu",
+   "Úspornost a soudržnost",
+   "Jazyková správnost a odbornost",
+   "Použitelnost pro další práci",
+   "Pokrytí sezení",
+   "Forma a splnění zadání",
+   "Čitelnost a plynulost",
+   "Bezpečí a ohleduplnost"
+  ],
+  "groups_ordered_by": "cohesion, highest first -- the mean pair share inside the group, which is the one figure here that says how much a group is one thing",
+  "within_a_group_ordered_by": "a greedy chain from the group's closest pair, on the same pair table; `reading_order` beside each group holds the result",
+  "what_it_does_not_order": "The 8 criteria in no group. Nothing measured places them -- that is why they stand outside -- so the sheet keeps them in the seed's shuffled order at the end of their block and this file claims no sequence for them.",
+  "what_printing_it_costs": "The sheet's order is also the order of the tab that asks the panel which two criteria are the same thing, so from 2026-11-16 that tab stands a group's members side by side. The duplicate answers can still disagree with the grouping, but they are no longer blind to it. The sheet has named each criterion's group in a column since 2026-11-05, so what the sort adds is adjacency rather than the disclosure, and the protocol records the trade rather than this file alone."
  },
  "the_measurement_this_file_was_corrected_for": "Until 2026-11-08 the shipped grouping was compared against a cut of all 45 criteria, and came out at mean 0.60 with nothing above the threshold and three groups not to be trusted. Those figures were wrong, and a claim was built on them: that the repair which separated K37 and K38 from K01, K36 from K05 and K28, and K29 from K11 had cost stability, because the nesting was the strongest signal in the pool. The nesting is real and the catalog does record it -- both definitions open `Distinct from K01` -- and taking it out was right. What is withdrawn is the price. Measured where the two can be compared, the repair neither cost stability nor bought any. The weakest group -- K13, K41, K43 -- scored 0.35 against a ceiling of 0.30, which is how the mismatch was found.",
  "what_follows_from_it": "5 of the 8 groups clear the threshold `fpc::clusterboot` calls stable when the question is changed from which criteria to which models were asked, and the rest do not. That is enough to report the grouping with its figures and not enough to call it a structure of the instrument: the column in the sheet is an ordering for reading, which is what the investigator decided a cluster means, and the panel's own duplicate answers -- which the protocol designates as the criterion and which do not exist yet -- remain the only evidence that could make it more than that."

@@ -124,6 +124,33 @@ def cohesion(table: dict, members: list[str]) -> float | None:
     return round(sum(pairs) / len(pairs), 4) if pairs else None
 
 
+def chain(table: dict, members: list[str]) -> list[str]:
+    """The members ordered so the closest pair opens and each next one is nearest.
+
+    The investigator asked for the sheet to print the groups together with the
+    closest criteria side by side, and a reading order that came from a reading
+    of the names would be a second grouping standing beside the measured one.
+    So the distance here is the pair table `cohesion` averages -- the share of
+    runs that put two criteria in one group over the runs that placed both --
+    and the order and the figure beside it are the same measurement.
+
+    Greedy, not optimal: the closest pair opens, then whichever member is
+    closest on average to those already placed. `max` returns the first maximal
+    element and the candidates are walked in code order, so a tie goes to the
+    lower code and the order is deterministic. Two members have one order.
+    """
+    members = sorted(members)
+    if len(members) < 3:
+        return members
+    placed = list(max(combinations(members, 2), key=lambda pair: table[pair]))
+    while len(placed) < len(members):
+        rest = [code for code in members if code not in placed]
+        placed.append(
+            max(rest, key=lambda code: sum(table[(code, p)] for p in placed) / len(placed))
+        )
+    return placed
+
+
 def cut(table: dict, pool: list[str], k: int) -> list[set[str]]:
     from scipy.cluster.hierarchy import fcluster, linkage
     from scipy.spatial.distance import squareform
@@ -364,6 +391,10 @@ def main() -> int:
         {
             "group": name,
             "criteria": sorted(members),
+            # Sorted above, chained here. The sheet prints this one; a test
+            # holds `criteria` to sorted order, because the join to czech.json
+            # is by membership and must not depend on how a sheet reads.
+            "reading_order": chain(table, members),
             "size": len(members),
             "cohesion": cohesion(table, members),
             "stability_over_runs": score,
@@ -565,6 +596,38 @@ def main() -> int:
                 "for a day: the assistant took a remark of his for a fact and wrote it down."
             ),
             "criteria": agenda(standalone, czech, shipped),
+        },
+        "reading_order": {
+            "what_this_is": (
+                "The sequence the panel sheet prints, derived here so that the sheet's row "
+                "order is a view of this measurement and not a second grouping beside it. "
+                "The investigator asked for it on 2026-11-16: the groups together, the "
+                "closest criteria side by side, the ungrouped ones last."
+            ),
+            "groups": [row["group"] for row in sorted(rows, key=lambda r: -r["cohesion"])],
+            "groups_ordered_by": (
+                "cohesion, highest first -- the mean pair share inside the group, which is "
+                "the one figure here that says how much a group is one thing"
+            ),
+            "within_a_group_ordered_by": (
+                "a greedy chain from the group's closest pair, on the same pair table; "
+                "`reading_order` beside each group holds the result"
+            ),
+            "what_it_does_not_order": (
+                f"The {len(standalone)} criteria in no group. Nothing measured "
+                "places them -- that is why they stand outside -- so the sheet keeps them in "
+                "the seed's shuffled order at the end of their block and this file claims "
+                "no sequence for them."
+            ),
+            "what_printing_it_costs": (
+                "The sheet's order is also the order of the tab that asks the panel which two "
+                "criteria are the same thing, so from 2026-11-16 that tab stands a group's "
+                "members side by side. The duplicate answers can still disagree with the "
+                "grouping, but they are no longer blind to it. The sheet has named each "
+                "criterion's group in a column since 2026-11-05, so what the sort adds is "
+                "adjacency rather than the disclosure, and the protocol records the trade "
+                "rather than this file alone."
+            ),
         },
         "the_measurement_this_file_was_corrected_for": (
             "Until 2026-11-08 the shipped grouping was compared against a cut of all "
