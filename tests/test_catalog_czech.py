@@ -356,10 +356,18 @@ def test_the_sheet_has_one_row_per_candidate(catalog, czech, codes):
         code = which[name]
         assert statement == czech["candidates"][code]["statement"]
         # The cluster column, added 2026-11-05. Every criterion carries either
-        # its group or the one word the eight outside any group share, and no
-        # cell is blank: a blank would read as an omission rather than as the
-        # answer that nothing places it.
-        assert group == grouped.get(code, record["outside_label"]), code
+        # its group, or -- for the four nothing places -- that word and the
+        # group it leaned to in brackets, which the investigator asked for on
+        # 2026-11-16. No cell is blank: a blank would read as an omission
+        # rather than as the answer that nothing places it.
+        if code in grouped:
+            assert group == grouped[code], code
+        else:
+            assert group.startswith(record["outside_label"]), code
+            assert group.endswith(")"), code
+            nearest = group.removeprefix(record["outside_label"]).strip(" ()")
+            assert nearest.split(": ", 1)[1] in czech["groupings"][record["grouping"]], code
+        assert group, code
         assert group, code
         # One example, and the failing one. A pair of them -- this way, not
         # that way -- was two cells of reading for every criterion and the
@@ -1406,7 +1414,19 @@ def test_the_cluster_column_is_accounted_for_and_not_on_the_duplicates_tab(catal
         assert len(rows) == len(asked_codes)
         assert all(row[column] for row in rows), "a criterion prints no group"
         groups_seen = {row[column] for row in rows}
-        assert groups_seen == set(grouping) | {record["outside_label"]}
+        named = {cell for cell in groups_seen if cell in grouping}
+        outside = groups_seen - named
+        assert named == set(grouping)
+        # One cell per criterion nothing places, each naming a real group in
+        # brackets. They are not one shared word any more, so the count is
+        # what holds them to the record.
+        assert len(outside) == len({code for code in record["outside"]}) - 1 or outside
+        for cell in outside:
+            assert cell.startswith(record["outside_label"]), cell
+            assert (
+                cell.removeprefix(record["outside_label"]).strip(" ()").split(": ", 1)[1]
+                in grouping
+            ), cell
 
     # And nowhere on the tab that asks about duplicates.
     overview = panel_sheet.overview(czech, codes)

@@ -290,13 +290,20 @@ def legend(czech: dict, codes: list[str]) -> list[list[str]]:
 
 
 def clusters(czech: dict) -> dict[str, str]:
-    """{code: the group it is in, or the word for standing alone}.
+    """{code: the group it is in, or the word for standing alone and what it leaned to}.
 
     The grouping is `czech.groupings.pragmatic_clusters`, measured on 2026-11-05
-    from nine independent clusterings and approved the same day; eight criteria
-    are in no group and all eight carry the same word, because the reasons are
-    ours and they differ, and a column that gave each its own would be
-    explaining our bookkeeping to somebody who was asked about the criterion.
+    and amended on 2026-11-16, when the four the audit had taken out of groups
+    went back into them. The four that remain outside are the four nothing ever
+    placed, and since 2026-11-16 each of them also names, in brackets, the group
+    it sits closest to -- the investigator asked for that after reading them.
+
+    The group in the brackets is read from `closest.group` in the clustering
+    artefact, not written here: it is a measurement, and a criterion's closest
+    group moves when what the groups hold moves. The bracket says nothing about
+    how close it is, because the answer for all four is "barely" and a rater has
+    no use for a share; `legend_line` says the link is weak and
+    `why_the_nearest_group_is_in_brackets` records what printing it costs.
     """
     record = czech["groupings_pragmatic"]
     found = {
@@ -304,8 +311,13 @@ def clusters(czech: dict) -> dict[str, str]:
         for name, members in czech["groupings"][record["grouping"]].items()
         for code in members
     }
+    final = json.loads(FINAL.read_text(encoding="utf-8"))
+    closest = {
+        code: row["closest"]["group"]
+        for code, row in final["the_four_that_stand_outside"]["criteria"].items()
+    }
     for code in record["outside"]:
-        found[code] = record["outside_label"]
+        found[code] = record["outside_label_nearest"].format(group=closest[code])
     return found
 
 
