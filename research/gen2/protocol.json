@@ -268,6 +268,7 @@
     },
     "note_format": "sections",
     "note_format_decision": {
+      "therapeutic_note": "Free text from its purpose alone (D48, 2026-11-16). Everything else in this block is about the progress note, which D48 moves to an established published structure not yet chosen; until then it stands.",
       "what_it_means": "The note is written under the section names the profile declares, not under SOAP, DAP or BIRP. For the progress note those are the four of profiles.DEFINITIONS: current concerns and change, interventions and response, assessment and uncertainty, risk and agreed next steps.",
       "chosen_by": "the investigator, 2026-10-22, from two alternatives put to him",
       "why": "The round's question is whether a property essential to a note the care team reads is pointless in a note the clinician keeps apart from the record. That contrast is only readable if the two notes differ in purpose alone. SOAP fits a progress note and not a therapist's own note, so SOAP on one tab and named sections on the other would make the tabs differ in form as well, and a criterion scoring differently between them could not be attributed to the purpose.",
@@ -1083,6 +1084,22 @@
       "what_it_costs": "A threshold declared before any answer was this project's protection against choosing the outcome after seeing it, and a case-by-case decision gives that protection up. What replaces it is visibility, not prevention: every decision is published with its reason next to the count it was made beside, so each criterion that stayed against the count, or left despite it, can be found and read. The protocol said that relaxing the threshold would first require reading Lynn's row for four experts; this entry sets no threshold at all, so there is no row to read, and the risk that condition guarded against is the one named here.",
       "what_it_does_not_change": "The index, the agreement statistics and the chance levels, which are computed and published as before and now serve reading the decisions rather than making them. The two exclusions that are not counts -- a criterion with a missing answer, and a criterion the harm answer flags, is not measured in this round -- stand as written until he says otherwise. The sheet, which has not stated a cut since 2026-10-22.",
       "why_it_could_be_done_now": "No rating answer exists in any of the four workbooks, so nobody has answered under the rule being replaced."
+    },
+    {
+      "id": "D48",
+      "date": "2026-11-16",
+      "origin": "investigator",
+      "decision": "The therapist's own note is generated as free text from its purpose alone: no sections, no priorities. The progress note is to move from the profile's sections to an established published structure, in his words 'udelame na nejake oficialni strukture'; which structure is open, and D29 stands for the progress note until he chooses one.",
+      "replaces": "D29's requirement that the therapist's own note be written under the profile's section names like the progress note, and D29's choice of those sections for the progress note, once a structure is chosen.",
+      "affects": [
+        "pilot.note_format_decision, which D29 wrote for both notes and which gains `therapeutic_note`",
+        "the therapeutic note's profile, which does not exist yet (D27)",
+        "the conceptual document, whose open questions now say which structure is undecided and why"
+      ],
+      "why": "He read the profile's sections as a format real therapists do not use, drawn out of this project's own criteria, which is the circularity the conceptual document warns against: a model told to write a note with our properties is measured on following our instructions. No published structure exists for a note a therapist keeps apart from the record, so its purpose is all the task can give without becoming our rubric.",
+      "found_when_he_asked": "catalog/prompt-coverage.json shows the assembled continuity instruction stating most of the criteria measured at that purpose, through its priorities and shared rules as much as through its sections, and D29's own entry says no source stands behind the four section names. Of the established structures, SOAP alone has a published task text, TN-Eval's, which generation 1 reproduces verbatim, and a guide for counsellors in a peer-reviewed journal (Cameron and turtle-song 2002, found by citation and not read). The definitions of DAP and BIRP found on 2026-11-16 were published by software vendors, and no survey of how many therapists use which structure was found. TN-Eval's Objective section asks for appearance and speech, which a transcript cannot show. No structure is mandatory in the Czech Republic.",
+      "what_it_costs": "D29's reason comes back: the two notes now differ in form as well as in purpose, so a criterion that scores differently between them cannot be put down to the purpose alone, and the paper has to say so wherever it compares them.",
+      "what_it_does_not_change": "The progress note's format, D28, and the panel sheet."
     }
   ],
   "content_validity": {
