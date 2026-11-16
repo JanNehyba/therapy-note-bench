@@ -698,25 +698,35 @@ def test_the_sheets_rule_is_the_protocols_rule(czech):
     """The rater is told what happens to the answer, so the two must agree.
 
     Checked on the protocol's side in English, because that is where the rule
-    lives: unanimity retains, a dissent publishes and does not measure. The
-    sheet's own sentence is Czech and is guarded by the test above, which holds
-    it to not being the superseded one.
+    lives. Since D47 (2026-11-16) no count decides: each criterion is decided
+    case by case from the answers and the reasons, and the decision is published
+    beside the index. The sheet has stated no cut since 2026-10-22, and the test
+    above holds it to not being any of the superseded sentences.
 
-    The panel went from three raters to four on 2026-10-22, which made the rule
-    stricter without changing its kind: all of them, whoever they are.
+    The tiers D47 replaced are kept, unchanged, so that a reader can see what
+    the count would have decided beside what was decided. A rule that drifted
+    back to a live threshold while the ledger says case by case would be two
+    rules, which is what this test exists to catch.
     """
     protocol = json.loads((REPO / "research/gen2/protocol.json").read_text(encoding="utf-8"))
     rule = protocol["content_validity"]["retention_rule"]
     raters = protocol["content_validity"]["panel"]["raters"]
     assert raters == 4
-    assert "retained for measurement" in rule[f"{raters}_of_{raters}"]
-    # One short of unanimity is two outcomes, not one: the last rater either is
-    # against the item or merely does not think it essential, and a yes/no
-    # answer cannot tell those apart. Neither is measured.
-    assert "not measured" in rule[f"{raters - 1}_of_{raters}_nobody_against"]
-    assert "not measured" in rule[f"{raters - 1}_of_{raters}_one_against"]
-    # The tiers of the three-rater panel are gone, not left beside the new ones.
-    assert not [key for key in rule if "_of_3" in key]
+    ledger = {entry["id"]: entry for entry in protocol["decision_ledger"]}
+    assert "case by case" in rule["decision"].lower() and "D47" in rule["decision"]
+    assert "case by case" in ledger["D47"]["decision"]
+    assert "case by case" in protocol["content_validity"]["procedure"]["named"]
+    # No live tier sits beside the decision: a count either decides or it does not.
+    assert not [key for key in rule if "_of_" in key and key != "superseded_tiers"]
+    tiers = rule["superseded_tiers"]
+    assert tiers["superseded_by"] == "D47" and tiers["until"] == ledger["D47"]["date"]
+    assert "retained for measurement" in tiers[f"{raters}_of_{raters}"]
+    # One short of unanimity was two outcomes, not one: the last rater either is
+    # against the item or merely does not think it essential. Kept as it stood.
+    assert "not measured" in tiers[f"{raters - 1}_of_{raters}_nobody_against"]
+    assert "not measured" in tiers[f"{raters - 1}_of_{raters}_one_against"]
+    # The tiers of the three-rater panel are gone, not left beside the four-rater ones.
+    assert not [key for key in tiers if "_of_3" in key]
     assert "coin flip" in rule["modified_kappa"]
     assert rule["amended_before_any_answer"] is True
     chance = rule["chance_levels_under_a_uniform_rater"]

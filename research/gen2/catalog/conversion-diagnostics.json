@@ -3,7 +3,7 @@
   "catalog_version": "catalog-v2",
   "catalog_date": "2026-09-16",
   "protocol_version": "2.31.0",
-  "protocol_revision": "366639482a60815b1f8d7d2aa0b7554888dca07f12dfdde042bc24769ae31698",
+  "protocol_revision": "9bf4f5ef8ce3cb109f0ee3900473e9fece63ee3afdbbe3bd6c6b581fb3bdd3b2",
   "rule": "Every source, evidence line and candidate maps to a registry record with no human decision. The operational specification, where present, becomes method specs and development items with no decision on them; nothing becomes a review, a pilot status or a reviewed item, and each pilot entry without operational rules is listed here with its reason.",
   "mapped": {
     "sources": 50,
