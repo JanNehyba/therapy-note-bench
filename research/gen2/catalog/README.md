@@ -87,6 +87,19 @@ Czech variant is a review subject the sheet puts to the investigator. It is
 the one research file allowed to carry Czech, marked as authored instrument
 text.
 
+`procedure-variants.json` is the other end of the same question: for every
+criterion on the sheet that `operational.json` has no adopted rule for, the
+procedures that could measure it, as variants with a recommendation and what
+each one cannot decide. It is a proposal and changes no candidate's state, so
+the two files disagree on purpose — `operational.json` says what the round can
+measure, this one says what it would take to measure the rest. D45 held these
+rules until the panel had settled the criteria; the investigator asked on
+2026-11-21 for them to be drafted anyway, and writing them as alternatives is
+what keeps a draft from settling its own criterion. Every count in it is
+derived from `catalog.json` and `operational.json` rather than typed in, and it
+is English only: the Czech wording of a rule belongs to its adoption, in
+`operational.json`, under the marker.
+
 ```sh
 ```
 

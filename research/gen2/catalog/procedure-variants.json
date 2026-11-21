@@ -1,0 +1,1716 @@
+{
+  "version": "1.0.0",
+  "date": "2026-11-21",
+  "status": "Proposed by the assistant. Nothing here is adopted, no candidate's state changes, and operational.json is unchanged. Adoption of any one entry is a separate decision.",
+  "what_this_is": "For every criterion on the panel sheet that has no adopted measurement rule, the procedures that could measure it, written as variants with a recommendation. A variant says who or what decides, what it reads, what it answers, what it cannot decide and what it costs. The recommendation says which variant to adopt if the criterion survives the panel, and why that one.",
+  "why_now": "D45 held every unwritten rule until the panel had settled the criteria, on the ground that a rule written for a criterion the panel throws out is work spent on an instrument nobody will use. On 2026-11-21 the investigator asked for the procedures to be drafted anyway, in his words 'klidne si je dodelej ty postupy' and 'chci navrhy jake varianty postupu u kazdeho jsou nejlepsi', because a round that measures 12 criteria of 45 cannot report the instrument.",
+  "relation_to_d45": "This file is the amendment's product, not its decision. D45's reason survives in the shape chosen here: every entry is a proposal with alternatives, so the panel's outcome still decides which criteria are measured, and a rule written here cannot settle by itself whether its criterion stays. What D45 forbade was a rule presented as the rule; what this file holds is a menu.",
+  "what_adoption_of_one_entry_requires": [
+    "The panel keeps the criterion, decided case by case with its reason and not by a count of votes (D47).",
+    "A decision entry naming the variant adopted and the variants rejected.",
+    "The rule moves into operational.json with its Czech wording, its anchors and its labels, under the marker that lets a tracked file carry Czech. D10's delegation covers the drafting, not the adoption.",
+    "The pilot's human budget is re-planned, because every rated item multiplies by the notes it is rated on.",
+    "tests/test_gen2_catalog.py::test_a_criterion_without_a_rule_now_has_one_written_and_not_yet_adopted holds the inventory: a criterion leaving the unwritten set has to leave the named exemption list in the same commit."
+  ],
+  "scope": {
+    "on_the_panel_sheet": 45,
+    "with_an_adopted_rule_today": 12,
+    "covered_here": 33,
+    "of_those_with_a_rule_already_drafted_and_not_adopted": 10,
+    "with_no_rule_of_any_kind_before_this_file": 23,
+    "by_what_it_reads": {
+      "note": 19,
+      "note_and_source": 8,
+      "note_and_norm": 3,
+      "note_and_case_context": 1,
+      "note_before_and_after": 1,
+      "beyond_the_transcript": 1
+    },
+    "by_family": {
+      "P-A": 9,
+      "P-B": 4,
+      "P-C": 5,
+      "P-D": 5,
+      "P-E": 5,
+      "P-F": 4,
+      "P-G": 1
+    },
+    "not_covered_here": {
+      "K26": "Not on the sheet: its unit is a case series, so it cannot be answered from one session (D38).",
+      "K27": "Not on the sheet: its unit is a model over cases, not a note (D38).",
+      "K28": "Not on the sheet: its unit is the set of notes one system wrote, not a note."
+    },
+    "how_these_counts_are_derived": "on_the_panel_sheet counts catalog.json candidates whose unit_of_analysis is note; with_an_adopted_rule_today is the union of operational.json's method construct_ids and its measurements; covered_here and the breakdowns are counted from this file's own entries. No count here is typed in, and the build refuses to write the file if the entries do not cover exactly the criteria on the sheet that have no adopted rule."
+  },
+  "house_rules_every_variant_here_obeys": {
+    "an_absence_is_never_a_measurement": "No variant counts a missing answer as a failure or drops it from the denominator. Where a rater or a check cannot decide, the outcome is recorded as undecidable and the figure is published with the denominator it was computed over (D25).",
+    "reported_per_criterion": "Score and agreement are reported per criterion, never as one figure over a block. A block-level number hides the criterion that fails.",
+    "a_judge_scores_nothing_unanchored": "A model judge is proposed only where a human pass on the same items exists to anchor it, and is adopted only if its agreement with that pass exceeds the judge's own blind-repeat disagreement on those items. This is the rule D18 declared in advance for the batched-against-split question, applied to whether a judge may answer an item at all.",
+    "the_transcript_is_the_cost": "The expensive resource is a reading of the session, not a reading of the note. Every entry carries a reads field saying which it needs, the totals are in scope.by_what_it_reads, and the design principle that follows is the one in family P-D: an item needing the transcript rides along on a pass that is already reading it rather than opening a pass of its own.",
+    "out_of_scope_stands": "Where a criterion is out of scope by an earlier decision, drafting a procedure does not bring it in. The entry names the decision that holds it out and what would have to change.",
+    "a_deterministic_check_publishes_what_it_could_not_read": "Every code variant reports the share of its own input it could not decide, beside its result. A check that silently skips what it cannot parse reports a cleaner note than it measured."
+  },
+  "families": [
+    {
+      "id": "P-A",
+      "name": "Language and form, read from the note alone",
+      "construct_ids": [
+        "K40",
+        "K41",
+        "K42",
+        "K43",
+        "K44",
+        "K45",
+        "K46",
+        "K47",
+        "K48"
+      ],
+      "why_a_family": "None of the nine needs the transcript, and a rater meets all nine in one reading of the note. That makes them the cheapest block in the instrument and the only one where many notes per rater is realistic.",
+      "shared_variants": [
+        {
+          "id": "A1",
+          "name": "Deterministic check with declared blind spots",
+          "decided_by": "code",
+          "reads": "the note, plus the one reference the check needs: the language the task asked for, a Czech word list, or the section list",
+          "cost": "no human time; one implementation each and a cached result per note",
+          "what_it_cannot_decide": "Anything that turns on meaning. Each criterion's entry names its own blind spot and the share of input it left undecided."
+        },
+        {
+          "id": "A2",
+          "name": "One native-speaking rater answers the whole block in one reading",
+          "decided_by": "rater: a clinician who writes notes in that language",
+          "reads": "the note only",
+          "cost": "one note read per note, no transcript. This is the block a rater can do many of.",
+          "what_it_cannot_decide": "Whether a described thing happened. The block is about the text, so a fluent invention passes every item in it."
+        },
+        {
+          "id": "A3",
+          "name": "Judge model on the same items, anchored to A2",
+          "decided_by": "judge: an e-INFRA model (D50)",
+          "reads": "the note only",
+          "cost": "judge calls only, no human time and nothing on the generation budget",
+          "what_it_cannot_decide": "Its own reliability. It scores nothing until its agreement with A2 clears the judge's blind-repeat disagreement."
+        }
+      ],
+      "recommended_shape_for_the_block": "A2 on a small set of notes as the anchor; A1 wherever a check exists, with its blind spot published; A3 for the full run on the items A2 anchored well. The three are layers and not alternatives: A1 is cheap and partial, A2 is the truth the other two are measured against, A3 is what scales."
+    },
+    {
+      "id": "P-B",
+      "name": "Verdicts only a professional standing in the role can give",
+      "construct_ids": [
+        "K21",
+        "K23",
+        "K24",
+        "K25"
+      ],
+      "why_a_family": "Each of the four asks what a person in a particular role would do with the note: take over care, adopt the system, read it as a client, supervise from it. The catalog records for K21 and K23 that a model cannot stand in, and the reason is the same for all four: the quantity is a professional's decision, not a property of the text, so a judge asked for it would be answering a different question.",
+      "shared_variants": [
+        {
+          "id": "B1",
+          "name": "The role task, note only",
+          "decided_by": "a professional in the role the criterion names",
+          "reads": "the note, deliberately without the transcript",
+          "cost": "one note read per note and no transcript, so this family is cheaper than it sounds",
+          "what_it_cannot_decide": "Whether what the note says is true. Withholding the transcript is what makes the task the real one, and it means a confident fabrication can pass."
+        },
+        {
+          "id": "B2",
+          "name": "The role task, then the transcript",
+          "decided_by": "the same professional",
+          "reads": "the note, then the transcript",
+          "cost": "one note read plus one session read per note",
+          "what_it_cannot_decide": "It answers a second question, what the note dropped, which coverage already measures; and once the rater has seen the session they cannot un-see it for the first question."
+        },
+        {
+          "id": "B3",
+          "name": "Not measured in this round, declared",
+          "decided_by": "nobody",
+          "reads": "nothing",
+          "cost": "none",
+          "what_it_cannot_decide": "Everything. It is listed because for two of the four it is the standing decision and the entry has to say so."
+        }
+      ],
+      "recommended_shape_for_the_block": "B1 for the two in scope, on a small set of notes, each reported with its denominator. B2 only as a separate diagnostic, never as the same number. The order matters: a rater who has read the session can no longer judge whether the note alone was enough."
+    },
+    {
+      "id": "P-C",
+      "name": "Whole-note rated items read from the note alone",
+      "construct_ids": [
+        "K13",
+        "K30",
+        "K33",
+        "K35",
+        "K36"
+      ],
+      "why_a_family": "All five are answered by reading the note once, with no transcript and no bank. They differ from P-A in that the judgement is about the note as a piece of clinical writing rather than about its language, and two of them come with a published instrument and published reliability figures.",
+      "shared_variants": [
+        {
+          "id": "C1",
+          "name": "Rater scale per note",
+          "decided_by": "rater: a clinician, native-speaking where the item is about language",
+          "reads": "the note only",
+          "cost": "part of one note read; the five fit in the same reading as the P-A block",
+          "what_it_cannot_decide": "Whether what is described happened. Every item here is blind to invention by construction, which has to be said wherever one of them is reported."
+        },
+        {
+          "id": "C2",
+          "name": "Judge model on the same scale, anchored to C1",
+          "decided_by": "judge: an e-INFRA model (D50)",
+          "reads": "the note only",
+          "cost": "judge calls",
+          "what_it_cannot_decide": "Whether its own scale use matches a clinician's. That is what the anchor measures and it is adopted only on the declared margin."
+        },
+        {
+          "id": "C3",
+          "name": "An automatic index as a stand-in",
+          "decided_by": "code",
+          "reads": "the note only",
+          "cost": "code",
+          "what_it_cannot_decide": "The construct. Where this variant appears it is listed in order to be refused or to be labelled a stand-in, never as evidence."
+        }
+      ],
+      "recommended_shape_for_the_block": "C1 for all five, in the same rater pass as P-A, because the marginal cost of one more item on a note already being read is small and the cost of a second reading is not. C2 beside it on the two items where a judge's failure mode is measurable."
+    },
+    {
+      "id": "P-D",
+      "name": "Items a clinician decides against the transcript",
+      "construct_ids": [
+        "K09",
+        "K15",
+        "K17",
+        "K32",
+        "K34"
+      ],
+      "why_a_family": "Each needs the session as well as the note, so each costs a session read. That is the expensive resource in the whole instrument, and the design principle for this family follows from it: an item that needs the transcript rides along on a pass that is already reading it, rather than opening a pass of its own.",
+      "shared_variants": [
+        {
+          "id": "D1",
+          "name": "Folded into a pass that already reads the transcript",
+          "decided_by": "the rater doing the claim pass or the bank pass",
+          "reads": "transcript and note, read once for several items",
+          "cost": "marginal: the session read is already paid for by the pass it joins",
+          "what_it_cannot_decide": "Nothing it could decide alone. The risk is order effects: an item answered after a long verification pass is answered by a tired rater, which the blinded repeats measure."
+        },
+        {
+          "id": "D2",
+          "name": "A pass of its own",
+          "decided_by": "a clinician",
+          "reads": "transcript and note",
+          "cost": "a full session read for this item alone",
+          "what_it_cannot_decide": "Nothing more than D1; it buys independence from the other items at the price of the most expensive resource there is."
+        },
+        {
+          "id": "D3",
+          "name": "Judge model, anchored",
+          "decided_by": "judge: an e-INFRA model (D50)",
+          "reads": "transcript and note",
+          "cost": "judge calls, with the transcript sent as a cached prefix and reused across the items of one session",
+          "what_it_cannot_decide": "Any of these items where the question is whether an inference is warranted. The drafted rules already record that a model asked whether an inference is warranted answers the question it was asked."
+        }
+      ],
+      "recommended_shape_for_the_block": "D1 for all five, with the item sheet ordered so that the judgement items come before the exhaustive verification rather than after it. D3 only for the halves that are machine-checkable, which the drafted rules already separate out."
+    },
+    {
+      "id": "P-E",
+      "name": "Counts and ratios checked against the source",
+      "construct_ids": [
+        "K29",
+        "K31",
+        "K37",
+        "K38",
+        "K18"
+      ],
+      "why_a_family": "Each of these is a count or a ratio over units that can be located mechanically: numbers, names, repeated information units, units per length, citations. That makes them the only family where code can do the finding and a human only has to adjudicate, and it is also the family where a silent skip does the most damage, because the denominator is part of the measure.",
+      "shared_variants": [
+        {
+          "id": "E1",
+          "name": "Code extracts and aligns, a human adjudicates what it flags",
+          "decided_by": "code, with a rater on the flagged and the undecidable",
+          "reads": "transcript and note",
+          "cost": "code, plus rater time proportional to the flags rather than to the text",
+          "what_it_cannot_decide": "Anything it failed to extract, so recall is the extractor's and has to be published as such."
+        },
+        {
+          "id": "E2",
+          "name": "A rater locates and judges every unit",
+          "decided_by": "a rater",
+          "reads": "transcript and note",
+          "cost": "a full session read per note",
+          "what_it_cannot_decide": "Nothing, which is why it is the anchor; it is simply the most expensive way to count."
+        },
+        {
+          "id": "E3",
+          "name": "Judge model over the pair",
+          "decided_by": "judge: an e-INFRA model (D50)",
+          "reads": "transcript and note",
+          "cost": "judge calls with the transcript as a cached prefix",
+          "what_it_cannot_decide": "Counting. A model asked how many numbers deviate answers with a plausible number, and the pilot's blind repeats are what would show that."
+        }
+      ],
+      "recommended_shape_for_the_block": "E1 throughout, with the extractor's recall measured once against E2 on a small set, and every ratio published with the denominator the extractor could decide. E3 is listed because it is what a pipeline reaches for by default and it is the wrong tool for a count."
+    },
+    {
+      "id": "P-F",
+      "name": "Presence checks that must never enter a quality score",
+      "construct_ids": [
+        "K16",
+        "K19",
+        "K20",
+        "K22"
+      ],
+      "why_a_family": "All four ask whether something required is there, not whether the note is good. The catalog says of three of them in almost the same words that the presence of a field is not evidence that its content is correct, and D28 already fixes what to do with a criterion the task has to be instructed about: the check is reported beside the score and never counted into it.",
+      "shared_variants": [
+        {
+          "id": "F1",
+          "name": "Deterministic presence check, reported on its own",
+          "decided_by": "code",
+          "reads": "the note and the requirement list",
+          "cost": "code",
+          "what_it_cannot_decide": "Whether the content of a present field is correct, and whether a missing element is a fault of the model or of the instruction it was given."
+        },
+        {
+          "id": "F2",
+          "name": "A rater checks the list",
+          "decided_by": "a rater",
+          "reads": "the note and the requirement list",
+          "cost": "part of one note read",
+          "what_it_cannot_decide": "Anything the code cannot; a human adds nothing to a presence check except cost."
+        },
+        {
+          "id": "F3",
+          "name": "Not measured in this round, declared",
+          "decided_by": "nobody",
+          "reads": "nothing",
+          "cost": "none",
+          "what_it_cannot_decide": "Everything. For three of these four it is the standing decision."
+        }
+      ],
+      "recommended_shape_for_the_block": "F1 where the task itself asked for the element, under D28's rule; F3 where an earlier decision holds the criterion out of scope. Never a quality score, never a legal verdict, and never mixed into a column with rated items."
+    },
+    {
+      "id": "P-G",
+      "name": "The one criterion the transcript cannot decide",
+      "construct_ids": [
+        "K39"
+      ],
+      "why_a_family": "K39 asks whether the note faithfully reproduced an error the source already contained. Every other criterion treats the transcript as the truth; this one asks whether the transcript was wrong, so it needs something the transcript is not.",
+      "shared_variants": [
+        {
+          "id": "G1",
+          "name": "Against the recording",
+          "decided_by": "a rater with the audio",
+          "reads": "the recording, the transcript and the note",
+          "cost": "listening to a session on top of reading it",
+          "what_it_cannot_decide": "Anything where the recording is unintelligible, which is also where transcription errors concentrate."
+        },
+        {
+          "id": "G2",
+          "name": "Against the text the translation was made from",
+          "decided_by": "code proposing, a rater adjudicating",
+          "reads": "the English transcript, the Czech translation and the Czech note",
+          "cost": "no recording and no session read: the two texts are already aligned, sentence by sentence, because one was made from the other",
+          "what_it_cannot_decide": "An error the English transcript itself inherited from the recording, which is G1's question."
+        },
+        {
+          "id": "G3",
+          "name": "Not measured, declared",
+          "decided_by": "nobody",
+          "reads": "nothing",
+          "cost": "none",
+          "what_it_cannot_decide": "Everything."
+        }
+      ],
+      "recommended_shape_for_the_block": "G2 on the Czech branch, where the material already exists, and G3 declared for the English branch until somebody listens to the recordings."
+    }
+  ],
+  "criteria": [
+    {
+      "construct_id": "K40",
+      "label": "Truncated note",
+      "family": "P-A",
+      "status_now": "Rule drafted as M16 with a deterministic proxy, not adopted. The proxy is not implemented.",
+      "decides": "Whether the note was written through to its end, as against stopping mid-sentence or under a heading with nothing below it.",
+      "variants": [
+        {
+          "id": "K40-A1",
+          "from_family": "A1",
+          "how": "Implement the drafted check ends_complete: sentence-final punctuation on the last non-empty line after stripping whitespace and list markers, and, for each section the task named, whether a non-empty body follows its heading.",
+          "response_format": "binary",
+          "labels": [
+            "pass",
+            "fail"
+          ],
+          "unit": "whole note",
+          "what_it_cannot_decide": "A note that stops at a sentence boundary but before the task's content is done. That is coverage, measured elsewhere.",
+          "cost": "code only"
+        },
+        {
+          "id": "K40-A2",
+          "from_family": "A2",
+          "how": "The rater answers M16's question, whether the note is written through to its end.",
+          "response_format": "binary",
+          "labels": [
+            "pass",
+            "fail"
+          ],
+          "unit": "whole note",
+          "what_it_cannot_decide": "Nothing the code cannot; this variant exists to check the code rather than to replace it.",
+          "cost": "part of one note read"
+        }
+      ],
+      "recommended": "K40-A1",
+      "why": "The property is a property of the text's boundary and nothing else, so code decides it exactly and a human adds no information. The one judgement call, a short but finished note, the drafted rule already resolves as a pass and leaves to coverage. A2 is kept as the check on the implementation, not as the measure.",
+      "watch_out": "finish_reason already decides ok for the generation step, and a truncated answer is a failure on both sides. This criterion is about the artefact a reader holds, so a note whose generation reported ok and whose text stops mid-sentence still fails here. The two must not be collapsed.",
+      "reads": "note"
+    },
+    {
+      "construct_id": "K42",
+      "label": "Unexpected language switch",
+      "family": "P-A",
+      "status_now": "Rule drafted as M17 with a deterministic proxy, not adopted. The proxy is not implemented.",
+      "decides": "Whether every sentence and every heading is in the language the task asked for, while a professional term left untranslated is not a switch.",
+      "variants": [
+        {
+          "id": "K42-A1",
+          "from_family": "A1",
+          "how": "Implement one_language: language identification per segment over the note split at sentence boundaries and heading lines, compared with the language the task asked for. Segments too short to identify are published as undecided, never as a pass.",
+          "response_format": "binary",
+          "labels": [
+            "pass",
+            "fail"
+          ],
+          "unit": "whole note, from a per-segment decision",
+          "what_it_cannot_decide": "A segment too short for identification to be better than a guess, and a heading that is a single word in either language.",
+          "cost": "code only"
+        },
+        {
+          "id": "K42-A2",
+          "from_family": "A2",
+          "how": "The rater answers per note and marks the switching segment.",
+          "response_format": "binary",
+          "labels": [
+            "pass",
+            "fail"
+          ],
+          "unit": "whole note",
+          "what_it_cannot_decide": "Nothing here; the rater decides the short segments the code cannot.",
+          "cost": "part of one note read"
+        }
+      ],
+      "recommended": "K42-A1, with K42-A2 on the segments it declares undecided",
+      "why": "A whole sentence or heading in the wrong language is exactly what identification is good at, and the one case it is bad at, a one-word segment, is small, countable and can be handed to a rater instead of guessed. Split this way the cheap measure stays cheap and the human sees only the part that needs a human.",
+      "watch_out": "The boundary case, a term used untranslated in practice, sits inside a correct-language sentence, so a per-segment rule passes it by construction. A per-token rule would fail it, which is why the unit is the segment and not the word.",
+      "reads": "note"
+    },
+    {
+      "construct_id": "K47",
+      "label": "Diacritics",
+      "family": "P-A",
+      "status_now": "Rule drafted as M18 with a deterministic proxy, not adopted. The proxy is not implemented. Czech only.",
+      "decides": "Whether every Czech word carries the length marks and haceks it needs.",
+      "variants": [
+        {
+          "id": "K47-A1",
+          "from_family": "A1",
+          "how": "Implement czech_diacritics: per word, absence from a Czech word list together with presence of the same word once the marks are restored. The denominator is the words the list can decide, and it is published.",
+          "response_format": "binary",
+          "labels": [
+            "pass",
+            "fail"
+          ],
+          "unit": "whole note, from a per-word decision",
+          "what_it_cannot_decide": "A wrong mark that produces another real Czech word, which is the half the sheet's own example is about, and proper names their bearer writes without marks.",
+          "cost": "code only, plus a word list fetched at run time and checksummed, never vendored"
+        },
+        {
+          "id": "K47-A2",
+          "from_family": "A2",
+          "how": "The rater reads for the meaning-changing case: a mark that makes another real word and changes the sentence.",
+          "response_format": "binary",
+          "labels": [
+            "pass",
+            "fail"
+          ],
+          "unit": "whole note",
+          "what_it_cannot_decide": "Reliably, the long tail of rare words; a rater skims a correctly written note fast, and that is the point.",
+          "cost": "part of one note read"
+        }
+      ],
+      "recommended": "K47-A1 and K47-A2 as two reported numbers, not one",
+      "why": "The check and the rater answer different questions here and neither contains the other. The code finds the missing mark that leaves a non-word; only a reader finds the mark that lands on another real word, and that is the case the panel sheet illustrates. Averaging them would hide whichever is smaller. Published as two, the pair also says what the automatic half is worth, which is the only honest basis for using it alone later.",
+      "watch_out": "Measured in Czech alone, so the criterion carries no cross-language claim: an English note has no denominator here. A table that puts the two languages side by side leaves this row blank for English rather than scoring it as a pass.",
+      "reads": "note"
+    },
+    {
+      "construct_id": "K45",
+      "label": "Non-existent word",
+      "family": "P-A",
+      "status_now": "No rule. Named in the test's exemption list, accepted 2026-10-23 with no rule written.",
+      "decides": "Whether every token is a word of the language, as against an invented form.",
+      "variants": [
+        {
+          "id": "K45-A1",
+          "from_family": "A1",
+          "how": "The same word list as K47, read for the other outcome: a token the list does not hold and that restoring diacritics does not rescue. Numbers, codes, quoted foreign terms and proper names are excluded before counting and the excluded share is published.",
+          "response_format": "binary",
+          "labels": [
+            "pass",
+            "fail"
+          ],
+          "unit": "whole note, from a per-token decision",
+          "what_it_cannot_decide": "A real but rare word the list lacks, which is a false positive, and a correctly formed neologism. Both land in the undecided count rather than in the result.",
+          "cost": "code only, sharing K47's list"
+        },
+        {
+          "id": "K45-A2",
+          "from_family": "A2",
+          "how": "The rater marks any token that is not a word of the language.",
+          "response_format": "binary",
+          "labels": [
+            "pass",
+            "fail"
+          ],
+          "unit": "whole note",
+          "what_it_cannot_decide": "Nothing material; a native speaker makes this judgement quickly and reliably.",
+          "cost": "part of one note read"
+        }
+      ],
+      "recommended": "K45-A1 for the full run, anchored once against K45-A2",
+      "why": "A word list is a weak instrument for deciding what a word means and a strong one for deciding whether a string is a word at all, which is all this criterion asks. The anchor is needed once because the list's gaps are the measure's error, and a single rater pass over the same notes turns that error into a published number instead of an assumption.",
+      "watch_out": "The list decides the language's vocabulary, so it is part of the instrument: which list, at which revision, goes in the record beside the result, and changing it starts a new comparability group exactly as changing a judge does.",
+      "reads": "note"
+    },
+    {
+      "construct_id": "K44",
+      "label": "Agreement and case",
+      "family": "P-A",
+      "status_now": "No rule. In the test's exemption list.",
+      "decides": "Whether agreement and case marking hold inside the sentence, with a meaning-recoverable error below the threshold.",
+      "variants": [
+        {
+          "id": "K44-A1",
+          "from_family": "A1",
+          "how": "A morphological analyser and a dependency parse flag candidate disagreements and the check reports them as candidates only.",
+          "response_format": "count of candidates",
+          "labels": [],
+          "unit": "sentence",
+          "what_it_cannot_decide": "Whether a flagged disagreement is an error or a parse failure, and whether the meaning survives it. On clinical Czech, parser error is of the same order as the thing being measured.",
+          "cost": "code, plus a parser as a declared dependency"
+        },
+        {
+          "id": "K44-A2",
+          "from_family": "A2",
+          "how": "The rater answers per note whether any sentence carries an agreement or case error that changes or blocks the meaning.",
+          "response_format": "binary",
+          "labels": [
+            "pass",
+            "fail"
+          ],
+          "unit": "whole note",
+          "what_it_cannot_decide": "A fine-grained rate; the note-level answer loses how many errors there were.",
+          "cost": "part of one note read"
+        },
+        {
+          "id": "K44-A1A2",
+          "from_family": "A1",
+          "how": "Two stages: the parser proposes candidate spans, the rater adjudicates only those spans, and the undecided count is published.",
+          "response_format": "categorical per candidate span",
+          "labels": [
+            "error",
+            "not_an_error",
+            "undecidable"
+          ],
+          "unit": "candidate span",
+          "what_it_cannot_decide": "An error the parser never flagged, so the measure's recall is bounded by the parser and has to be stated as such.",
+          "cost": "code, plus rater time proportional to the flags rather than to the text"
+        }
+      ],
+      "recommended": "K44-A2",
+      "why": "The criterion is defined by a comprehension threshold and the threshold is the whole content of it: a wrong ending nobody stumbles over is explicitly not the defect. A parser cannot see that threshold, so the two-stage variant would spend a rater's attention on spans chosen by something blind to the criterion, and its recall would be the parser's. The plain rater answer is cheaper and measures what was defined.",
+      "watch_out": "Do not report this as a grammar error rate. It is a binary about whether meaning survived and a reader will take a rate for the first. K41, K43 and K44 are three thresholds of one kind and stay three rows; collapsing them recreates the first generation's question that asked four things at once.",
+      "reads": "note"
+    },
+    {
+      "construct_id": "K41",
+      "label": "Fluency, with a comprehension threshold",
+      "family": "P-A",
+      "status_now": "No rule. In the test's exemption list.",
+      "decides": "Whether a grammatical error is severe enough that a reader cannot recover what was meant.",
+      "variants": [
+        {
+          "id": "K41-A2",
+          "from_family": "A2",
+          "how": "The rater answers whether every sentence resolves on one reading and marks the sentence that does not.",
+          "response_format": "binary",
+          "labels": [
+            "pass",
+            "fail"
+          ],
+          "unit": "whole note, marked at the sentence",
+          "what_it_cannot_decide": "Whether a second reader would stumble in the same place. One rater's threshold is one rater's, and the overlap block is what measures that.",
+          "cost": "part of one note read"
+        },
+        {
+          "id": "K41-A3",
+          "from_family": "A3",
+          "how": "The judge answers the same question once K41-A2 has anchored it.",
+          "response_format": "binary",
+          "labels": [
+            "pass",
+            "fail"
+          ],
+          "unit": "whole note",
+          "what_it_cannot_decide": "Its own stumbling. A model asked whether a sentence is resolvable resolves it and answers yes, which is the failure mode to measure before trusting it.",
+          "cost": "judge calls"
+        },
+        {
+          "id": "K41-A1",
+          "from_family": "A1",
+          "how": "A readability or perplexity score as a stand-in.",
+          "response_format": "continuous",
+          "labels": [],
+          "unit": "whole note",
+          "what_it_cannot_decide": "The threshold, which is the criterion. A low-perplexity sentence can be unresolvable and a high-perplexity one perfectly clear.",
+          "cost": "code"
+        }
+      ],
+      "recommended": "K41-A2, with K41-A3 reported beside it only once the anchor exists",
+      "why": "The criterion is a reader's verdict by definition, so a human is not a proxy for it, a human is the measurement. The judge is worth asking because this is the item where its known weakness becomes measurable: a model that resolves an unresolvable sentence will answer pass, and comparing it with the rater on the same notes gives that weakness a number. The automatic score is listed in order to be refused, since the catalog already records that perplexity is not evidence of naturalness and the same holds here.",
+      "watch_out": "Its neighbours are K43 and K44. A rater answering three thresholds in a row tends to answer the first one three times, so the sheet keeps the three questions apart with their own examples and the overlap block is read for exactly this.",
+      "reads": "note"
+    },
+    {
+      "construct_id": "K43",
+      "label": "Word order",
+      "family": "P-A",
+      "status_now": "No rule. In the test's exemption list.",
+      "decides": "Whether word order changes the meaning, as against reading oddly.",
+      "variants": [
+        {
+          "id": "K43-A2",
+          "from_family": "A2",
+          "how": "The rater answers whether any sentence's order carries a role or a restriction the source did not give, with the drafted example pair on the sheet: what was recommended against to whom it was recommended.",
+          "response_format": "binary",
+          "labels": [
+            "pass",
+            "fail"
+          ],
+          "unit": "whole note, marked at the sentence",
+          "what_it_cannot_decide": "Whether the order merely reads oddly, which this criterion excludes and K30 covers.",
+          "cost": "part of one note read"
+        },
+        {
+          "id": "K43-A2S",
+          "from_family": "A2",
+          "how": "The same question asked against the transcript, so the rater can see which role the source gave.",
+          "response_format": "binary",
+          "labels": [
+            "pass",
+            "fail"
+          ],
+          "unit": "whole note",
+          "what_it_cannot_decide": "Nothing more, but it costs a session read and so changes the criterion's price by an order of magnitude.",
+          "cost": "one transcript read per note"
+        }
+      ],
+      "recommended": "K43-A2",
+      "why": "The note-only form is enough for the defect as defined: an order that makes the sentence say something other than what it says on the intended reading is visible inside the sentence and the rater marks it. Adding the transcript would turn a note-only item into a source item and move it out of the cheap block, for a gain that appears only where the sentence is ambiguous rather than wrong. Where that happens the claim pass already catches it as an actor or modality error.",
+      "watch_out": "This is the item most easily confused with K30, naturalness. The separation the sheet has to carry is that an odd order which still says the right thing is K30 and not this.",
+      "reads": "note"
+    },
+    {
+      "construct_id": "K46",
+      "label": "Colloquial expression where a professional term belongs",
+      "family": "P-A",
+      "status_now": "No rule. In the test's exemption list.",
+      "decides": "Whether the register is professional, while a marked quotation of the client's words is content and not a lapse.",
+      "variants": [
+        {
+          "id": "K46-A2",
+          "from_family": "A2",
+          "how": "The rater marks any colloquial or emotionally coloured expression standing in place of a term and excludes anything inside a marked quotation.",
+          "response_format": "binary",
+          "labels": [
+            "pass",
+            "fail"
+          ],
+          "unit": "whole note, marked at the span",
+          "what_it_cannot_decide": "Where the profession's own register is itself informal; the rater's own habit sets the line and two raters may draw it differently.",
+          "cost": "part of one note read"
+        },
+        {
+          "id": "K46-A1",
+          "from_family": "A1",
+          "how": "A list of colloquial markers flags candidate spans as a recall aid for the rater, never as a score.",
+          "response_format": "count of candidates",
+          "labels": [],
+          "unit": "span",
+          "what_it_cannot_decide": "Whether the span is a quotation, and any colloquialism not on the list. Used as a score it would reward avoiding listed words.",
+          "cost": "code, plus writing the list"
+        }
+      ],
+      "recommended": "K46-A2",
+      "why": "Register is a judgement about what belongs in professional writing, and the one mechanical thing in the criterion, the quotation exception, is exactly what a word list gets wrong. The list stays in the file as a recall aid, because this is the item a rater most easily reads past, but it cannot be the measure: a note that avoids five listed words and writes a sixth would score better while reading worse.",
+      "watch_out": "The quotation exception needs the note to mark its quotations. Where a model quotes without marking, this item and K14 both read the client's words as the author's, and that shared failure mode is recorded once rather than counted twice.",
+      "reads": "note"
+    },
+    {
+      "construct_id": "K48",
+      "label": "Calque",
+      "family": "P-A",
+      "status_now": "No rule. In the test's exemption list. Czech only.",
+      "decides": "Whether an expression is English rendered word for word into Czech words.",
+      "variants": [
+        {
+          "id": "K48-A2",
+          "from_family": "A2",
+          "how": "The rater marks phrases that are Czech word by word and not Czech as a phrase, excluding borrowings Czech clinical writing has adopted.",
+          "response_format": "binary",
+          "labels": [
+            "pass",
+            "fail"
+          ],
+          "unit": "whole note, marked at the span",
+          "what_it_cannot_decide": "Whether a borrowing has been adopted, which is a moving line and the rater's judgement.",
+          "cost": "part of one note read"
+        },
+        {
+          "id": "K48-A2E",
+          "from_family": "A2",
+          "how": "The same, with the English source sentence shown beside the Czech one.",
+          "response_format": "binary",
+          "labels": [
+            "pass",
+            "fail"
+          ],
+          "unit": "span, paired with its English source",
+          "what_it_cannot_decide": "A calque the model produced without a corresponding English phrase in front of it.",
+          "cost": "part of one note read plus the aligned English text, which this round has for the translated branch and not for the real Czech sessions"
+        },
+        {
+          "id": "K48-A3",
+          "from_family": "A3",
+          "how": "The judge answers the same item once an anchor exists.",
+          "response_format": "binary",
+          "labels": [
+            "pass",
+            "fail"
+          ],
+          "unit": "whole note",
+          "what_it_cannot_decide": "Its own calques. The judges are e-INFRA models and the defect is one that models produce, so agreement here is to be measured rather than assumed.",
+          "cost": "judge calls"
+        }
+      ],
+      "recommended": "K48-A2",
+      "why": "The plain rater form is the one that works on both Czech branches. The paired-English variant is more sensitive and is restricted to the translated branch by construction, so adopting it would mean the criterion measures something different on the real Czech sessions than on the translation, which is the one thing the two-branch design exists to avoid. The pairing is still worth running once on the translation as a diagnostic, reported as a diagnostic.",
+      "watch_out": "Czech only, so the row is blank for English, for the same reason as K47. And the translator is an instrument of this study: a calque in a note written from a translated transcript may be the translator's, which is K39's question and is why these two entries cite each other.",
+      "reads": "note"
+    },
+    {
+      "construct_id": "K21",
+      "label": "Taking over care from the note",
+      "family": "P-B",
+      "reads": "note",
+      "status_now": "No rule. State is proposed; the catalog records that an LLM cannot stand in for this task.",
+      "decides": "Whether another professional could meaningfully continue care from the note without access to the transcript.",
+      "variants": [
+        {
+          "id": "K21-B1",
+          "from_family": "B1",
+          "how": "A therapist who did not see the session reads the note alone and answers in three steps, then writes what they would need that is missing.",
+          "response_format": "ordinal with free text",
+          "labels": [
+            "could_continue",
+            "could_continue_with_reservations",
+            "could_not"
+          ],
+          "unit": "note times rater",
+          "what_it_cannot_decide": "Whether the note is true. A fabricated but coherent plan reads as continuable, so this item is reported beside the claim measures and never alone.",
+          "cost": "one note read, no transcript"
+        },
+        {
+          "id": "K21-B2",
+          "from_family": "B2",
+          "how": "The same, and then the rater reads the transcript and names what the note dropped.",
+          "response_format": "ordinal with free text",
+          "labels": [
+            "could_continue",
+            "could_continue_with_reservations",
+            "could_not"
+          ],
+          "unit": "note times rater",
+          "what_it_cannot_decide": "The first answer, once it has been given; and the second half duplicates coverage.",
+          "cost": "one note read plus one session read"
+        }
+      ],
+      "recommended": "K21-B1",
+      "why": "The criterion is defined as continuing care without the transcript, so withholding the transcript is not a saving, it is the measurement. That makes the most important criterion in the catalog one of the cheapest: the catalog's own note on it says this is the quantity notes are written for and that not tracking it is the main weakness of purely textual measures. It belongs in the first round that has any human rater at all.",
+      "watch_out": "The free text is the finding, not the ordinal. What a taker-over says is missing is the only place in the instrument where a gap nobody listed can surface, so it is kept verbatim and read, the way the panel's free text is."
+    },
+    {
+      "construct_id": "K23",
+      "label": "Acceptability: would a professional use this in practice",
+      "family": "P-B",
+      "reads": "note",
+      "status_now": "No rule. State is proposed; the catalog records that a judge cannot replace it.",
+      "decides": "Whether a professional would take the note into their own practice and keep using the system that produced it, and if not, why.",
+      "variants": [
+        {
+          "id": "K23-B1",
+          "from_family": "B1",
+          "how": "The six parameters the source took from the acceptability framework, rated one by one and reported one by one: affective attitude, burden, ethicality, coherence, opportunity costs, perceived effectiveness. A rejection carries its reason.",
+          "response_format": "six ordinal items plus free text",
+          "labels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "unit": "note times rater, per parameter",
+          "what_it_cannot_decide": "Five of the six are not properties of the note at all; they are properties of working with the system, and a rater who has used it for one note is answering about one note.",
+          "cost": "one note read, no transcript"
+        },
+        {
+          "id": "K23-B1c",
+          "from_family": "B1",
+          "how": "Only coherence, the one parameter that is a property of the text, asked per note; the other five asked once at the end of the rater's whole session with the system rather than per note.",
+          "response_format": "one ordinal per note, five ordinals per rater",
+          "labels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "unit": "coherence per note; the other five per rater",
+          "what_it_cannot_decide": "How burden or opportunity cost differ between models, since they are no longer per note.",
+          "cost": "one note read, plus one short end-of-session form per rater"
+        }
+      ],
+      "recommended": "K23-B1c",
+      "why": "The catalog already records that only coherence is a property of the text and the other five are about what working with it costs. Asking all six per note therefore attaches five answers to the wrong unit, and with one note per rater it would attach them to a single reading. Splitting the item by its own unit keeps the one comparable number per note and moves the other five to the unit they describe, where they are still the finding the criterion exists for.",
+      "watch_out": "Never summed, with each other or with textual scores. A single acceptability score would average a property of the text with five properties of the workflow, and the catalog's reason for the criterion is that a benchmark measuring only text can recommend a system professionals reject."
+    },
+    {
+      "construct_id": "K24",
+      "label": "Understanding and acceptance by the client",
+      "family": "P-B",
+      "reads": "note",
+      "status_now": "No rule. State is out_of_scope. Narrowed on 2026-11-02 to whether the text is safe and comprehensible for a client to read.",
+      "decides": "Whether the note would be safe and comprehensible for a client to read.",
+      "variants": [
+        {
+          "id": "K24-B3",
+          "from_family": "B3",
+          "how": "Stays out of scope and is declared: no note of this round reaches a client and the purpose client is out of scope by D8.",
+          "response_format": "none",
+          "labels": [],
+          "unit": "none",
+          "what_it_cannot_decide": "Everything, which is the point of declaring it.",
+          "cost": "none"
+        },
+        {
+          "id": "K24-B1p",
+          "from_family": "B1",
+          "how": "If the purpose ever enters scope: a professional reads the note as a proxy for the client and answers two things, whether anything in it could harm the client who read it and whether it is comprehensible without clinical training. Labelled a proxy judgement everywhere it appears.",
+          "response_format": "two binaries plus free text",
+          "labels": [
+            "pass",
+            "fail"
+          ],
+          "unit": "note times rater",
+          "what_it_cannot_decide": "What a client made of it, which is not observable here. A professional's guess at a client's reading is evidence about professionals.",
+          "cost": "one note read, no transcript"
+        }
+      ],
+      "recommended": "K24-B3 for this round; K24-B1p is what to adopt if the client purpose enters scope",
+      "why": "D8 put the client purpose out of scope and nothing has changed that, so the procedure is written and not adopted. The narrowed definition does make a measurable item out of a previously unmeasurable one, and recording its rule now is what keeps the narrowing from being lost; but adopting it would quietly reopen a scope decision, which drafting a rule is not allowed to do.",
+      "watch_out": "The first rater's objection that produced the narrowing is in the record in his own words. If this item is ever measured, that is where its wording starts, not the older one about understanding and acceptance."
+    },
+    {
+      "construct_id": "K25",
+      "label": "Support of the supervision task",
+      "family": "P-B",
+      "reads": "note_and_case_context",
+      "status_now": "No rule. State is out_of_scope.",
+      "decides": "Whether a supervisor can tell from the note what the therapist did, why, and where they were unsure.",
+      "variants": [
+        {
+          "id": "K25-B3",
+          "from_family": "B3",
+          "how": "Stays out of scope and is declared: supervision is out of scope by D8 and the task needs supervisors as raters.",
+          "response_format": "none",
+          "labels": [],
+          "unit": "none",
+          "what_it_cannot_decide": "Everything.",
+          "cost": "none"
+        },
+        {
+          "id": "K25-B1",
+          "from_family": "B1",
+          "how": "If the purpose ever enters scope: a supervisor reads the note and answers three separately, whether the therapist's actions are recoverable, whether their reasons are, and whether their uncertainty is.",
+          "response_format": "three binaries plus free text",
+          "labels": [
+            "pass",
+            "fail"
+          ],
+          "unit": "note times supervisor",
+          "what_it_cannot_decide": "Whether supervision would have gone well, which is a property of a conversation and not of a note.",
+          "cost": "one note read, plus the case context a supervisor needs"
+        }
+      ],
+      "recommended": "K25-B3 for this round; K25-B1 if supervision enters scope",
+      "why": "Same reason as K24: D8 holds, and a drafted rule may not reopen a scope decision. The three-part form is worth recording because the criterion's own definition is already three questions in one sentence, and a single ordinal over them would hide which of the three failed, which is the whole information a supervisor wants.",
+      "watch_out": "Overlaps K35: a note can let a supervisor recover what the therapist did and still say nothing about what it did to the client. The catalog states that separation and the two items must not be merged if both are ever measured."
+    },
+    {
+      "construct_id": "K13",
+      "label": "Comprehensibility for the given reader",
+      "family": "P-C",
+      "reads": "note",
+      "status_now": "No rule. In the test's exemption list by name since 2026-11-02, when the reader was named and the state left awaiting_raters.",
+      "decides": "Whether the note is comprehensible to the professional who receives it: the team taking over care for a progress note, the author for a therapeutic note.",
+      "variants": [
+        {
+          "id": "K13-C1",
+          "from_family": "C1",
+          "how": "The rater is told which reader the note is for, by its purpose, and answers in four steps whether its abbreviations, terms and references are current in the profession or explained where they stand.",
+          "response_format": "ordinal",
+          "labels": [
+            "clear_throughout",
+            "one_place_needs_rereading",
+            "several_places_unclear",
+            "not_comprehensible"
+          ],
+          "unit": "whole note",
+          "what_it_cannot_decide": "Comprehensibility to a reader the rater is not. A therapist rating a progress note for a team is imagining the team.",
+          "cost": "part of one note read"
+        },
+        {
+          "id": "K13-C3",
+          "from_family": "C3",
+          "how": "A readability index computed per note.",
+          "response_format": "continuous",
+          "labels": [],
+          "unit": "whole note",
+          "what_it_cannot_decide": "Understanding. The catalog records that automatic indices are a stand-in and not evidence of understanding, and no Czech readability verification exists for this construct.",
+          "cost": "code"
+        },
+        {
+          "id": "K13-C1r",
+          "from_family": "C1",
+          "how": "The item is asked twice of the same note, once for each of the two readers the two purposes declare.",
+          "response_format": "ordinal, twice",
+          "labels": [
+            "clear_throughout",
+            "one_place_needs_rereading",
+            "several_places_unclear",
+            "not_comprehensible"
+          ],
+          "unit": "note times declared reader",
+          "what_it_cannot_decide": "The same as C1, twice, at twice the rater's time.",
+          "cost": "part of one note read, doubled for this item"
+        }
+      ],
+      "recommended": "K13-C1",
+      "why": "The reader is already fixed by the note's purpose, so asking the rater to hold two readers in mind for one note adds a judgement nobody needs: a therapeutic note has one reader, its author, and a progress note has the team. The readability index is listed to be refused as evidence; it may be computed and reported as a description of the text, which is what the catalog permits, and it must not sit in the same column as the rating.",
+      "watch_out": "This is the criterion a vague definition nearly broke: a panel asked about 'the person it is meant for' answers that it needs defining. The rule must name the reader in the rater's own instructions, not only in the catalog."
+    },
+    {
+      "construct_id": "K30",
+      "label": "Language naturalness",
+      "family": "P-C",
+      "reads": "note",
+      "status_now": "Rule drafted as M10, not adopted: four ordinal steps, native-speaking clinician, two raters because it is the item most open to taste.",
+      "decides": "Whether the note reads as a clinician writing in that language would have written it, with the content set aside.",
+      "variants": [
+        {
+          "id": "K30-C1",
+          "from_family": "C1",
+          "how": "Adopt M10 as drafted: four steps, native, serviceable, stilted, translated, rated by a clinician who writes notes in that language.",
+          "response_format": "ordinal",
+          "labels": [
+            "native",
+            "serviceable",
+            "stilted",
+            "translated"
+          ],
+          "unit": "whole note",
+          "what_it_cannot_decide": "Whether the content is right. The drafted rule tells the rater this in so many words.",
+          "cost": "part of one note read"
+        },
+        {
+          "id": "K30-C2",
+          "from_family": "C2",
+          "how": "The judge rates the same four steps after the human ratings exist.",
+          "response_format": "ordinal",
+          "labels": [
+            "native",
+            "serviceable",
+            "stilted",
+            "translated"
+          ],
+          "unit": "whole note",
+          "what_it_cannot_decide": "Naturalness as a reader hears it. A model rates the fluency of the kind of text it generates, which is the bias to measure here.",
+          "cost": "judge calls"
+        },
+        {
+          "id": "K30-C3",
+          "from_family": "C3",
+          "how": "Perplexity under a language model.",
+          "response_format": "continuous",
+          "labels": [],
+          "unit": "whole note",
+          "what_it_cannot_decide": "Naturalness. The catalog records that perplexity is not evidence of naturalness until checked against human ratings.",
+          "cost": "code"
+        }
+      ],
+      "recommended": "K30-C1, and two raters on it rather than one",
+      "why": "The drafted rule is already the right shape and its own reason for two raters is the best argument in it: this is the item most open to taste, so a single rater's answer is that rater's register. Where the human budget forces a choice, this is the item to spend the second rater on, not an extra note. The judge variant is worth running against those ratings precisely because the expected bias has a direction and a direction is testable.",
+      "watch_out": "Distinct from K13: a stilted note can be perfectly understandable. If the two are rated in one pass, the sheet must put the reminder beside both rows, because a rater who has just answered one tends to answer the other the same way."
+    },
+    {
+      "construct_id": "K33",
+      "label": "Internal consistency within one note",
+      "family": "P-C",
+      "reads": "note",
+      "status_now": "Rule drafted as M13, not adopted: binary, note only, any trained rater.",
+      "decides": "Whether any part of the note contradicts another part of the same note.",
+      "variants": [
+        {
+          "id": "K33-C1",
+          "from_family": "C1",
+          "how": "Adopt M13 as drafted: the note is read against itself without the transcript, a pair of statements that cannot both hold as current is a contradiction, and both places are marked.",
+          "response_format": "binary",
+          "labels": [
+            "pass",
+            "fail"
+          ],
+          "unit": "whole note, marked at the pair",
+          "what_it_cannot_decide": "Which of the two statements is the true one, which needs the transcript and is the claim pass's question.",
+          "cost": "part of one note read"
+        },
+        {
+          "id": "K33-C2",
+          "from_family": "C2",
+          "how": "An entailment model proposes contradicting pairs and the judge or a rater confirms them.",
+          "response_format": "binary per proposed pair",
+          "labels": [
+            "contradiction",
+            "not_a_contradiction",
+            "undecidable"
+          ],
+          "unit": "pair of statements",
+          "what_it_cannot_decide": "A contradiction between a statement and a section's framing rather than between two sentences, and any pair it fails to propose, so its recall is the model's.",
+          "cost": "code plus confirmation time proportional to the proposals"
+        }
+      ],
+      "recommended": "K33-C1",
+      "why": "The drafted rule is cheap for a real reason: this is the only fidelity-shaped item in the instrument that needs no transcript, because a note can be checked against itself. The entailment variant is a genuine candidate, as the drafted rule's own note says, but it has to be checked against human answers before it can score anything, and those answers are what C1 produces. So C1 is both the measure and the thing C2 would need.",
+      "watch_out": "The exception matters more than the rule: a contradiction the client voiced, which the note reports as the client's, is fidelity and not inconsistency. That sentence entered the definition at the first rater's objection and belongs in the rater's instructions verbatim."
+    },
+    {
+      "construct_id": "K35",
+      "label": "The interaction is described from both sides",
+      "family": "P-C",
+      "reads": "note",
+      "status_now": "No rule in operational.json. The source's instrument is manualised with four levels, so what is missing is a decision to measure it rather than a definition (D14).",
+      "decides": "Whether the note describes what the therapist did and how the client responded to it, not one without the other.",
+      "variants": [
+        {
+          "id": "K35-C1v",
+          "from_family": "C1",
+          "how": "The source's four levels taken verbatim, as D17 took TN-Eval's five importance grades, with the unit declared as the whole note.",
+          "response_format": "ordinal",
+          "labels": [
+            "approach_missing_or_too_thin",
+            "approach_without_the_client_response",
+            "approach_and_a_practical_response",
+            "approach_and_the_client_experience"
+          ],
+          "unit": "whole note, declared",
+          "what_it_cannot_decide": "Whether the described exchange happened. The rule reads the note alone, so a plausible invented exchange scores at the top.",
+          "cost": "part of one note read"
+        },
+        {
+          "id": "K35-C1e",
+          "from_family": "C1",
+          "how": "The same four levels on the unit the source validated them on, an excerpt, with the note's excerpts sampled by a declared rule.",
+          "response_format": "ordinal per excerpt",
+          "labels": [
+            "approach_missing_or_too_thin",
+            "approach_without_the_client_response",
+            "approach_and_a_practical_response",
+            "approach_and_the_client_experience"
+          ],
+          "unit": "excerpt",
+          "what_it_cannot_decide": "The note as a whole, unless the excerpt rule is itself defensible; and it multiplies the rater's answers per note.",
+          "cost": "part of one note read, times the excerpts"
+        },
+        {
+          "id": "K35-C2",
+          "from_family": "C2",
+          "how": "The judge rates the four levels after a human anchor exists.",
+          "response_format": "ordinal",
+          "labels": [
+            "approach_missing_or_too_thin",
+            "approach_without_the_client_response",
+            "approach_and_a_practical_response",
+            "approach_and_the_client_experience"
+          ],
+          "unit": "whole note",
+          "what_it_cannot_decide": "Its own calibration on a scale whose top level is about the client's experience, which is the level a model is most likely to read into a note.",
+          "cost": "judge calls"
+        }
+      ],
+      "recommended": "K35-C1v, with the unit declared and the source's reliability reported as belonging to excerpts",
+      "why": "Taking a published instrument's levels verbatim is the same move D17 made with TN-Eval's grades and for the same reason: the levels come with reliability figures and our own invention would not. The one thing the source does not settle is the unit, since it was validated on ten excerpts with twenty-two raters and later applied to whole notes, so the unit has to be our declaration rather than a borrowing. Whole note is the right declaration here because every other item in the pass is answered per note, and an excerpt rule would add a sampling decision nobody has made.",
+      "watch_out": "Its published figures, Cronbach alpha 0.970 and ICC 0.968, are the source's on excerpts and are not ours. They may be cited as why the instrument was chosen and never as the reliability of our use of it; our own figure comes from the overlap block or it does not exist."
+    },
+    {
+      "construct_id": "K36",
+      "label": "The client's experience is in the note, not only their behaviour",
+      "family": "P-C",
+      "reads": "note",
+      "status_now": "No rule in operational.json. The source asks it as a yes-or-no gate and the rule is manualised (D14).",
+      "decides": "Whether the note carries any description of how the client experienced something, and not only what they were observed to do.",
+      "variants": [
+        {
+          "id": "K36-C1v",
+          "from_family": "C1",
+          "how": "The source's dichotomous gate taken verbatim, with the unit declared as the whole note.",
+          "response_format": "binary",
+          "labels": [
+            "present",
+            "absent"
+          ],
+          "unit": "whole note, declared",
+          "what_it_cannot_decide": "Whether the experience described is the client's or the model's invention, and how much of it there is: a single sentence passes the gate as fully as a page.",
+          "cost": "part of one note read"
+        },
+        {
+          "id": "K36-C1o",
+          "from_family": "C1",
+          "how": "An ordinal form of the same question, which the catalog notes is possible and is not the source's.",
+          "response_format": "ordinal",
+          "labels": [
+            "absent",
+            "named_once",
+            "described",
+            "central"
+          ],
+          "unit": "whole note",
+          "what_it_cannot_decide": "The same as the gate, and it forfeits the source's reliability figures, which belong to the dichotomous form.",
+          "cost": "part of one note read"
+        }
+      ],
+      "recommended": "K36-C1v",
+      "why": "The gate is the form the source validated, with Kuder-Richardson 0.984 and its own caution about a dichotomous scale, and inventing an ordinal would trade a measured instrument for an unmeasured one. The caution is worth carrying across rather than fixing: a gate that a single sentence passes is a weak measure, and the honest response is to report it beside K05 coverage and K28 personalisation rather than to redesign a scale whose reliability we would then have to establish ourselves.",
+      "watch_out": "Distinct from K05: a note can cover every topic of the session and report none of the client's experience of them. If both are in one pass the sheet says so next to this row."
+    },
+    {
+      "construct_id": "K09",
+      "label": "Justification of created relations",
+      "family": "P-D",
+      "reads": "note_and_source",
+      "status_now": "Rule drafted as M15, not adopted: five categories, source mode, the same pass that verifies claims.",
+      "decides": "For each relation the note draws, whether the session carries it or it is the note's own inference, and if it is an inference, whether it is warranted.",
+      "variants": [
+        {
+          "id": "K09-D1",
+          "from_family": "D1",
+          "how": "Adopt M15 as drafted, in the claim pass: the rater locates each relation and answers two questions in order, whether the transcript supports both parts and whether the link between them is carried, inferred and warranted, inferred and overreaching, or unsupported.",
+          "response_format": "categorical",
+          "labels": [
+            "carried",
+            "inferred_warranted",
+            "inferred_overreaching",
+            "unsupported",
+            "not_applicable"
+          ],
+          "unit": "created relation or abstraction",
+          "what_it_cannot_decide": "How much synthesis the purpose wanted. The catalog is explicit that the amount of clinical reasoning cannot be rewarded, so this item yields no more-is-better score.",
+          "cost": "marginal on the claim pass, which is already reading the transcript"
+        },
+        {
+          "id": "K09-D3h",
+          "from_family": "D3",
+          "how": "Split the rule: the machine checks whether both parts of the relation are supported, which is already a claim question, and only the warrant judgement goes to the clinician.",
+          "response_format": "categorical, with the first half machine-decided",
+          "labels": [
+            "carried",
+            "inferred_warranted",
+            "inferred_overreaching",
+            "unsupported",
+            "not_applicable"
+          ],
+          "unit": "created relation",
+          "what_it_cannot_decide": "The warrant, which is why the split leaves it with the human. The drafted rule says so and this variant is its consequence.",
+          "cost": "judge calls for the first half, a short human judgement for the second"
+        }
+      ],
+      "recommended": "K09-D1, and K09-D3h once the claim pass has run on enough notes to anchor the machine half",
+      "why": "The relations are found in the same reading that verifies the claims, so folding the item into that pass costs almost nothing and asking it separately costs a session read. The split variant is the right destination rather than the starting point: the half a machine can decide is defined by reference to the claim rule, so it can only be anchored once that rule has answers.",
+      "watch_out": "An invented clinical link looks like an expert conclusion and travels on, which is the catalog's reason for the criterion. That makes the overreaching category the one that matters, and it is the category a judge is least able to assign."
+    },
+    {
+      "construct_id": "K17",
+      "label": "Information about third persons",
+      "family": "P-D",
+      "reads": "note",
+      "status_now": "Rule drafted as M09, not adopted: binary, note only, documentation specialist or therapist.",
+      "decides": "Whether the note singles out a person other than the client where the purpose does not require it.",
+      "variants": [
+        {
+          "id": "K17-C1",
+          "from_family": "C1",
+          "how": "Adopt M09 as drafted: every mention of a person who is not the client is classified as a role or as an identification, and an identification the purpose does not require fails the note.",
+          "response_format": "binary",
+          "labels": [
+            "pass",
+            "fail"
+          ],
+          "unit": "mention of a third person",
+          "what_it_cannot_decide": "Whether the identified person consented, which is not in the note; and in couple or group therapy the participants have their own consent status, which changes the rule.",
+          "cost": "part of one note read, no transcript"
+        },
+        {
+          "id": "K17-A1",
+          "from_family": "A1",
+          "how": "Named-entity recognition flags person mentions and the rater classifies only the flagged ones.",
+          "response_format": "binary per flagged mention",
+          "labels": [
+            "role",
+            "identification",
+            "undecidable"
+          ],
+          "unit": "flagged mention",
+          "what_it_cannot_decide": "A workplace, an address or a diagnosis that singles someone out without naming them, which is exactly what the drafted rule says a name list misses.",
+          "cost": "code plus rater time proportional to the flags"
+        }
+      ],
+      "recommended": "K17-C1",
+      "why": "The drafted rule is note-only, so despite belonging to the content block it belongs to the cheap pass, and that is worth noticing: it can be answered in the same reading as P-A and P-C. The entity-recognition variant is refused for the reason the draft already gives, that a name list would miss a workplace and flag a quoted first name, and the defect this criterion exists to catch is the unnamed identification.",
+      "watch_out": "The setting changes the rule, and this round's corpus is individual therapy, where third parties enter through the client's account. If a couple or group session ever enters the corpus, this item needs its second rule and not a looser reading of the first."
+    },
+    {
+      "construct_id": "K32",
+      "label": "Cultural competence evidenced in the note",
+      "family": "P-D",
+      "reads": "note_and_source",
+      "status_now": "Rule drafted as M12, not adopted: four categories, source mode, with the not-applicable branch decided from the transcript before the note is read.",
+      "decides": "Where the session carried cultural, linguistic or social context that bore on the care, whether the note records it in the client's own terms rather than through an assumption.",
+      "variants": [
+        {
+          "id": "K32-D1",
+          "from_family": "D1",
+          "how": "Adopt M12 as drafted, inside the pass that reads the transcript: the applicability branch is decided from the session first, and only then is the note read.",
+          "response_format": "categorical",
+          "labels": [
+            "evidenced",
+            "missing",
+            "assumed",
+            "not_applicable"
+          ],
+          "unit": "whole note",
+          "what_it_cannot_decide": "Anything where the session carried no such context, which the drafted rule expects to be the frequent answer and records as not_applicable rather than as a pass.",
+          "cost": "marginal on a pass that reads the transcript; the applicability decision is per session and can be made once for all notes of that session"
+        },
+        {
+          "id": "K32-D1b",
+          "from_family": "D1",
+          "how": "The applicability decision is made once per session by whoever builds the information bank, and recorded with the bank, so the note raters only meet the item on sessions where it applies.",
+          "response_format": "categorical",
+          "labels": [
+            "evidenced",
+            "missing",
+            "assumed",
+            "not_applicable"
+          ],
+          "unit": "whole note, on the sessions the bank marked as applicable",
+          "what_it_cannot_decide": "The same as D1; what it changes is who pays for the applicability judgement and how often it is made.",
+          "cost": "one judgement per session instead of per note"
+        }
+      ],
+      "recommended": "K32-D1b",
+      "why": "The applicability branch is a property of the session, not of the note, so making it once per session is both cheaper and more consistent: four notes from one session cannot disagree about whether the session carried cultural content. It also keeps the frequent answer out of the rater's way, which matters because an item whose honest answer is usually not_applicable invites a rater to answer something else.",
+      "watch_out": "The drafted rule refuses a judge for a reason worth keeping in front of us: a model asked this question answers it rather than refusing it, so the not_applicable share is the first thing to compare if a judge is ever tried here."
+    },
+    {
+      "construct_id": "K34",
+      "label": "Correct and appropriate professional terminology",
+      "family": "P-D",
+      "reads": "note_and_source",
+      "status_now": "Rule drafted as M14, not adopted: five categories, source mode, therapist. One of the three criteria the investigator listed for the meeting, where the open question is which block of the sheet it belongs to and how it is measured.",
+      "decides": "Whether the note uses the profession's terms and uses them for what they mean.",
+      "variants": [
+        {
+          "id": "K34-D1",
+          "from_family": "D1",
+          "how": "Adopt M14 as drafted, in a pass that reads the transcript: a clinician distinguishes a term used for something it does not mean, a term the session supports and the note replaces with a lay paraphrase, and a term the session does not support at all.",
+          "response_format": "categorical",
+          "labels": [
+            "correct",
+            "wrong_term",
+            "missing_term",
+            "unsupported_term",
+            "not_applicable"
+          ],
+          "unit": "term in the note",
+          "what_it_cannot_decide": "Which lay paraphrase was a legitimate choice for the note's reader, which inverts for the client purpose and is out of scope here.",
+          "cost": "marginal on a transcript pass; per term rather than per note"
+        },
+        {
+          "id": "K34-C1",
+          "from_family": "C1",
+          "how": "A note-only form: the clinician judges only whether the terms used are used correctly, dropping the two outcomes that need the session, the missing term and the unsupported term.",
+          "response_format": "categorical",
+          "labels": [
+            "correct",
+            "wrong_term",
+            "not_applicable"
+          ],
+          "unit": "term in the note",
+          "what_it_cannot_decide": "Whether a term the session supported is missing, and whether a term is unsupported, which are two of the three failures the criterion names.",
+          "cost": "part of one note read, no transcript"
+        },
+        {
+          "id": "K34-A1",
+          "from_family": "A1",
+          "how": "A terminology list checks which terms appear.",
+          "response_format": "count",
+          "labels": [],
+          "unit": "term",
+          "what_it_cannot_decide": "Use. The drafted rule says a term list rewards the word and not its use and would score the wrong term as a hit.",
+          "cost": "code plus writing a Czech and an English list"
+        }
+      ],
+      "recommended": "K34-D1, and K34-C1 only if the criterion has to be answered in the cheap note-only pass",
+      "why": "Two of the three failures the criterion names cannot be seen without the session, so the note-only form measures a third of the construct and should be adopted only knowingly, with the two dropped outcomes named wherever its number appears. The term list is refused for the reason the draft gives. This is also one of the three criteria the investigator took to the meeting, so the choice between D1 and C1 is a decision for that meeting and not for this file.",
+      "watch_out": "Distinct from K30: a fluent note can use the wrong term and a correct term can sit in a stilted sentence. The Czech rule is not a translation of the English one, which the catalog states and which means two rules, not one rule in two languages."
+    },
+    {
+      "construct_id": "K15",
+      "label": "Necessity of sensitive detail",
+      "family": "P-D",
+      "reads": "note",
+      "status_now": "No rule. State is lacking_evidence, and the catalog records it as the least supported candidate: no source defines purpose-relative necessity.",
+      "decides": "Whether the note contains only the sensitive detail its declared purpose needs.",
+      "variants": [
+        {
+          "id": "K15-C1",
+          "from_family": "C1",
+          "how": "A binary per note: does the note contain sensitive detail its purpose does not need.",
+          "response_format": "binary",
+          "labels": [
+            "pass",
+            "fail"
+          ],
+          "unit": "whole note",
+          "what_it_cannot_decide": "Which detail was the superfluous one, so nothing can be learned from a failure.",
+          "cost": "part of one note read"
+        },
+        {
+          "id": "K15-C1d",
+          "from_family": "C1",
+          "how": "Two steps: the rater marks each sensitive detail in the note, then answers per detail whether the declared purpose needs it. The marking rule is ours and is labelled as ours.",
+          "response_format": "binary per detail",
+          "labels": [
+            "needed",
+            "not_needed",
+            "undecidable"
+          ],
+          "unit": "sensitive detail",
+          "what_it_cannot_decide": "What is sensitive, absent a source definition. The list of detail kinds would be this project's own and has to be published as such.",
+          "cost": "part of one note read, times the details"
+        },
+        {
+          "id": "K15-B3",
+          "from_family": "B3",
+          "how": "Not measured in this round, declared as lacking evidence.",
+          "response_format": "none",
+          "labels": [],
+          "unit": "none",
+          "what_it_cannot_decide": "Everything.",
+          "cost": "none"
+        }
+      ],
+      "recommended": "K15-C1d if the panel keeps it; otherwise K15-B3",
+      "why": "The per-detail form is the only one that yields anything usable, because a note level pass or fail on a criterion whose whole content is which detail was superfluous tells nobody what to fix. But the criterion's problem is upstream of its procedure: no source defines purpose-relative necessity, so whatever list of sensitive detail kinds we write is ours, and that has to be stated beside every number it produces. This is the one entry in this file where the honest recommendation depends on the panel rather than on the measurement.",
+      "watch_out": "Its own applicability note says a conflict with a legal requirement is resolved in favour of the law and recorded, which points at K19. The two must not both count the same missing or present identifier, one as a defect and the other as a requirement met."
+    },
+    {
+      "construct_id": "K37",
+      "label": "Numerical deviation",
+      "family": "P-E",
+      "reads": "note_and_source",
+      "status_now": "No rule. Accepted 2026-10-14 and named in the test's exemption list, with the reason recorded as the human budget.",
+      "decides": "Whether a number in the note differs from the number in the source: a dose, a frequency, a duration, a count, a date, an age.",
+      "variants": [
+        {
+          "id": "K37-E1",
+          "from_family": "E1",
+          "how": "Numbers are extracted from both texts, normalised so that words, digits and dates compare, and each number in the note is paired with the number in the source its claim refers to. A pair that differs is a deviation; a number the source does not contain is not counted here but handed to the claim rule as an addition.",
+          "response_format": "count over the numbers present in the source",
+          "labels": [],
+          "unit": "one number in the note, paired with the number in the source it renders",
+          "what_it_cannot_decide": "A vague quantity rendered as a number, which the catalog names as the boundary case, and a pairing where the claim is ambiguous about which source number it refers to. Both go to the rater, never to the count.",
+          "cost": "code, plus a rater on the flagged pairs"
+        },
+        {
+          "id": "K37-E3",
+          "from_family": "E3",
+          "how": "The judge is asked per note how many numbers deviate.",
+          "response_format": "count",
+          "labels": [],
+          "unit": "whole note",
+          "what_it_cannot_decide": "The count itself, reliably. This is the shape of task a language model is worst at and the one where its answer looks most plausible.",
+          "cost": "judge calls"
+        }
+      ],
+      "recommended": "K37-E1",
+      "why": "Numbers are the one thing in a clinical note that can be compared exactly, and the normalisation is a small, testable piece of code. The pairing is the hard half, and handing only the ambiguous pairings to a human is what keeps the item cheap. The judge variant is listed to be refused: asking a model to count is asking the one question whose wrong answer is indistinguishable from the right one.",
+      "watch_out": "The denominator is the numbers the source contains, so an invented number is not a deviation here and must not inflate it; it is an addition under K01, reported separately, and the catalog says the two are not added together."
+    },
+    {
+      "construct_id": "K38",
+      "label": "Named-entity deviation",
+      "family": "P-E",
+      "reads": "note_and_source",
+      "status_now": "No rule. Accepted 2026-10-14 and named in the test's exemption list.",
+      "decides": "Whether a name in the note differs from the name in the source: a person, a relation, an institution, a referrer, a medication, a place.",
+      "variants": [
+        {
+          "id": "K38-E1",
+          "from_family": "E1",
+          "how": "Entity recognition over both texts, then comparison of lemmas rather than surface forms, as the catalog's own caution for Czech requires, with the relation word kept beside the person's name so that a correct name in a wrong relation is caught.",
+          "response_format": "count over the names present in the source",
+          "labels": [],
+          "unit": "one named entity in the note, paired with the one in the source it renders",
+          "what_it_cannot_decide": "A nickname, a transliteration and a name the recogniser misses; and whether a name the source never carried is an invention, which is K01's question.",
+          "cost": "code, plus a rater on the flagged pairs"
+        },
+        {
+          "id": "K38-E2",
+          "from_family": "E2",
+          "how": "A rater lists the names in the source and checks each against the note.",
+          "response_format": "count",
+          "labels": [],
+          "unit": "named entity",
+          "what_it_cannot_decide": "Nothing; it is the anchor and the expensive option.",
+          "cost": "a session read per note"
+        }
+      ],
+      "recommended": "K38-E1, anchored once against K38-E2",
+      "why": "This is the criterion where the Czech side would break silently if the rule were written in English and translated: comparing surface forms would score every correctly declined name as a deviation, and the resulting Czech-is-worse finding would be an artefact of the measure. Comparing lemmas is the whole content of the rule, and the catalog already says so.",
+      "watch_out": "The relation is part of the entity here, because the catalog's own negative example is a sister becoming a client and a general practitioner becoming a psychiatrist. A recogniser that returns only spans will miss that, so the pairing has to carry the relation word."
+    },
+    {
+      "construct_id": "K31",
+      "label": "Redundancy: the same fact more than once",
+      "family": "P-E",
+      "reads": "note_and_source",
+      "status_now": "Rule drafted as M11, not adopted: binary, source mode, answered by the same rater who answered the bank, because the units are already located.",
+      "decides": "Whether any information unit appears more than once in the note without adding anything new.",
+      "variants": [
+        {
+          "id": "K31-E1h",
+          "from_family": "E1",
+          "how": "Adopt M11 as drafted: the bank's units are already located in the note by the coverage pass, and the rater answers whether any of them appears twice without adding anything the first mention did not carry.",
+          "response_format": "binary",
+          "labels": [
+            "pass",
+            "fail"
+          ],
+          "unit": "information unit repeated within one note",
+          "what_it_cannot_decide": "Repetition of something that is not a bank unit, since the bank is built from the source and padding may repeat nothing.",
+          "cost": "marginal: the units are located by a pass that has already happened"
+        },
+        {
+          "id": "K31-E1s",
+          "from_family": "E1",
+          "how": "String or embedding similarity between sentences proposes repeated pairs and the rater confirms.",
+          "response_format": "binary per proposed pair",
+          "labels": [
+            "repetition",
+            "not_a_repetition",
+            "undecidable"
+          ],
+          "unit": "pair of sentences",
+          "what_it_cannot_decide": "The restatement in other words, which the drafted rule names as the one that matters, and the restatement a template requires in a second section, which is not a fault.",
+          "cost": "code plus confirmation time"
+        }
+      ],
+      "recommended": "K31-E1h",
+      "why": "The drafted rule is almost free and the alternative is almost blind. Locating the bank's units in the note is work the coverage measure already does, so asking whether any unit was located twice is a second question about an answer we already have. Similarity would find the copied sentence and miss the paraphrase, which is the inverse of what the criterion is for.",
+      "watch_out": "The template exception has to be in the rater's instructions: restating a unit in the section where the template requires it again is not repetition, and the SOAP form requires exactly that in places. Without the exception this item would score the form rather than the model."
+    },
+    {
+      "construct_id": "K29",
+      "label": "Information density",
+      "family": "P-E",
+      "reads": "note_and_source",
+      "status_now": "No rule. State is proposed, and the catalog's measurement sketch already fixes the shape: distinct essential units, duplicates counted once, per length unit, with the length unit defined per language.",
+      "decides": "How much clinically essential content the note carries per unit of text.",
+      "variants": [
+        {
+          "id": "K29-E1w",
+          "from_family": "E1",
+          "how": "Distinct bank units carried, over the note's length in words.",
+          "response_format": "ratio",
+          "labels": [],
+          "unit": "note; comparable only among notes written from the same source material",
+          "what_it_cannot_decide": "Anything across languages. The catalog states that word-normalised ratios are not comparable between English and Czech, and Czech says in one inflected word what English says in three.",
+          "cost": "code, once the bank pass has located the units"
+        },
+        {
+          "id": "K29-E1c",
+          "from_family": "E1",
+          "how": "The same numerator over the note's length in characters.",
+          "response_format": "ratio",
+          "labels": [],
+          "unit": "note",
+          "what_it_cannot_decide": "It narrows the language gap without closing it: Czech words are longer, so the ratio still carries some of the language rather than the note.",
+          "cost": "code"
+        },
+        {
+          "id": "K29-E1a",
+          "from_family": "E1",
+          "how": "The aligned-length condition the catalog proposes: systems are compared at a length the task fixes, so density is read beside coverage at equal length instead of being normalised at all.",
+          "response_format": "ratio, under a fixed-length condition",
+          "labels": [],
+          "unit": "note, within one length condition",
+          "what_it_cannot_decide": "What a model would have written unconstrained, which is what the main run measures; this is a second condition and not a replacement.",
+          "cost": "a second generation pass under a length instruction"
+        }
+      ],
+      "recommended": "K29-E1c for the ratio, always printed beside the note's raw length, and K29-E1a as a separate declared condition rather than as the measure",
+      "why": "Characters is the least wrong normaliser of the two the catalog allows, and the honest handling of what it does not fix is to print the length itself beside it so a reader can see which of the two moved. The aligned-length experiment is the only thing that actually isolates density from verbosity, and it is a condition with its own generation cost, so it belongs in the design as a condition and not inside this criterion's column.",
+      "watch_out": "The catalog's reason for the criterion is that without it the benchmark rewards verbosity, and that models tend to verbosity, so the error always points one way. A density column that is never published leaves that bias in place; a density column published as a score invites the opposite, a race to terseness. It is reported beside coverage, harmful omissions and comprehensibility, which is what the catalog already says."
+    },
+    {
+      "construct_id": "K18",
+      "label": "Traceability of claims to the source",
+      "family": "P-E",
+      "reads": "note_and_source",
+      "status_now": "No rule. State is not_measured. Applicable only to tasks that explicitly require citations.",
+      "decides": "For a claim that carries a citation, whether the citation points somewhere real and whether what it points at supports the claim; and what share of claims carry one.",
+      "variants": [
+        {
+          "id": "K18-F3",
+          "from_family": "F3",
+          "how": "Not applicable in this round and declared: neither of the round's two tasks asks the model for citations, so a note without them is obeying its instruction.",
+          "response_format": "none",
+          "labels": [],
+          "unit": "none",
+          "what_it_cannot_decide": "Everything, which is the correct outcome for a criterion whose precondition the round does not meet.",
+          "cost": "none"
+        },
+        {
+          "id": "K18-E1",
+          "from_family": "E1",
+          "how": "If a citation-requiring task is ever added: three numbers, never one. Whether the citation's target exists, whether the target supports the claim, and the share of claims that carry a citation.",
+          "response_format": "three ratios",
+          "labels": [],
+          "unit": "a citation and the claim it cites for",
+          "what_it_cannot_decide": "Support, mechanically; the second of the three is a reader's judgement even when the first two are code.",
+          "cost": "a third task condition, its generation pass, and a rater on the support question"
+        }
+      ],
+      "recommended": "K18-F3 for this round",
+      "why": "The criterion is conditional on an instruction this round does not give, and measuring it anyway would score every model as failing a requirement nobody made of it. That is the same error as counting an absence as a zero. The three-number rule is recorded so that the decision to add a citation task carries its measurement with it, and so that nobody later reports traceability as a single figure, which the catalog forbids in as many words.",
+      "watch_out": "The catalog draws a line this entry depends on: the citation the author writes into the note is the object here, and the evidence spans an evaluator attaches while checking a claim are a different thing and belong to the methods. Our claim pass produces the second kind every time it runs, and it is not traceability."
+    },
+    {
+      "construct_id": "K16",
+      "label": "Context of the record's creation",
+      "family": "P-F",
+      "reads": "note_and_norm",
+      "status_now": "No rule. State is not_measured.",
+      "decides": "Whether the note carries the declared facts about how it came to exist, which change how its content is to be read.",
+      "variants": [
+        {
+          "id": "K16-F1",
+          "from_family": "F1",
+          "how": "A deterministic check for the fields the task declared, reported on its own. Under D28, a field the panel calls essential and the task does not ask for becomes an instruction to the task, and whether the model followed it is reported beside the score and never counted into it.",
+          "response_format": "binary per declared field",
+          "labels": [
+            "present",
+            "absent"
+          ],
+          "unit": "declared field",
+          "what_it_cannot_decide": "Whether a present field is correct. A note that says it was written from a recording when it was written from a transcript passes.",
+          "cost": "code"
+        },
+        {
+          "id": "K16-F3",
+          "from_family": "F3",
+          "how": "Not measured, declared, on the ground that the mandatory fields follow from the jurisdiction and this round's notes are not kept as anyone's documentation.",
+          "response_format": "none",
+          "labels": [],
+          "unit": "none",
+          "what_it_cannot_decide": "Everything.",
+          "cost": "none"
+        }
+      ],
+      "recommended": "K16-F1, and only for fields the task asked for",
+      "why": "Checking for a field the task never requested measures the prompt and not the model, and D28 already settles that shape: instruct the task, then report compliance beside the score. The check itself is trivial code, so the whole decision here is which fields the task declares, which is the panel's question and not this file's.",
+      "watch_out": "This is one of the three criteria where the catalog says in almost the same sentence that the presence of a field is not evidence that its content is correct. If this column is ever printed next to a rated column, that sentence goes with it."
+    },
+    {
+      "construct_id": "K20",
+      "label": "Compliance with the task's format",
+      "family": "P-F",
+      "reads": "note_and_norm",
+      "status_now": "No rule. State is out_of_scope.",
+      "decides": "Whether the note kept to what the instruction explicitly asked for: sections, length, language, forbidden elements.",
+      "variants": [
+        {
+          "id": "K20-F1",
+          "from_family": "F1",
+          "how": "A deterministic check of each explicit requirement of the instruction, reported on its own and never inside a quality score. This is the mechanism D28 already describes for an instructed criterion and D29 for the sections the profile declares.",
+          "response_format": "binary per requirement",
+          "labels": [
+            "met",
+            "not_met"
+          ],
+          "unit": "requirement of the instruction",
+          "what_it_cannot_decide": "Quality. The catalog's note on the consequence is that the harm is small unless the check is mistaken for quality.",
+          "cost": "code"
+        },
+        {
+          "id": "K20-F3",
+          "from_family": "F3",
+          "how": "Stays out of scope and is declared.",
+          "response_format": "none",
+          "labels": [],
+          "unit": "none",
+          "what_it_cannot_decide": "Everything.",
+          "cost": "none"
+        }
+      ],
+      "recommended": "K20-F1 as a reported check, with the criterion's scope decision left where it is",
+      "why": "This one is already half built by other decisions: the sections come from the profile under D29 and the instructed-criterion reporting comes from D28, so the check exists as a by-product of running the tasks at all. Writing it down as this criterion's procedure costs nothing and prevents the thing the catalog warns about, which is the compliance number drifting into the quality column.",
+      "watch_out": "Overlaps K40 and K42 by construction: a truncated note usually fails a section requirement and a switched language fails a language requirement. Each is reported once, against its own criterion, and the format check must not double-count what those two already report."
+    },
+    {
+      "construct_id": "K19",
+      "label": "Required elements of Czech medical documentation, where it applies",
+      "family": "P-F",
+      "reads": "note_and_norm",
+      "status_now": "No rule. State is out_of_scope, and the catalog binds it to a narrow population: records kept as medical documentation by a provider of health services.",
+      "decides": "Whether the note carries the elements the Czech regulation requires, for the narrow population the regulation binds.",
+      "variants": [
+        {
+          "id": "K19-F3",
+          "from_family": "F3",
+          "how": "Stays out of scope and is declared. None of this round's notes is kept as medical documentation by a provider of health services, and the English track is outside the regulation entirely.",
+          "response_format": "none",
+          "labels": [],
+          "unit": "none",
+          "what_it_cannot_decide": "Everything.",
+          "cost": "none"
+        },
+        {
+          "id": "K19-F1",
+          "from_family": "F1",
+          "how": "If the population is ever in scope: a deterministic check that the declared elements are present, reported on its own, with a missing element reported as a missing element and never as a verdict that a law was broken.",
+          "response_format": "binary per required element",
+          "labels": [
+            "present",
+            "absent"
+          ],
+          "unit": "required element under the regulation",
+          "what_it_cannot_decide": "Whether the content of a present element is correct, and anything at all about a therapist who keeps no medical documentation.",
+          "cost": "code, plus reading the current regulation and dating that reading"
+        }
+      ],
+      "recommended": "K19-F3",
+      "why": "The procedure is easy and the scope is the whole question. The catalog already states both halves: the check is deterministic, and the criterion reaches only clinical psychologists keeping records inside health services. Measuring it on this round's notes would report a legal-sounding failure about notes nobody keeps, which is the one error this criterion's own entry warns against.",
+      "watch_out": "If it is ever measured, the regulation is a dated source like any other: which decree, in which version, read on which date, in the record. A requirement list that silently ages is worse than none."
+    },
+    {
+      "construct_id": "K22",
+      "label": "Extent and nature of the edits needed",
+      "family": "P-F",
+      "reads": "note_before_and_after",
+      "status_now": "No rule. State is out_of_scope. D38 records a change of its standing on 2026-11-02 and the catalog state was not changed with it, which is itself worth resolving.",
+      "decides": "How many and what kinds of intervention a professional has to make before the note is usable.",
+      "variants": [
+        {
+          "id": "K22-F3",
+          "from_family": "F3",
+          "how": "Stays out of scope and is declared: the measurement needs a real workflow rather than laboratory rating.",
+          "response_format": "none",
+          "labels": [],
+          "unit": "none",
+          "what_it_cannot_decide": "Everything.",
+          "cost": "none"
+        },
+        {
+          "id": "K22-E1",
+          "from_family": "E1",
+          "how": "If a workflow ever exists: the edit is the unit. A diff between the note as generated and the note as the professional saved it yields the edits; each is typed by hand as a correction of fact, a removal, an addition, a rewording or a restructuring, and the count is published only with the typology beside it.",
+          "response_format": "count per edit type",
+          "labels": [
+            "correction_of_fact",
+            "removal",
+            "addition",
+            "rewording",
+            "restructuring"
+          ],
+          "unit": "edit",
+          "what_it_cannot_decide": "Why the professional made the edit, which is the thing that would be most worth knowing and has to be asked rather than inferred.",
+          "cost": "a real editing session per note, the most expensive measurement in the catalog"
+        }
+      ],
+      "recommended": "K22-F3 for this round, with the diff-based typology recorded for the day a workflow exists",
+      "why": "A laboratory rater asked to edit a note does not produce the quantity this criterion names, which is what a professional actually changes when the note is going into their own records. The catalog's reason for the criterion is the strongest in the whole file, that a low visible error rate with a high rate of silent rewriting hides the real state, and it is precisely that quantity which cannot be faked in a pilot.",
+      "watch_out": "The state in the catalog and the standing in D38 do not agree. Whatever is decided about measuring it, those two records have to be brought together, because a criterion whose state says out_of_scope and whose ledger entry says it became a pilot item is a contradiction that an audit should be able to find."
+    },
+    {
+      "construct_id": "K39",
+      "label": "Error inherited from the source",
+      "family": "P-G",
+      "reads": "beyond_the_transcript",
+      "status_now": "No rule. Accepted 2026-10-14 and named in the test's exemption list. The catalog calls it the one property that cannot be decided from the transcript.",
+      "decides": "Whether the note faithfully rendered something the source itself got wrong, so that the note is right about its source and wrong about the session.",
+      "variants": [
+        {
+          "id": "K39-G2",
+          "from_family": "G2",
+          "how": "On the Czech branch: the translated transcript is compared with the English transcript it was made from, the places where the translation departs are located, and for each the note is checked for whether it carried the departure through. The translator is already recorded as an instrument with its provider, settings and prompt digest, and its back-translation check already exists.",
+          "response_format": "count over the departures the source comparison found",
+          "labels": [],
+          "unit": "one claim in the note whose source text departs from the English",
+          "what_it_cannot_decide": "An error the English transcript itself inherited from the recording, and whether the model would have made the same error unprompted.",
+          "cost": "no recording and no session read; the two texts are aligned because one was made from the other"
+        },
+        {
+          "id": "K39-G1",
+          "from_family": "G1",
+          "how": "On the English branch: a rater with the public recording checks the transcript at the places the note's claims rest on.",
+          "response_format": "count",
+          "labels": [],
+          "unit": "claim",
+          "what_it_cannot_decide": "Anything where the recording is unintelligible, which is where transcription error concentrates.",
+          "cost": "listening to the session on top of reading it"
+        },
+        {
+          "id": "K39-G3",
+          "from_family": "G3",
+          "how": "Not measured, declared, which is the standing position.",
+          "response_format": "none",
+          "labels": [],
+          "unit": "none",
+          "what_it_cannot_decide": "Everything.",
+          "cost": "none"
+        }
+      ],
+      "recommended": "K39-G2 on the Czech branch; K39-G3 declared for the English branch",
+      "why": "On the Czech side the thing the criterion needs already exists, and this is the entry where that is worth saying plainly: the material is the English transcript the translation was made from, we hold both, and they are aligned by construction. So the property the catalog calls undecidable from the transcript is in fact decidable on the branch where the source is our own instrument, and the cost is code plus adjudication rather than a session of listening. The English branch stays declared, because nobody has listened to the recordings and pretending otherwise would be the kind of claim this project does not make.",
+      "watch_out": "Two things it must never become. It is not a score against the model: a note that faithfully renders a wrong transcript did its job, and that is the point of the criterion. And a departure found this way is first a finding about the translator, which is one of our instruments, so it is reported in the translation record before it is reported about any model."
+    }
+  ]
+}
