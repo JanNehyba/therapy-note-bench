@@ -1,6 +1,6 @@
 {
   "id": "therapy-note-construct-review",
-  "version": "2.31.0",
+  "version": "2.32.0",
   "status": "protocol_amended_before_pilot_search_partially_executed",
   "recorded_date": "2026-10-14",
   "aim": {
@@ -226,9 +226,13 @@
       "reported_per": "operational item, language and purpose; disagreements retained",
       "masking": "no model identity, no automatic verdicts, no other rater's answers",
       "time": "actual rating time recorded per rater and per note; the confirmatory sample is derived from it",
-      "counts": "the development pilot rates its balanced human sample; counts for the confirmatory study are fixed in a later amendment from the pilot's timing and agreement, not here (audit A10)",
+      "counts": "The dry run rates its balanced human sample; its counts are unique_decisions, blind_repeats and human_hours above. The agreement study's counts are in pilot.agreement_study, fixed by D51 from the investigator's design rather than from a measurement, because the quantity they rest on is a convention about agreement and not an estimate. What is still measured rather than chosen is the time one item costs, which the dry run reports and which decides whether the study's sheets fit a working day; counts for the confirmatory study remain for a later amendment (audit A10).",
       "interpretation": "A feasibility anchor for the rating task on development notes; not confirmatory validation, model ranking or clinical validation",
-      "estimate_note": "The 2026-09-13 estimate of about 25 notes per rater preceded the fixed cohorts and is superseded by the measured design"
+      "estimate_note": "The 2026-09-13 estimate of about 25 notes per rater preceded the fixed cohorts and is superseded by the measured design",
+      "stages": [
+        "dry run: the notes of human_note_sample, inside the investigator's own human_hours. It measures what one item costs in minutes and finds the defects in the sheet before a colleague spends a day on it. It is not a source of agreement and was never able to be one: agreement is reported per item and this run has too few notes for any single item.",
+        "agreement study: pilot.agreement_study. Two raters over fifty notes, every note rated by both. This is the only stage that can report agreement per item, and the only one whose rater pool is outside this repository."
+      ]
     },
     "purposes_out_of_scope": [
       {
@@ -275,6 +279,65 @@
       "what_it_costs": "The four section names are this project's own and no source stands behind them, so a criterion about structure or about placing content in the right section is measured against our form rather than against a documented one. SOAP would have carried a literature and TN-Eval's comparability with it.",
       "not_comparable_with_generation_1": "Generation 1 generates SOAP, reproduced verbatim from TN-Eval, and iCARE's own instrument. Nothing crosses: a different prompt is a different instrument, which is the rule the leaderboard already enforces through prompt_version.",
       "where_it_is_read": "pilot.plan refuses a format that is not this one. Until 2026-10-22 it took the format from an optional key in the selection file and fell back to 'sections' when the key was absent, so the structure of every generated note was a default argument and no amendment had ever decided it."
+    },
+    "agreement_study": {
+      "decided_by": "D51",
+      "status": "not_run",
+      "raters": 2,
+      "notes": 50,
+      "double_coded": "Every note is rated by both raters. Agreement is reported per item, so each item needs its own units and the number of notes does not divide between the items on the sheet.",
+      "what_a_rater_reads": "The note alone. No transcript of the session, which is the first filter on what may be asked (D51): a reader who has not seen the session cannot judge whether the note is true to it.",
+      "sheets": [
+        {
+          "id": "content",
+          "rater": "a clinician",
+          "scale": "1 to 5, where 1 is does not hold at all and 5 is holds without reservation",
+          "construct_ids": [
+            "K12",
+            "K13",
+            "K14",
+            "K17",
+            "K30",
+            "K33",
+            "K35",
+            "K36"
+          ],
+          "global_question_ids": [
+            "K21",
+            "K23"
+          ],
+          "wording_status": "A first draft, in Czech, read back by the investigator before it goes to anyone. The wording of K12, K13 and K14 is taken from S2's Table 1 and of K33 from S4's item 9; the other four are ours and are marked as ours on the sheet."
+        },
+        {
+          "id": "language",
+          "rater": "a native speaker of Czech, not necessarily a clinician",
+          "scale": "1 to 5, where 1 is does not hold at all and 5 is holds without reservation",
+          "construct_ids": [
+            "K41",
+            "K43",
+            "K44",
+            "K46",
+            "K48"
+          ],
+          "global_question_ids": [],
+          "wording_status": "A first draft, in Czech, ours throughout, read back before it is sent."
+        }
+      ],
+      "how_many_items": "Counted from each sheet's construct_ids and stated nowhere else. A sheet's size written beside its list is a number that goes stale the first time the list changes.",
+      "item_ceiling": {
+        "rule": "No sheet carries more rated items than the instrument this project reads as nearest.",
+        "borrowed_from": "S2 settled on nine attributes and S4's instrument carries nine items. Two instruments developed independently for the same job arrived at the same size, and that size is taken as the ceiling rather than one of our own.",
+        "status": "A convention with a named source, not a measured limit, and declared as one wherever it is used. The annotation literature recommends no maximum: what it reports is that agreement falls as a scheme grows, with the advice that a scheme be as sparse as it can be. That reading is from 2026-11-21 and is not yet in the review ledger, so nothing here rests on it.",
+        "precedent": "D17, which took TN-Eval's five importance grades verbatim rather than inventing grades."
+      },
+      "why_two_sheets": "The items need two qualifications. Judging whether a note reads as Czech a therapist would write needs a native speaker and not a clinician; judging whether the client's experience is in the note needs a clinician. One sheet holding both would also pass the ceiling above.",
+      "why_the_global_questions_sit_apart": "K21 and K23 are recorded in the catalog as practical outcomes and not as constructs: they ask what the reader would do, not what the text is. They are asked once per note, after the rated items, and are never averaged into them.",
+      "time_inputs": {
+        "minutes_to_read_a_note": 4,
+        "minutes_an_item": 0.5,
+        "status": "Both are the assistant's estimates and neither is measured. The hours a sheet costs follow from them and from the lists above and are computed where they are needed rather than written here. The dry run replaces both numbers with measured ones, which is what it is for."
+      },
+      "what_it_cannot_measure": "Every criterion that needs the session: the whole of faithfulness and coverage, which is also the only block this round can measure with a judge. No human anchor exists for it and none is planned in this study, so no claim about the judge agreeing with a person may be made about that block. docs/limitations.md carries the sentence."
     }
   },
   "data": {
@@ -346,8 +409,8 @@
     "review_completion": "Only executed searches and verified decisions count as completed; blocked sources remain named gaps",
     "scope": "Report selected and required methods, planned/applicable/assessed units, and incomplete critical-error assessment even in public aggregates"
   },
-  "supersedes": "2.30.0",
-  "amendment_reason": "D40: six live sentences describing a panel of three and three saying an eight-note human sample are brought to the design in force, which has been four of each since 2026-10-22. One of them under-counted the pairwise kappas the protocol promises to publish, because four raters have six pairs and the sentence said three. No rule and no threshold changes; the decision ledger keeps saying three wherever three was the decision.",
+  "supersedes": "2.31.0",
+  "amendment_reason": "D51: the human anchor was one run of four notes, and the investigator read it as what it is, a run that cannot report agreement for anything. Agreement is reported per item, so every item needs its own units whatever the sheet's size, and four notes cannot be fifty. The four-note run stays as a dry run in the investigator's own hours and the agreement study becomes its own block with his design: two raters, fifty notes, each note rated by both, and a rater who reads the note and not the session. No measure's definition changes and no criterion is adopted.",
   "retrieval_gaps": "Record reports not retrieved separately from full-text eligibility exclusions; unavailable databases remain named gaps",
   "expert_inputs": "May enter throughout development. Later support does not rewrite historical origin; author or colleague proposals do not imply consensus.",
   "registration": {
@@ -1144,6 +1207,21 @@
       "why": "His words: 'pokud vime, tak bych to sjednotil v dokumentu, ze to budou vsechno modely e-infra ... sice je to jen u internich dat, ale dava smysl to mit stejne'. The real Czech branch (D49) exists to check that what holds on the translation holds on real sessions, and that comparison is only readable if the same judges scored both.",
       "what_it_costs": "Generation 1 checked only Google and OpenAI models against the therapists (docs/judges.json); no e-INFRA model has ever been checked as a judge, so that check comes before anything else and its result may undo this entry. Every judge is also a model under test, so its preference for its own family has to be measured on every table rather than now and then. And all judging lands on the investigator's e-INFRA key, which is why the batched style pipeline.score already uses, one call per note, matters here; judge_question_granularity compares it with one call per item before it is relied on.",
       "what_it_does_not_change": "Generation 1's tables and judges, and the pilot's two judge families."
+    },
+    {
+      "id": "D51",
+      "date": "2026-11-21",
+      "origin": "investigator",
+      "decision": "The human anchor is two raters over fifty notes, every note rated by both, and a rater reads the note alone. What may be asked of a rater is therefore bounded by what the note shows, which is the first filter on the criteria; the filters after it are the ones a deterministic check decides, the ones out of scope or without evidence, the ones that are practical outcomes rather than rated items, and the qualification a rater needs. What comes out is two sheets, listed in pilot.agreement_study, each inside a ceiling borrowed from the two nine-item instruments this review read in full.",
+      "replaces": "The four-note run as the whole of the human anchor, and the reading of unique_decisions as the size of an agreement study. That budget spent over fifty notes would buy two criteria and spent over four notes it buys agreement on none, which is what the investigator read when he called the block wrong. The run itself stays, as a dry run in his own hours.",
+      "affects": [
+        "pilot.human_anchor",
+        "pilot.agreement_study",
+        "pilot.unique_decisions"
+      ],
+      "why": "His words, on the design: 'ja mysle ze dva lidi budou mit 50 zapisu a na nich budou hodnotit 2 az 12 kriterii u kazdeho zapisu'; on what a rater reads: 'anotatori budou cist jen zapisy, nejsou schopni cist transkripty, to je prvni filtr pro kategorie'; and on this block of the protocol: 'protokol je blbost to klidne prepis'. He also asked for the upper limit on how many items one rater can hold to come from the literature rather than from a guess, which is what item_ceiling answers and what it declares itself to be.",
+      "what_it_costs": "The transcript-bound criteria lose their human anchor, and that is the block the instrument is built around. The study reports agreement for what a reader of the note can answer and nothing for faithfulness or coverage. It also costs about a working day per rater instead of the hours the dry run costs, and those are other people's days, not the investigator's, so the study cannot start until two raters have agreed to spend them.",
+      "what_it_does_not_change": "The dry run's counts and everything derived from them, including judge_question_granularity, which still runs on human_note_sample. No criterion is adopted here: the sheets name candidates, the wording is a draft, and catalog/procedure-variants.json still holds the alternatives each one was chosen from."
     }
   ],
   "content_validity": {

@@ -342,14 +342,22 @@ removed with K19 on 2026-10-05. The protocol records
 the executable count at freeze rather than capping it. The registry refuses to
 freeze while any used subject lacks an accepted decision.
 
-The feasibility pilot (protocol 2.31.0) freezes eight generation jobs over two
+The feasibility pilot (protocol 2.32.0) freezes eight generation jobs over two
 cohorts, two English AnnoMI conversations and their Czech translations, two
 purposes and two generator families, and balances a four-note human sample across
-them. The design allows sixteen and one purpose implementable today gives eight, until the therapeutic note has a profile to generate from (D27). Two Czech psychologists, neither the instrument author, rate under a
+them. The design allows sixteen and one purpose implementable today gives eight, until the therapeutic note has a profile to generate from (D27). Two Czech experts in the field, neither the instrument author, rate under a
 crossover over languages, an overlap block rated by both in the same language as
 the only source of between-rater agreement, and blinded repeats for within-rater
 agreement; agreement is reported per item as Gwet's AC1 or AC2. The human budget
-is 150 annotation units, 120 unique and 30 repeats, within 8 to 12 hours. The
+is 150 annotation units, 120 unique and 30 repeats, within 8 to 12 hours. That
+run is a dry run: it measures what one item costs in minutes and finds the
+defects in the sheet, and it is too small to report agreement for any one
+item. Agreement comes from a second stage, two raters over fifty notes with
+every note rated by both, each rater reading the note and not the session, on
+two sheets divided by the qualification their items need (D51). A rater who
+has not seen the session cannot judge whether the note is true to it, so the
+faithfulness and coverage items have no human anchor in either stage and no
+claim that the judge agrees with a person is made for them. The
 pilot asks of each measurement whether it can be performed, whether raters
 agree, whether it discriminates or sits at a ceiling, and what it costs; the
 protocol forbids dropping a measurement because systems do not differ on it. It
