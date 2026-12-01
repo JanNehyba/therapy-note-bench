@@ -220,48 +220,49 @@ CSS = """
   @page { size: A4; margin: 17mm 15mm 15mm; }
   @page :first { margin-top: 15mm; }
 
-  /* The page follows the reader's theme, because the figures inside it always
-     did. Each inlined SVG carries its own `prefers-color-scheme` block, so on a
-     dark-mode browser every title, model name and value turned near-white while
-     the page around them stayed `#fff` -- four figures at about 1.05:1 contrast,
-     which is invisible. The tokens move together now, and `color-scheme` tells
-     the browser to paint its own furniture to match. */
+  /* Colours and type come from Jan Nehyba's design system (`jn/tokens.css`,
+     linked before this sheet), and the page follows the reader's theme,
+     because the figures inside it always did: each inlined SVG carries its own
+     `prefers-color-scheme` block. The names below are the ones the rules were
+     written against; each points at a `--jn-*` token. */
   :root {
     color-scheme: light dark;
-    --fg: #1a1a19; --muted: #57574f; --line: #dcdcd5; --accent: #00806a;
-    --warn: #8a5a00; --chip: #f2f2ec; --bg: #fff;
+    --fg: var(--jn-ink); --head: var(--jn-head); --muted: var(--jn-ink-2);
+    --line: var(--jn-rule); --accent: var(--jn-link); --chip: var(--jn-paper-2);
+    --bg: var(--jn-paper);
+    --warn: color-mix(in srgb, var(--jn-chart-2) 60%, var(--jn-ink));
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --fg: #e8e8e4; --muted: #9a9a94; --line: #2c2e31; --accent: #22a184;
-      --warn: #d0a24a; --chip: #26282b; --bg: #1a1a19;
-    }
-  }
-  /* Print is paper: a dark page would put white text on white. */
+  @media (prefers-color-scheme: dark) { :root { --warn: var(--jn-chart-2); } }
+  /* Print is paper: a dark page would put white text on white, so the tokens
+     go back to the system's light values. */
   @media print {
     :root {
-      --fg: #1a1a19; --muted: #57574f; --line: #dcdcd5; --accent: #00806a;
-      --warn: #8a5a00; --chip: #f2f2ec; --bg: #fff;
+      color-scheme: light;
+      --jn-paper: #ffffff; --jn-paper-2: #f5f7fb; --jn-ink: #161e35; --jn-ink-2: #525a6f;
+      --jn-head: #13236e; --jn-rule: #dadee6; --jn-link: #273fbe;
     }
   }
+  ::selection { background: var(--jn-sel); color: var(--jn-ink); }
   * { box-sizing: border-box; }
   body {
     margin: 0; color: var(--fg); background: var(--bg);
-    font: 10.5pt/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font: 10.5pt/1.55 var(--jn-font);
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
   }
   main { max-width: 178mm; margin: 0 auto; padding: 0 12px; }
 
-  h1 { font-size: 21pt; line-height: 1.15; margin: 0 0 4pt; letter-spacing: -.015em; }
+  h1 { font-size: 23pt; line-height: 1.12; margin: 0 0 6pt; letter-spacing: var(--jn-h1-tr);
+       font-weight: var(--jn-h1-w); color: var(--head); }
   h2 {
-    font-size: 13pt; margin: 20pt 0 5pt; letter-spacing: -.01em;
+    font-size: 14pt; margin: 20pt 0 5pt; letter-spacing: var(--jn-h3-tr);
+    font-weight: var(--jn-h3-w); color: var(--head);
     padding-bottom: 3pt; border-bottom: 1px solid var(--line);
   }
-  h3 { font-size: 11pt; margin: 13pt 0 3pt; }
+  h3 { font-size: 11.5pt; margin: 13pt 0 3pt; font-weight: 560; color: var(--head); }
   p { margin: 0 0 7pt; }
   a { color: var(--accent); text-decoration: none; }
-  code { font: 9.4pt ui-monospace, SFMono-Regular, Consolas, monospace; }
-  strong { font-weight: 650; }
+  code { font: 9.4pt var(--jn-font); }
+  strong { font-weight: 600; }
 
   .lede { font-size: 12pt; line-height: 1.45; color: var(--muted); margin: 0 0 12pt; }
   .meta { font-size: 8.6pt; color: var(--muted); margin: 0 0 14pt; }
@@ -272,11 +273,11 @@ CSS = """
   .claims { display: grid; gap: 7pt; margin: 10pt 0 14pt; }
   .claim {
     display: grid; grid-template-columns: 30mm 1fr; gap: 9pt;
-    padding: 7pt 9pt; border: 1px solid var(--line); border-radius: 5pt;
+    padding: 7pt 9pt; border: 1px solid var(--line); border-radius: var(--jn-radius);
     break-inside: avoid;
   }
   .claim .figure {
-    font-size: 15pt; font-weight: 650; line-height: 1.1; color: var(--accent);
+    font-size: 15pt; font-weight: 560; line-height: 1.1; color: var(--head);
   }
   .claim .figure small { display: block; font-size: 8.2pt; font-weight: 400; color: var(--muted); }
   .claim p { margin: 0; }
@@ -306,8 +307,7 @@ CSS = """
      "plus one rating per sente". */
   @media print { .scroll { overflow-x: visible; } }
   th, td { text-align: left; padding: 3.5pt 6pt; border-bottom: 1px solid var(--line); }
-  th { font-weight: 650; font-size: 8.4pt; text-transform: uppercase; letter-spacing: .04em;
-       color: var(--muted); }
+  th { font-weight: 560; font-size: 8.8pt; color: var(--muted); }
   td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   tr.human td { background: var(--chip); }
 
@@ -317,6 +317,20 @@ CSS = """
   .rule { border: 0; border-top: 1px solid var(--line); margin: 16pt 0 0; }
   .page-break { break-before: page; }
   h2, h3 { break-after: avoid; }
+
+  /* The site's pages, above the document on screen; on paper it is gone. */
+  .site-bar {
+    max-width: 178mm; margin: 0 auto 18pt; padding: 14pt 12px 6pt;
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+    gap: 4pt 14pt; border-bottom: 1px solid var(--line); font-size: 10pt;
+  }
+  .site-bar .site-name { color: var(--head); font-size: 12pt; font-weight: 460; }
+  .site-bar ul { list-style: none; margin: 0; padding: 0;
+                display: flex; flex-wrap: wrap; gap: 2pt 14pt; }
+  .site-bar li { margin: 0; }
+  .site-bar a:hover { text-decoration: underline; }
+  .site-bar a[aria-current] { color: var(--head); text-decoration: underline; }
+  @media print { .site-bar { display: none; } }
 """
 
 
@@ -1463,12 +1477,32 @@ def how_to_check(data: Data) -> str:
 """
 
 
+# Jan Nehyba's design system, copied into docs/jn by its sync tool: the
+# Literata face and the colour tokens. Paths are relative to docs/.
+DESIGN_HEAD = (
+    '<link rel="preload" href="jn/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>\n'
+    '<link rel="stylesheet" href="jn/tokens.css">\n'
+)
+SITE_BAR = (
+    '<header class="site-bar"><a class="site-name" href="index.html">therapy-note-bench</a>\n'
+    '<nav aria-label="Pages"><ul><li><a href="index.html">Leaderboard</a></li>'
+    '<li><a href="brief.html" aria-current="page">How to read the results</a></li>'
+    '<li><a href="methods.html">How it was measured</a></li>'
+    '<li><a href="gen2-catalog.html">Generation 2</a></li>'
+    '<li><a href="https://github.com/JanNehyba/therapy-note-bench">Code and data</a></li>'
+    "</ul></nav></header>\n"
+)
+
+
 def render(data: Data) -> str:
     return (
         '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
         "<title>therapy-note-bench &mdash; what a leaderboard can tell you</title>\n"
-        f"<style>{CSS}</style>\n</head>\n<body>\n<main>\n"
+        + DESIGN_HEAD
+        + f"<style>{CSS}</style>\n</head>\n<body>\n"
+        + SITE_BAR
+        + "<main>\n"
         + front(data)
         + what_was_measured(data)
         + the_judges(data)

@@ -4,52 +4,55 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>therapy-note-bench &mdash; what a leaderboard can tell you</title>
+<link rel="preload" href="jn/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="jn/tokens.css">
 <style>
   @page { size: A4; margin: 17mm 15mm 15mm; }
   @page :first { margin-top: 15mm; }
 
-  /* The page follows the reader's theme, because the figures inside it always
-     did. Each inlined SVG carries its own `prefers-color-scheme` block, so on a
-     dark-mode browser every title, model name and value turned near-white while
-     the page around them stayed `#fff` -- four figures at about 1.05:1 contrast,
-     which is invisible. The tokens move together now, and `color-scheme` tells
-     the browser to paint its own furniture to match. */
+  /* Colours and type come from Jan Nehyba's design system (`jn/tokens.css`,
+     linked before this sheet), and the page follows the reader's theme,
+     because the figures inside it always did: each inlined SVG carries its own
+     `prefers-color-scheme` block. The names below are the ones the rules were
+     written against; each points at a `--jn-*` token. */
   :root {
     color-scheme: light dark;
-    --fg: #1a1a19; --muted: #57574f; --line: #dcdcd5; --accent: #00806a;
-    --warn: #8a5a00; --chip: #f2f2ec; --bg: #fff;
+    --fg: var(--jn-ink); --head: var(--jn-head); --muted: var(--jn-ink-2);
+    --line: var(--jn-rule); --accent: var(--jn-link); --chip: var(--jn-paper-2);
+    --bg: var(--jn-paper);
+    --warn: color-mix(in srgb, var(--jn-chart-2) 60%, var(--jn-ink));
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --fg: #e8e8e4; --muted: #9a9a94; --line: #2c2e31; --accent: #22a184;
-      --warn: #d0a24a; --chip: #26282b; --bg: #1a1a19;
-    }
-  }
-  /* Print is paper: a dark page would put white text on white. */
+  @media (prefers-color-scheme: dark) { :root { --warn: var(--jn-chart-2); } }
+  /* Print is paper: a dark page would put white text on white, so the tokens
+     go back to the system's light values. */
   @media print {
     :root {
-      --fg: #1a1a19; --muted: #57574f; --line: #dcdcd5; --accent: #00806a;
-      --warn: #8a5a00; --chip: #f2f2ec; --bg: #fff;
+      color-scheme: light;
+      --jn-paper: #ffffff; --jn-paper-2: #f5f7fb; --jn-ink: #161e35; --jn-ink-2: #525a6f;
+      --jn-head: #13236e; --jn-rule: #dadee6; --jn-link: #273fbe;
     }
   }
+  ::selection { background: var(--jn-sel); color: var(--jn-ink); }
   * { box-sizing: border-box; }
   body {
     margin: 0; color: var(--fg); background: var(--bg);
-    font: 10.5pt/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font: 10.5pt/1.55 var(--jn-font);
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
   }
   main { max-width: 178mm; margin: 0 auto; padding: 0 12px; }
 
-  h1 { font-size: 21pt; line-height: 1.15; margin: 0 0 4pt; letter-spacing: -.015em; }
+  h1 { font-size: 23pt; line-height: 1.12; margin: 0 0 6pt; letter-spacing: var(--jn-h1-tr);
+       font-weight: var(--jn-h1-w); color: var(--head); }
   h2 {
-    font-size: 13pt; margin: 20pt 0 5pt; letter-spacing: -.01em;
+    font-size: 14pt; margin: 20pt 0 5pt; letter-spacing: var(--jn-h3-tr);
+    font-weight: var(--jn-h3-w); color: var(--head);
     padding-bottom: 3pt; border-bottom: 1px solid var(--line);
   }
-  h3 { font-size: 11pt; margin: 13pt 0 3pt; }
+  h3 { font-size: 11.5pt; margin: 13pt 0 3pt; font-weight: 560; color: var(--head); }
   p { margin: 0 0 7pt; }
   a { color: var(--accent); text-decoration: none; }
-  code { font: 9.4pt ui-monospace, SFMono-Regular, Consolas, monospace; }
-  strong { font-weight: 650; }
+  code { font: 9.4pt var(--jn-font); }
+  strong { font-weight: 600; }
 
   .lede { font-size: 12pt; line-height: 1.45; color: var(--muted); margin: 0 0 12pt; }
   .meta { font-size: 8.6pt; color: var(--muted); margin: 0 0 14pt; }
@@ -60,11 +63,11 @@
   .claims { display: grid; gap: 7pt; margin: 10pt 0 14pt; }
   .claim {
     display: grid; grid-template-columns: 30mm 1fr; gap: 9pt;
-    padding: 7pt 9pt; border: 1px solid var(--line); border-radius: 5pt;
+    padding: 7pt 9pt; border: 1px solid var(--line); border-radius: var(--jn-radius);
     break-inside: avoid;
   }
   .claim .figure {
-    font-size: 15pt; font-weight: 650; line-height: 1.1; color: var(--accent);
+    font-size: 15pt; font-weight: 560; line-height: 1.1; color: var(--head);
   }
   .claim .figure small { display: block; font-size: 8.2pt; font-weight: 400; color: var(--muted); }
   .claim p { margin: 0; }
@@ -94,8 +97,7 @@
      "plus one rating per sente". */
   @media print { .scroll { overflow-x: visible; } }
   th, td { text-align: left; padding: 3.5pt 6pt; border-bottom: 1px solid var(--line); }
-  th { font-weight: 650; font-size: 8.4pt; text-transform: uppercase; letter-spacing: .04em;
-       color: var(--muted); }
+  th { font-weight: 560; font-size: 8.8pt; color: var(--muted); }
   td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   tr.human td { background: var(--chip); }
 
@@ -105,9 +107,25 @@
   .rule { border: 0; border-top: 1px solid var(--line); margin: 16pt 0 0; }
   .page-break { break-before: page; }
   h2, h3 { break-after: avoid; }
+
+  /* The site's pages, above the document on screen; on paper it is gone. */
+  .site-bar {
+    max-width: 178mm; margin: 0 auto 18pt; padding: 14pt 12px 6pt;
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+    gap: 4pt 14pt; border-bottom: 1px solid var(--line); font-size: 10pt;
+  }
+  .site-bar .site-name { color: var(--head); font-size: 12pt; font-weight: 460; }
+  .site-bar ul { list-style: none; margin: 0; padding: 0;
+                display: flex; flex-wrap: wrap; gap: 2pt 14pt; }
+  .site-bar li { margin: 0; }
+  .site-bar a:hover { text-decoration: underline; }
+  .site-bar a[aria-current] { color: var(--head); text-decoration: underline; }
+  @media print { .site-bar { display: none; } }
 </style>
 </head>
 <body>
+<header class="site-bar"><a class="site-name" href="index.html">therapy-note-bench</a>
+<nav aria-label="Pages"><ul><li><a href="index.html">Leaderboard</a></li><li><a href="brief.html" aria-current="page">How to read the results</a></li><li><a href="methods.html">How it was measured</a></li><li><a href="gen2-catalog.html">Generation 2</a></li><li><a href="https://github.com/JanNehyba/therapy-note-bench">Code and data</a></li></ul></nav></header>
 <main>
 
   <h1>What a leaderboard of clinical-note models can and cannot tell you</h1>
@@ -265,38 +283,39 @@
      else&rsquo;s.</p>
   <figure><svg xmlns="http://www.w3.org/2000/svg" class="fig" width="900" height="764" viewBox="0 0 900 764" role="img" aria-label="16 of 21 systems change place">
 <style>
-  .fig { font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  .fig text { fill: #1a1a19; }
-  .fig .muted { fill: #6b6b66; }
-  .fig .rule { stroke: #e2e2dd; stroke-width: 1; }
-  .fig .title { font-size: 17px; font-weight: 650; letter-spacing: -.01em; }
-  .fig .sub { font-size: 13px; fill: #6b6b66; }
-  .fig .note { font-size: 11.5px; fill: #6b6b66; }
+  .fig { font: 13px/1.4 Literata, "Iowan Old Style", Charter, Georgia, serif; }
+  .fig text { fill: #161e35; }
+  .fig .muted { fill: #525a6f; }
+  .fig .rule { stroke: #dadee6; stroke-width: 1; }
+  .fig .title { font-size: 17px; font-weight: 560; fill: #13236e; }
+  .fig .sub { font-size: 13px; fill: #525a6f; }
+  .fig .note { font-size: 11.5px; fill: #525a6f; }
   .fig .name { font-size: 12px; }
-  .fig .value { font-size: 11.5px; fill: #6b6b66; font-variant-numeric: tabular-nums; }
-  .fig .a { stroke: #00806a; }
-  .fig .b { stroke: #c05a10; }
-  .fig .fill-a { fill: #00806a; }
-  .fig .fill-b { fill: #c05a10; }
-  .fig .flat { stroke: #b8b8b1; }
-  .fig .fill-flat { fill: #b8b8b1; }
-  .fig .band { fill: #f0f0eb; }
+  .fig .value { font-size: 11.5px; fill: #525a6f; font-variant-numeric: tabular-nums; }
+  .fig .a { stroke: #2a44bc; }
+  .fig .b { stroke: #a1781d; }
+  .fig .fill-a { fill: #2a44bc; }
+  .fig .fill-b { fill: #a1781d; }
+  .fig .flat { stroke: #a0a4ae; }
+  .fig .fill-flat { fill: #a0a4ae; }
+  .fig .band { fill: #f5f7fb; }
   /* The ring that keeps overlapping marks apart is the *surface*, so it has to
      flip with the theme. Written as a literal it put a white halo on every dot
      in dark mode. */
-  .fig .ring { stroke: #fcfcfb; }
+  .fig .ring { stroke: #ffffff; }
   @media (prefers-color-scheme: dark) {
-    .fig text { fill: #e8e8e4; }
-    .fig .muted, .fig .sub, .fig .note, .fig .value { fill: #9a9a94; }
-    .fig .rule { stroke: #2c2e31; }
-    .fig .a { stroke: #22a184; }
-    .fig .b { stroke: #c9701f; }
-    .fig .fill-a { fill: #22a184; }
-    .fig .fill-b { fill: #c9701f; }
-    .fig .flat { stroke: #55554f; }
-    .fig .fill-flat { fill: #55554f; }
-    .fig .band { fill: #26282b; }
-    .fig .ring { stroke: #1a1a19; }
+    .fig text { fill: #e5e8ef; }
+    .fig .title { fill: #d1ddff; }
+    .fig .muted, .fig .sub, .fig .note, .fig .value { fill: #aab1c2; }
+    .fig .rule { stroke: #292e38; }
+    .fig .a { stroke: #95b1fe; }
+    .fig .b { stroke: #dc9e12; }
+    .fig .fill-a { fill: #95b1fe; }
+    .fig .fill-b { fill: #dc9e12; }
+    .fig .flat { stroke: #52555e; }
+    .fig .fill-flat { fill: #52555e; }
+    .fig .band { fill: #161922; }
+    .fig .ring { stroke: #10131a; }
   }
 </style>
 <text class="title" x="0" y="22">Two judges agree on 124 of the 127 pairs they can separate — and 16 of 21 systems still change place</text><text class="sub" x="0" y="43">Same notes, same rubric, same 23 criteria. Ordered by Completeness. A position is a place in a queue, not a measurement.</text>
@@ -401,38 +420,39 @@
      fills the second, and the best of them manages it in eight of the eleven sessions where an expert did.</p>
   <figure><svg xmlns="http://www.w3.org/2000/svg" class="fig" width="880" height="702" viewBox="0 0 880 702" role="img" aria-label="Looking back against looking forward, per model">
 <style>
-  .fig { font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  .fig text { fill: #1a1a19; }
-  .fig .muted { fill: #6b6b66; }
-  .fig .rule { stroke: #e2e2dd; stroke-width: 1; }
-  .fig .title { font-size: 17px; font-weight: 650; letter-spacing: -.01em; }
-  .fig .sub { font-size: 13px; fill: #6b6b66; }
-  .fig .note { font-size: 11.5px; fill: #6b6b66; }
+  .fig { font: 13px/1.4 Literata, "Iowan Old Style", Charter, Georgia, serif; }
+  .fig text { fill: #161e35; }
+  .fig .muted { fill: #525a6f; }
+  .fig .rule { stroke: #dadee6; stroke-width: 1; }
+  .fig .title { font-size: 17px; font-weight: 560; fill: #13236e; }
+  .fig .sub { font-size: 13px; fill: #525a6f; }
+  .fig .note { font-size: 11.5px; fill: #525a6f; }
   .fig .name { font-size: 12px; }
-  .fig .value { font-size: 11.5px; fill: #6b6b66; font-variant-numeric: tabular-nums; }
-  .fig .a { stroke: #00806a; }
-  .fig .b { stroke: #c05a10; }
-  .fig .fill-a { fill: #00806a; }
-  .fig .fill-b { fill: #c05a10; }
-  .fig .flat { stroke: #b8b8b1; }
-  .fig .fill-flat { fill: #b8b8b1; }
-  .fig .band { fill: #f0f0eb; }
+  .fig .value { font-size: 11.5px; fill: #525a6f; font-variant-numeric: tabular-nums; }
+  .fig .a { stroke: #2a44bc; }
+  .fig .b { stroke: #a1781d; }
+  .fig .fill-a { fill: #2a44bc; }
+  .fig .fill-b { fill: #a1781d; }
+  .fig .flat { stroke: #a0a4ae; }
+  .fig .fill-flat { fill: #a0a4ae; }
+  .fig .band { fill: #f5f7fb; }
   /* The ring that keeps overlapping marks apart is the *surface*, so it has to
      flip with the theme. Written as a literal it put a white halo on every dot
      in dark mode. */
-  .fig .ring { stroke: #fcfcfb; }
+  .fig .ring { stroke: #ffffff; }
   @media (prefers-color-scheme: dark) {
-    .fig text { fill: #e8e8e4; }
-    .fig .muted, .fig .sub, .fig .note, .fig .value { fill: #9a9a94; }
-    .fig .rule { stroke: #2c2e31; }
-    .fig .a { stroke: #22a184; }
-    .fig .b { stroke: #c9701f; }
-    .fig .fill-a { fill: #22a184; }
-    .fig .fill-b { fill: #c9701f; }
-    .fig .flat { stroke: #55554f; }
-    .fig .fill-flat { fill: #55554f; }
-    .fig .band { fill: #26282b; }
-    .fig .ring { stroke: #1a1a19; }
+    .fig text { fill: #e5e8ef; }
+    .fig .title { fill: #d1ddff; }
+    .fig .muted, .fig .sub, .fig .note, .fig .value { fill: #aab1c2; }
+    .fig .rule { stroke: #292e38; }
+    .fig .a { stroke: #95b1fe; }
+    .fig .b { stroke: #dc9e12; }
+    .fig .fill-a { fill: #95b1fe; }
+    .fig .fill-b { fill: #dc9e12; }
+    .fig .flat { stroke: #52555e; }
+    .fig .fill-flat { fill: #52555e; }
+    .fig .band { fill: #161922; }
+    .fig .ring { stroke: #10131a; }
   }
 </style>
 <text class="title" x="0" y="22">Every model can say what happened last time. Almost none can say what happens next.</text><text class="sub" x="0" y="43">iCARE's two time-bearing sections, scored on the same 40 sessions. The fraction of the expert-answered sections each model also answered.</text>
@@ -543,38 +563,39 @@
   <h2 class="page-break">What these numbers are not</h2>
   <figure><svg xmlns="http://www.w3.org/2000/svg" class="fig" width="940" height="708" viewBox="0 0 940 708" role="img" aria-label="Completeness for every system, therapist included">
 <style>
-  .fig { font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  .fig text { fill: #1a1a19; }
-  .fig .muted { fill: #6b6b66; }
-  .fig .rule { stroke: #e2e2dd; stroke-width: 1; }
-  .fig .title { font-size: 17px; font-weight: 650; letter-spacing: -.01em; }
-  .fig .sub { font-size: 13px; fill: #6b6b66; }
-  .fig .note { font-size: 11.5px; fill: #6b6b66; }
+  .fig { font: 13px/1.4 Literata, "Iowan Old Style", Charter, Georgia, serif; }
+  .fig text { fill: #161e35; }
+  .fig .muted { fill: #525a6f; }
+  .fig .rule { stroke: #dadee6; stroke-width: 1; }
+  .fig .title { font-size: 17px; font-weight: 560; fill: #13236e; }
+  .fig .sub { font-size: 13px; fill: #525a6f; }
+  .fig .note { font-size: 11.5px; fill: #525a6f; }
   .fig .name { font-size: 12px; }
-  .fig .value { font-size: 11.5px; fill: #6b6b66; font-variant-numeric: tabular-nums; }
-  .fig .a { stroke: #00806a; }
-  .fig .b { stroke: #c05a10; }
-  .fig .fill-a { fill: #00806a; }
-  .fig .fill-b { fill: #c05a10; }
-  .fig .flat { stroke: #b8b8b1; }
-  .fig .fill-flat { fill: #b8b8b1; }
-  .fig .band { fill: #f0f0eb; }
+  .fig .value { font-size: 11.5px; fill: #525a6f; font-variant-numeric: tabular-nums; }
+  .fig .a { stroke: #2a44bc; }
+  .fig .b { stroke: #a1781d; }
+  .fig .fill-a { fill: #2a44bc; }
+  .fig .fill-b { fill: #a1781d; }
+  .fig .flat { stroke: #a0a4ae; }
+  .fig .fill-flat { fill: #a0a4ae; }
+  .fig .band { fill: #f5f7fb; }
   /* The ring that keeps overlapping marks apart is the *surface*, so it has to
      flip with the theme. Written as a literal it put a white halo on every dot
      in dark mode. */
-  .fig .ring { stroke: #fcfcfb; }
+  .fig .ring { stroke: #ffffff; }
   @media (prefers-color-scheme: dark) {
-    .fig text { fill: #e8e8e4; }
-    .fig .muted, .fig .sub, .fig .note, .fig .value { fill: #9a9a94; }
-    .fig .rule { stroke: #2c2e31; }
-    .fig .a { stroke: #22a184; }
-    .fig .b { stroke: #c9701f; }
-    .fig .fill-a { fill: #22a184; }
-    .fig .fill-b { fill: #c9701f; }
-    .fig .flat { stroke: #55554f; }
-    .fig .fill-flat { fill: #55554f; }
-    .fig .band { fill: #26282b; }
-    .fig .ring { stroke: #1a1a19; }
+    .fig text { fill: #e5e8ef; }
+    .fig .title { fill: #d1ddff; }
+    .fig .muted, .fig .sub, .fig .note, .fig .value { fill: #aab1c2; }
+    .fig .rule { stroke: #292e38; }
+    .fig .a { stroke: #95b1fe; }
+    .fig .b { stroke: #dc9e12; }
+    .fig .fill-a { fill: #95b1fe; }
+    .fig .fill-b { fill: #dc9e12; }
+    .fig .flat { stroke: #52555e; }
+    .fig .fill-flat { fill: #52555e; }
+    .fig .band { fill: #161922; }
+    .fig .ring { stroke: #10131a; }
   }
 </style>
 <text class="title" x="0" y="22">Every model covers more of the rubric than the therapist does — which is not the same as writing a better note</text><text class="sub" x="0" y="43">Completeness: the equal-weighted mean of a note's four section fractions over TN-Eval's 23 criteria, not the fraction of all 23. Judge</text><text class="sub" x="0" y="60">gemini-3.1-pro-preview.</text>
@@ -620,38 +641,39 @@
      when the referee changes is not measuring what the other two are.</p>
   <figure><svg xmlns="http://www.w3.org/2000/svg" class="fig" width="942" height="532" viewBox="0 0 942 532" role="img" aria-label="Completeness against faithfulness, one panel per judge">
 <style>
-  .fig { font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  .fig text { fill: #1a1a19; }
-  .fig .muted { fill: #6b6b66; }
-  .fig .rule { stroke: #e2e2dd; stroke-width: 1; }
-  .fig .title { font-size: 17px; font-weight: 650; letter-spacing: -.01em; }
-  .fig .sub { font-size: 13px; fill: #6b6b66; }
-  .fig .note { font-size: 11.5px; fill: #6b6b66; }
+  .fig { font: 13px/1.4 Literata, "Iowan Old Style", Charter, Georgia, serif; }
+  .fig text { fill: #161e35; }
+  .fig .muted { fill: #525a6f; }
+  .fig .rule { stroke: #dadee6; stroke-width: 1; }
+  .fig .title { font-size: 17px; font-weight: 560; fill: #13236e; }
+  .fig .sub { font-size: 13px; fill: #525a6f; }
+  .fig .note { font-size: 11.5px; fill: #525a6f; }
   .fig .name { font-size: 12px; }
-  .fig .value { font-size: 11.5px; fill: #6b6b66; font-variant-numeric: tabular-nums; }
-  .fig .a { stroke: #00806a; }
-  .fig .b { stroke: #c05a10; }
-  .fig .fill-a { fill: #00806a; }
-  .fig .fill-b { fill: #c05a10; }
-  .fig .flat { stroke: #b8b8b1; }
-  .fig .fill-flat { fill: #b8b8b1; }
-  .fig .band { fill: #f0f0eb; }
+  .fig .value { font-size: 11.5px; fill: #525a6f; font-variant-numeric: tabular-nums; }
+  .fig .a { stroke: #2a44bc; }
+  .fig .b { stroke: #a1781d; }
+  .fig .fill-a { fill: #2a44bc; }
+  .fig .fill-b { fill: #a1781d; }
+  .fig .flat { stroke: #a0a4ae; }
+  .fig .fill-flat { fill: #a0a4ae; }
+  .fig .band { fill: #f5f7fb; }
   /* The ring that keeps overlapping marks apart is the *surface*, so it has to
      flip with the theme. Written as a literal it put a white halo on every dot
      in dark mode. */
-  .fig .ring { stroke: #fcfcfb; }
+  .fig .ring { stroke: #ffffff; }
   @media (prefers-color-scheme: dark) {
-    .fig text { fill: #e8e8e4; }
-    .fig .muted, .fig .sub, .fig .note, .fig .value { fill: #9a9a94; }
-    .fig .rule { stroke: #2c2e31; }
-    .fig .a { stroke: #22a184; }
-    .fig .b { stroke: #c9701f; }
-    .fig .fill-a { fill: #22a184; }
-    .fig .fill-b { fill: #c9701f; }
-    .fig .flat { stroke: #55554f; }
-    .fig .fill-flat { fill: #55554f; }
-    .fig .band { fill: #26282b; }
-    .fig .ring { stroke: #1a1a19; }
+    .fig text { fill: #e5e8ef; }
+    .fig .title { fill: #d1ddff; }
+    .fig .muted, .fig .sub, .fig .note, .fig .value { fill: #aab1c2; }
+    .fig .rule { stroke: #292e38; }
+    .fig .a { stroke: #95b1fe; }
+    .fig .b { stroke: #dc9e12; }
+    .fig .fill-a { fill: #95b1fe; }
+    .fig .fill-b { fill: #dc9e12; }
+    .fig .flat { stroke: #52555e; }
+    .fig .fill-flat { fill: #52555e; }
+    .fig .band { fill: #161922; }
+    .fig .ring { stroke: #10131a; }
   }
 </style>
 <text class="title" x="0" y="22">Answering more of the checklist and inventing more are not the same trade under the two judges</text><text class="sub" x="0" y="43">Each dot is one system. Horizontal: Completeness. Vertical: Faithfulness. The dashed line is least squares, drawn rather than described.</text>

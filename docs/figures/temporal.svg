@@ -1,37 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="fig" width="880" height="702" viewBox="0 0 880 702" role="img" aria-label="Looking back against looking forward, per model">
 <style>
-  .fig { font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  .fig text { fill: #1a1a19; }
-  .fig .muted { fill: #6b6b66; }
-  .fig .rule { stroke: #e2e2dd; stroke-width: 1; }
-  .fig .title { font-size: 17px; font-weight: 650; letter-spacing: -.01em; }
-  .fig .sub { font-size: 13px; fill: #6b6b66; }
-  .fig .note { font-size: 11.5px; fill: #6b6b66; }
+  .fig { font: 13px/1.4 Literata, "Iowan Old Style", Charter, Georgia, serif; }
+  .fig text { fill: #161e35; }
+  .fig .muted { fill: #525a6f; }
+  .fig .rule { stroke: #dadee6; stroke-width: 1; }
+  .fig .title { font-size: 17px; font-weight: 560; fill: #13236e; }
+  .fig .sub { font-size: 13px; fill: #525a6f; }
+  .fig .note { font-size: 11.5px; fill: #525a6f; }
   .fig .name { font-size: 12px; }
-  .fig .value { font-size: 11.5px; fill: #6b6b66; font-variant-numeric: tabular-nums; }
-  .fig .a { stroke: #00806a; }
-  .fig .b { stroke: #c05a10; }
-  .fig .fill-a { fill: #00806a; }
-  .fig .fill-b { fill: #c05a10; }
-  .fig .flat { stroke: #b8b8b1; }
-  .fig .fill-flat { fill: #b8b8b1; }
-  .fig .band { fill: #f0f0eb; }
+  .fig .value { font-size: 11.5px; fill: #525a6f; font-variant-numeric: tabular-nums; }
+  .fig .a { stroke: #2a44bc; }
+  .fig .b { stroke: #a1781d; }
+  .fig .fill-a { fill: #2a44bc; }
+  .fig .fill-b { fill: #a1781d; }
+  .fig .flat { stroke: #a0a4ae; }
+  .fig .fill-flat { fill: #a0a4ae; }
+  .fig .band { fill: #f5f7fb; }
   /* The ring that keeps overlapping marks apart is the *surface*, so it has to
      flip with the theme. Written as a literal it put a white halo on every dot
      in dark mode. */
-  .fig .ring { stroke: #fcfcfb; }
+  .fig .ring { stroke: #ffffff; }
   @media (prefers-color-scheme: dark) {
-    .fig text { fill: #e8e8e4; }
-    .fig .muted, .fig .sub, .fig .note, .fig .value { fill: #9a9a94; }
-    .fig .rule { stroke: #2c2e31; }
-    .fig .a { stroke: #22a184; }
-    .fig .b { stroke: #c9701f; }
-    .fig .fill-a { fill: #22a184; }
-    .fig .fill-b { fill: #c9701f; }
-    .fig .flat { stroke: #55554f; }
-    .fig .fill-flat { fill: #55554f; }
-    .fig .band { fill: #26282b; }
-    .fig .ring { stroke: #1a1a19; }
+    .fig text { fill: #e5e8ef; }
+    .fig .title { fill: #d1ddff; }
+    .fig .muted, .fig .sub, .fig .note, .fig .value { fill: #aab1c2; }
+    .fig .rule { stroke: #292e38; }
+    .fig .a { stroke: #95b1fe; }
+    .fig .b { stroke: #dc9e12; }
+    .fig .fill-a { fill: #95b1fe; }
+    .fig .fill-b { fill: #dc9e12; }
+    .fig .flat { stroke: #52555e; }
+    .fig .fill-flat { fill: #52555e; }
+    .fig .band { fill: #161922; }
+    .fig .ring { stroke: #10131a; }
   }
 </style>
 <text class="title" x="0" y="22">Every model can say what happened last time. Almost none can say what happens next.</text><text class="sub" x="0" y="43">iCARE's two time-bearing sections, scored on the same 40 sessions. The fraction of the expert-answered sections each model also answered.</text>

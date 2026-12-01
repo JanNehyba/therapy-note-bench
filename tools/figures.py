@@ -18,10 +18,13 @@ its own intervals: no runtime dependency, no version of a chart library
 deciding what a tick looks like, and the output is text that diffs.
 
 Colour is doing one job here -- telling two judges apart -- and the two hues
-come from the site's own palette, checked with the `dataviz` skill's validator
-on both surfaces: ``#00806a`` against ``#c05a10`` clears the lightness band,
-the chroma floor, CVD separation and 3:1 contrast. Every series is also
-labelled directly, so colour is never the only channel.
+come from the site's palette, Jan Nehyba's design system: its chart blue
+``#2a44bc`` against its ochre, darkened with the system's ink to ``#a1781d`` so
+a line of it clears 3:1 on white paper; on dark paper the system's light blue
+``#95b1fe`` against the plain ochre ``#dc9e12``. Every series is also labelled
+directly, so colour is never the only channel. A figure is a file of its own
+as well as a block inside a page, so its colours are the tokens' values, not
+the tokens.
 """
 
 from __future__ import annotations
@@ -39,47 +42,48 @@ JUDGE_B = "gpt-5.6-terra"
 
 #: The two judges, and nothing else uses colour. Validated light and dark.
 INK = {
-    "a": "#00806a",
-    "b": "#c05a10",
-    "a_dark": "#22a184",
-    "b_dark": "#c9701f",
+    "a": "#2a44bc",
+    "b": "#a1781d",
+    "a_dark": "#95b1fe",
+    "b_dark": "#dc9e12",
 }
 
 #: Type and rules, so a figure sits beside the page without clashing with it.
 CSS = (
     """
-  .fig { font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  .fig text { fill: #1a1a19; }
-  .fig .muted { fill: #6b6b66; }
-  .fig .rule { stroke: #e2e2dd; stroke-width: 1; }
-  .fig .title { font-size: 17px; font-weight: 650; letter-spacing: -.01em; }
-  .fig .sub { font-size: 13px; fill: #6b6b66; }
-  .fig .note { font-size: 11.5px; fill: #6b6b66; }
+  .fig { font: 13px/1.4 Literata, "Iowan Old Style", Charter, Georgia, serif; }
+  .fig text { fill: #161e35; }
+  .fig .muted { fill: #525a6f; }
+  .fig .rule { stroke: #dadee6; stroke-width: 1; }
+  .fig .title { font-size: 17px; font-weight: 560; fill: #13236e; }
+  .fig .sub { font-size: 13px; fill: #525a6f; }
+  .fig .note { font-size: 11.5px; fill: #525a6f; }
   .fig .name { font-size: 12px; }
-  .fig .value { font-size: 11.5px; fill: #6b6b66; font-variant-numeric: tabular-nums; }
+  .fig .value { font-size: 11.5px; fill: #525a6f; font-variant-numeric: tabular-nums; }
   .fig .a { stroke: __A__; }
   .fig .b { stroke: __B__; }
   .fig .fill-a { fill: __A__; }
   .fig .fill-b { fill: __B__; }
-  .fig .flat { stroke: #b8b8b1; }
-  .fig .fill-flat { fill: #b8b8b1; }
-  .fig .band { fill: #f0f0eb; }
+  .fig .flat { stroke: #a0a4ae; }
+  .fig .fill-flat { fill: #a0a4ae; }
+  .fig .band { fill: #f5f7fb; }
   /* The ring that keeps overlapping marks apart is the *surface*, so it has to
      flip with the theme. Written as a literal it put a white halo on every dot
      in dark mode. */
-  .fig .ring { stroke: #fcfcfb; }
+  .fig .ring { stroke: #ffffff; }
   @media (prefers-color-scheme: dark) {
-    .fig text { fill: #e8e8e4; }
-    .fig .muted, .fig .sub, .fig .note, .fig .value { fill: #9a9a94; }
-    .fig .rule { stroke: #2c2e31; }
+    .fig text { fill: #e5e8ef; }
+    .fig .title { fill: #d1ddff; }
+    .fig .muted, .fig .sub, .fig .note, .fig .value { fill: #aab1c2; }
+    .fig .rule { stroke: #292e38; }
     .fig .a { stroke: __A_DARK__; }
     .fig .b { stroke: __B_DARK__; }
     .fig .fill-a { fill: __A_DARK__; }
     .fig .fill-b { fill: __B_DARK__; }
-    .fig .flat { stroke: #55554f; }
-    .fig .fill-flat { fill: #55554f; }
-    .fig .band { fill: #26282b; }
-    .fig .ring { stroke: #1a1a19; }
+    .fig .flat { stroke: #52555e; }
+    .fig .fill-flat { fill: #52555e; }
+    .fig .band { fill: #161922; }
+    .fig .ring { stroke: #10131a; }
   }
 """
     # Substituted by name, not with `%` or `.format()`: the block is CSS and it
@@ -887,15 +891,16 @@ def figure_what_the_rubric_rewards(data: Data) -> str:
 # --- figure 5: where there is still room to measure ---------------------------
 
 #: The verdict colours the site already uses, so a reader who has seen the
-#: methods page recognises them here. Validated on both surfaces; `mixed` is
-#: grey on purpose and fails the chroma floor on purpose, because a fourth hue
-#: would dress the neutral case as a fourth finding. Every strip also carries
-#: the word, so colour is never the only channel.
+#: methods page recognises them here: the design system's chart green, ochre
+#: (darkened with ink on paper) and blue, each with the lighter value the site
+#: takes on dark paper. `mixed` is the system's grey on purpose, because a
+#: fourth hue would dress the neutral case as a fourth finding. Every strip
+#: also carries the word, so colour is never the only channel.
 VERDICT_INK = {
-    "discriminating": ("#00806a", "#22a184", "separates models"),
-    "saturated": ("#c05a10", "#c9701f", "every model does it"),
-    "unreachable": ("#4a4fb8", "#7c80e0", "nobody does it"),
-    "mixed": ("#7d8a85", "#7d8a85", "partly"),
+    "discriminating": ("#228f61", "#6dc88f", "separates models"),
+    "saturated": ("#a1781d", "#dc9e12", "every model does it"),
+    "unreachable": ("#2a44bc", "#95b1fe", "nobody does it"),
+    "mixed": ("#7e8699", "#7e8699", "partly"),
 }
 
 VERDICT_ORDER = ("saturated", "discriminating", "mixed", "unreachable")
