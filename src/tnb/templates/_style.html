@@ -19,61 +19,66 @@
   :root {
     color-scheme: light dark;
 
-    /* Paper and ink. Warm rather than blue-grey: this page is read for
-       minutes at a time and is almost entirely text. */
-    --bg: #fdfcf8;
+    /* Paper and ink come from Jan Nehyba's design system (`jn/tokens.css`,
+       linked before this sheet): white paper, blue-black ink, ultramarine
+       only for links and focus. The names below are the ones the rules in
+       this file were written against; each now points at a `--jn-*` token, so
+       the two themes switch with the system's own dark block. */
+    --bg: var(--jn-paper);
     /* Kept, and equal to the page: the saturation plot strokes a halo around
        an overlapping dot in the colour behind it. */
-    --card: #fdfcf8;
-    --raise: #f3f0e7;
-    --fg: #1b1a17;
+    --card: var(--jn-paper);
+    --raise: var(--jn-paper-2);
+    --fg: var(--jn-ink);
     /* Body text that is not the loudest thing on the page but is still text.
        Whole paragraphs used to be set in `--muted`, which is a label colour --
        at 13px on paper that is a caption, not an argument. */
-    --ink: #3b3931;
-    --muted: #6c695f;
-    --line: #e4e0d5;
-    --line-strong: #b9b4a4;
-    --accent: #1e5c44;
-    --accent-tint: #eef3f0;
-    --warn: #8a5a00;
-    --chip: #efece2;
-    --up: #2f7d4f;
-    --down: #b4472f;
+    --ink: var(--jn-ink);
+    --muted: var(--jn-ink-2);
+    --line: var(--jn-rule);
+    --line-strong: var(--jn-rule-2);
+    --accent: var(--jn-link);
+    --accent-tint: var(--jn-chosen);
+    --head: var(--jn-head);
+    /* The system has no amber for interface text; this is its ochre darkened
+       with its own ink until it reads as text on paper (about 5:1). */
+    --warn: color-mix(in srgb, var(--jn-chart-2) 60%, var(--jn-ink));
+    --chip: var(--jn-paper-2);
+    --up: var(--jn-ok);
+    --down: var(--jn-error);
 
-    /* Verdict colours. Chosen with the palette validator rather than by eye.
-       The three that signal -- discriminating, saturated, unreachable -- clear
-       the lightness band, the chroma floor, the CVD separation threshold and
-       3:1 contrast, on both surfaces. Re-checked 2026-08-26.
+    /* Verdict colours, taken from the system's chart palette: green, ochre
+       and blue for the three that signal -- discriminating, saturated,
+       unreachable -- and its grey for `--v-mixed`.
 
-       `--v-mixed` is grey on purpose and fails the chroma floor on purpose:
-       its verdict is "partly, weakly", and a fourth hue would make the neutral
-       case look like a fourth finding. Run the validator on the three, not on
-       the four. Every mark also carries a word, so colour is never the only
-       channel either way. */
-    --v-discriminating: #00806a; --v-saturated: #c05a10; --v-unreachable: #4a4fb8;
-    --v-mixed: #7d8a85;
+       `--v-mixed` is grey on purpose: its verdict is "partly, weakly", and a
+       fourth hue would make the neutral case look like a fourth finding. The
+       ochre is darkened with ink on paper so a dot of it still clears 3:1.
+       Every mark also carries a word, so colour is never the only channel
+       either way. */
+    --v-discriminating: var(--jn-chart-4);
+    --v-saturated: color-mix(in srgb, var(--jn-chart-2) 70%, var(--jn-ink));
+    --v-unreachable: var(--jn-chart-1);
+    --v-mixed: var(--jn-chart-5);
 
-    /* Two faces, and the split is the one a journal uses: the argument is set
-       in a serif, the apparatus -- column headings, switches, chips, every
-       figure in a table -- in a sans. A page set end to end in the system UI
-       font is the look this was asked to stop having. */
-    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
-             Georgia, Cambria, serif;
-    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Roboto,
-            Arial, sans-serif;
-    --mono: ui-monospace, SFMono-Regular, "Cascadia Mono", Consolas,
-            "Liberation Mono", monospace;
+    /* One face. The system sets everything in Literata, hosted with the page
+       (`jn/fonts`), the apparatus as well as the argument; the three names
+       stay so the rules below keep saying which role a run of text plays. */
+    --serif: var(--jn-font);
+    --sans: var(--jn-font);
+    --mono: var(--jn-font);
 
     /* One scale. There were nine sizes here, four of them inside 0.6px of each
        other -- 13.76, 13.6, 13.44, 13.12 -- which no reader can see as a
        hierarchy and every reader can see as noise. */
-    --t-xs: .6875rem;    /* 11px -- column headings, chips */
-    --t-sm: .8125rem;    /* 13px -- captions, metadata */
-    --t-md: .9375rem;    /* 15px -- tables, apparatus */
-    --t-body: 1.0625rem; /* 17px -- prose */
-    --t-lg: 1.25rem;     /* 20px -- section heading */
-    --t-xl: 2rem;        /* 32px -- the title */
+    /* Literata has no small capitals here and column headings are no longer
+       set in capitals, so the smallest step is 13px rather than 11px. */
+    --t-xs: .8125rem;    /* 13px -- column headings, chips */
+    --t-sm: var(--jn-caption); /* 14px -- captions, metadata */
+    --t-md: var(--jn-small);   /* 15px -- tables, apparatus */
+    --t-body: var(--jn-body);  /* 17-20px -- prose */
+    --t-lg: var(--jn-h3);      /* 22-28px -- section heading */
+    --t-xl: var(--jn-h1);      /* 36-64px -- the title */
 
     /* One scale for space, so a gap is a decision and not a leftover. The
        margins on this page were 1.6, 3.2, 6.4, 9.6, 12.8, 14.4, 16, 17.6,
@@ -129,19 +134,19 @@
 
     --gutter: 1.5rem;
 
-    --radius: 3px;
+    --radius: var(--jn-radius);
   }
+  /* The interface tokens switch themselves. The chart palette is one set for
+     both themes, so on dark paper the three verdicts take the system's lighter
+     green and blue, and the ochre needs no darkening. */
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #15161a; --card: #15161a; --raise: #1e2025;
-      --fg: #ece9e2; --ink: #c6c2b8; --muted: #918d84;
-      --line: #2b2d32; --line-strong: #474a51;
-      --accent: #7fc0a0; --accent-tint: #1c2622; --warn: #d5a03c; --chip: #23252a;
-      --up: #6fce97; --down: #f0866a;
-      --v-discriminating: #22a184; --v-saturated: #c9701f; --v-unreachable: #7c80e0;
-      --v-mixed: #7d8a85;
+      --warn: var(--jn-chart-2);
+      --v-discriminating: var(--jn-ok); --v-saturated: var(--jn-chart-2);
+      --v-unreachable: var(--jn-link);
     }
   }
+  ::selection { background: var(--jn-sel); color: var(--jn-ink); }
 
   * { box-sizing: border-box; }
 
@@ -184,8 +189,8 @@
   /* --- the masthead ----------------------------------------------------- */
 
   h1 {
-    font-size: var(--t-xl); line-height: 1.15; letter-spacing: -.015em;
-    font-weight: 600; margin: 0 0 var(--s3);
+    font-size: var(--t-xl); line-height: var(--jn-h1-lh); letter-spacing: var(--jn-h1-tr);
+    font-weight: var(--jn-h1-w); color: var(--head); margin: 0 0 var(--s4);
   }
   p.sub { color: var(--ink); margin: 0 0 var(--s6); max-width: 100%; }
 
@@ -206,8 +211,8 @@
   .box.pending { border-top-style: dashed; }
 
   h2 {
-    font-size: var(--t-lg); line-height: 1.3; font-weight: 600;
-    margin: 0 0 var(--s3); letter-spacing: -.005em;
+    font-size: var(--t-lg); line-height: var(--jn-h3-lh); font-weight: var(--jn-h3-w);
+    color: var(--head); margin: 0 0 var(--s3); letter-spacing: var(--jn-h3-tr);
   }
   h2 .badge { font-weight: 400; }
 
@@ -361,7 +366,7 @@
   }
   th:first-child, td:first-child { text-align: left; }
   thead th {
-    font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .07em;
+    font-size: var(--t-xs); text-transform: none; letter-spacing: 0;
     color: var(--muted); font-weight: 600; vertical-align: bottom;
     padding-bottom: .45rem;
     border-bottom: 1px solid var(--line-strong);
@@ -423,8 +428,8 @@
      label and louder than nothing: a reader scanning eleven headings has to
      see the seam between the two without reading a footnote. */
   th .instrument {
-    display: block; font-size: var(--t-xs); letter-spacing: .07em;
-    text-transform: uppercase; color: var(--accent); font-weight: 600;
+    display: block; font-size: var(--t-xs); letter-spacing: 0;
+    text-transform: none; color: var(--accent); font-weight: 600;
     opacity: .85; margin-bottom: .15rem;
   }
 
@@ -489,8 +494,8 @@
     width: 1px; background: var(--line);
   }
 
-  /* The judge under the instrument in a heading. `thead th` uppercases and
-     letter-spaces, and GEMINI-3.1-PRO-PREVIEW is not a string a reader can
+  /* The judge under the instrument in a heading. `thead th` used to uppercase
+     and letter-space, and GEMINI-3.1-PRO-PREVIEW is not a string a reader can
      match against the switch or against `results/rows.jsonl`; on one line it
      also makes a column six times as wide as the digit under it. */
   table.profile th .judge {
@@ -544,8 +549,8 @@
     font-family: var(--serif);
   }
   tr.detail h3 {
-    font-family: var(--sans); font-size: var(--t-xs); text-transform: uppercase;
-    letter-spacing: .07em; color: var(--muted); margin: 0 0 var(--s2);
+    font-family: var(--sans); font-size: var(--t-xs); text-transform: none;
+    letter-spacing: 0; color: var(--muted); margin: 0 0 var(--s2);
     font-weight: 600;
   }
   tr.detail table { margin-bottom: var(--s4); background: var(--bg); width: 100%; }
@@ -577,7 +582,7 @@
     border: 1px solid var(--line-strong); border-radius: var(--radius);
     background: none; color: var(--muted);
     font-family: var(--sans); font-size: var(--t-xs); font-weight: 500;
-    letter-spacing: .03em; text-transform: uppercase; white-space: nowrap;
+    letter-spacing: 0; text-transform: none; white-space: nowrap;
     vertical-align: 1px;
   }
   /* The reasoning effort a note was written at. It had no rule at all, so it
@@ -592,7 +597,7 @@
   .dash { color: var(--muted); }
   .scale {
     display: inline-block; margin-left: .4em; font-size: var(--t-xs);
-    font-weight: 500; letter-spacing: .03em; color: var(--muted);
+    font-weight: 500; letter-spacing: 0; color: var(--muted);
     font-variant-numeric: tabular-nums; text-transform: none;
   }
   /* Why this column carries no second figure while both judges are on screen.
@@ -603,13 +608,13 @@
   .ranks {
     display: inline-block; margin-left: .4em; padding: .05em .35em;
     border-radius: var(--radius); font-size: var(--t-xs); font-weight: 600;
-    text-transform: uppercase; letter-spacing: .05em;
+    text-transform: none; letter-spacing: 0;
     background: var(--accent-tint); color: var(--accent);
   }
   .differs, .kept, .inert {
     display: inline-block; margin-left: .45em; padding: .05em .35em;
     border-radius: var(--radius); font-family: var(--sans);
-    font-size: var(--t-xs); font-weight: 600; letter-spacing: .03em;
+    font-size: var(--t-xs); font-weight: 600; letter-spacing: 0;
     background: var(--chip); white-space: nowrap;
   }
   /* Two marks qualify a comparison -- different conditions, a judge from the
@@ -644,8 +649,8 @@
   .switch:empty, .controls:empty { display: none; margin: 0; }
   .pick { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s1); }
   .pick-label {
-    font-family: var(--sans); font-size: var(--t-xs); letter-spacing: .08em;
-    text-transform: uppercase; color: var(--muted); margin-right: var(--s2);
+    font-family: var(--sans); font-size: var(--t-xs); letter-spacing: 0;
+    text-transform: none; color: var(--muted); margin-right: var(--s2);
   }
   /* Was a row of rounded outlined pills, which is the shape a generated page
      uses for everything. These are tabs: a word, and a rule under the one that
@@ -697,7 +702,7 @@
   }
   dl.measures dt {
     font-family: var(--sans); font-size: var(--t-sm); font-weight: 600;
-    letter-spacing: .02em; color: var(--fg); margin-bottom: var(--s1);
+    letter-spacing: 0; color: var(--fg); margin-bottom: var(--s1);
   }
   dl.measures dd { margin: 0; color: var(--ink); font-size: var(--t-md); }
   /* A caveat inside a definition. It is always the tail of the entry and it is
@@ -734,7 +739,7 @@
   .role {
     display: inline-block; padding: .12em .45em; border-radius: var(--radius);
     font-family: var(--sans); font-size: var(--t-xs); font-weight: 600;
-    letter-spacing: .04em; text-transform: uppercase;
+    letter-spacing: 0; text-transform: none;
   }
   .role-competitor { background: var(--accent-tint); color: var(--accent); }
   .role-key { background: var(--chip); color: var(--warn); }
@@ -752,7 +757,7 @@
   .pair > div { padding-left: var(--s4); border-left: 1px solid var(--line); }
   .pair h4 {
     margin: 0 0 var(--s2); font-family: var(--sans); font-size: var(--t-xs);
-    text-transform: uppercase; letter-spacing: .07em; color: var(--muted);
+    text-transform: none; letter-spacing: 0; color: var(--muted);
   }
   .pair p { margin: 0; font-size: var(--t-md); line-height: 1.55; }
   @media (max-width: 45rem) {
@@ -772,7 +777,7 @@
   .criteria { display: grid; gap: var(--s5); }
   .criteria h4 {
     margin: 0 0 var(--s2); font-family: var(--sans); font-size: var(--t-xs);
-    text-transform: uppercase; letter-spacing: .07em; color: var(--muted);
+    text-transform: none; letter-spacing: 0; color: var(--muted);
   }
   .criteria ol {
     margin: 0; padding-left: var(--s5); display: grid; gap: var(--s2);
@@ -825,8 +830,8 @@
   .legend i { width: 11px; height: 11px; border-radius: 2px; display: inline-block; }
   .sat-table td.mark { width: 42%; padding-right: 0; }
   .sat-table .verdict {
-    font-size: var(--t-xs); letter-spacing: .04em; white-space: nowrap;
-    text-transform: uppercase; font-weight: 600;
+    font-size: var(--t-xs); letter-spacing: 0; white-space: nowrap;
+    text-transform: none; font-weight: 600;
   }
   svg.plot { display: block; width: 100%; height: auto; overflow: visible; }
   svg.plot.fixed { width: auto; max-width: none; min-width: 30rem; }
@@ -839,8 +844,8 @@
   /* One section per track inside a panel that has a single heading. */
   .track-head {
     margin: var(--s6) 0 var(--s3); font-family: var(--sans);
-    font-size: var(--t-md); font-weight: 600; text-transform: uppercase;
-    letter-spacing: .07em; color: var(--muted);
+    font-size: var(--t-md); font-weight: 600; text-transform: none;
+    letter-spacing: 0; color: var(--muted);
   }
   .track-head:first-child { margin-top: var(--s2); }
 
@@ -889,11 +894,58 @@
     details .notes > p { margin-top: 0; }
   }
 
+  /* --- the site bar ------------------------------------------------------ */
+
+  /* The name of the site and its pages, above every page. The author is not
+     named up here; the site is about the notes, and his name is in the foot. */
+  .jn-ilu { margin: 0; }
+  .jn-ilu > svg { display: block; width: 100%; height: auto; color: var(--jn-line-art); overflow: hidden; }
+  .jn-ilu image.jn-l { opacity: .74; }
+  .jn-d { display: none !important; }
+  @media (prefers-color-scheme: dark) {
+    .jn-l { display: none !important; }
+    .jn-d { display: block !important; }
+  }
+
+  .site-bar {
+    max-width: var(--wide); margin: 0 auto var(--s7);
+    display: flex; flex-wrap: wrap; align-items: baseline;
+    justify-content: space-between; gap: var(--s2) var(--s5);
+    padding-bottom: var(--s3); border-bottom: 1px solid var(--line);
+  }
+  .site-bar .site-name {
+    color: var(--head); text-decoration: none; font-size: 1.1875rem; font-weight: 460;
+  }
+  .site-bar .site-name:hover { color: var(--jn-link-hover); }
+  .site-bar ul {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-wrap: wrap; gap: var(--s1) var(--s5); font-size: var(--t-md);
+  }
+  .site-bar a:not(.site-name) { text-decoration: none; }
+  .site-bar a:not(.site-name):hover { text-decoration: underline; }
+  .site-bar a[aria-current] { color: var(--head); text-decoration: underline; text-decoration-thickness: 1px; }
+
+  /* The masthead of the leaderboard: the title and the sentence under it, and
+     the one painted image of the site beside them. */
+  .masthead { display: grid; gap: var(--s4) var(--s7); align-items: center; }
+  /* Literata sets a long DOI a few pixels wider than the old faces did, and
+     one of them ran 4px past a 390px phone. */
+  p, li { overflow-wrap: break-word; }
+  .masthead p.sub { margin-bottom: 0; }
+  .masthead .jn-ilu { max-width: 15rem; margin: 0 auto var(--s5); }
+  @media (min-width: 48rem) {
+    .masthead { grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem); margin-bottom: var(--s6); }
+    .masthead > div { grid-column: 1; grid-row: 1; }
+    .masthead .jn-ilu { grid-column: 2; grid-row: 1; max-width: none; margin: 0; }
+  }
+
   @media (max-width: 48rem) {
     /* `--gutter` and not a literal: the body's padding and the frame are read
        off the same variable, and a padding changed here without it would put
-       the frame's edge somewhere other than the screen's. */
-    :root { --t-xl: 1.625rem; --t-body: 1rem; --gutter: 1rem; }
+       the frame's edge somewhere other than the screen's. The type sizes come
+       from the system's fluid scale; only the title is held to one line of a
+       phone. */
+    :root { --t-xl: var(--jn-h2); --gutter: 1rem; }
     body { padding: var(--s5) var(--gutter) var(--s7); }
     .pick button { margin-right: var(--s3); }
   }

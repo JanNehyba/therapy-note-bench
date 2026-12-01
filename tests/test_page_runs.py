@@ -883,7 +883,9 @@ def test_the_published_site_has_no_dead_link():
 
     The pages point at `brief.html` and `therapy-note-bench.pdf`, which
     `tools/` writes rather than `tnb report`, so nothing else notices when one
-    of them is missing or renamed.
+    of them is missing or renamed. The design system's files sit one level down
+    in `docs/jn` -- the font, the token sheet, the illustration's images -- and
+    a link to one of them resolves when that file is there.
     """
     docs = Path(report.DOCS_DIR)
     published = {p.name: p for p in docs.iterdir() if p.is_file()}
@@ -898,7 +900,9 @@ def test_the_published_site_has_no_dead_link():
 
     for name, text in text_of.items():
         for target, anchor in _links_in(text, name):
-            assert target in published, f"{name} links to {target}, which is not published"
+            assert target in published or (docs / target).is_file(), (
+                f"{name} links to {target}, which is not published"
+            )
             if anchor:
                 assert f'id="{anchor}"' in text_of.get(target, ""), (
                     f"{name} links to #{anchor} in {target}, which has no such element"

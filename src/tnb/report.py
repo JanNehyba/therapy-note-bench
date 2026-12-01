@@ -2639,9 +2639,28 @@ def _figure(name: str) -> str:
     return svg[svg.index("<svg") :]
 
 
+#: Jan Nehyba's design system, copied into `docs/jn` by its own sync tool. Its
+#: colour tokens and `@font-face` rules are inlined like the partials above, so
+#: a page still makes no `<link>` request. The font files and the one
+#: illustration are read from `docs/jn` beside the page; a page opened on its
+#: own falls back to a system serif and draws no illustration, with every table
+#: and figure intact.
+DESIGN_TOKENS = DOCS_DIR / "jn" / "tokens.css"
+
+
+def _design_tokens() -> str:
+    """The design tokens as an inline `<style>`, or nothing when not synced."""
+    if not DESIGN_TOKENS.exists():
+        return ""
+    css = re.sub(r"/\*.*?\*/", "", DESIGN_TOKENS.read_text(encoding="utf-8"), flags=re.S)
+    # The font paths are relative to the stylesheet, which now sits in the page.
+    return "<style>" + css.replace("url(fonts/", "url(jn/fonts/").strip() + "</style>"
+
+
 def _assemble(name: str) -> str:
     """One template with its partials inlined, ready for `__DATA__`."""
     text = (TEMPLATE_DIR / name).read_text(encoding="utf-8")
+    text = text.replace("__TOKENS__", _design_tokens())
     for marker, partial in PARTIALS.items():
         if marker in text:
             text = text.replace(marker, (TEMPLATE_DIR / partial).read_text(encoding="utf-8"))
