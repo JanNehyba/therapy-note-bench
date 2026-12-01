@@ -60,9 +60,9 @@
   "glm-5.3-flash": "Spent the whole sixteen-thousand-token budget on thinking and returned an empty answer, twice, with finish_reason 'length'. Asked again at forty-eight thousand it timed out at six hundred seconds. It is not broken and this is the documented shape: the budget goes on thinking. It cannot do this task inside a budget worth spending.",
   "qwen3.8-27b": "The same, twice: sixteen thousand completion tokens, finish_reason 'length', no readable answer.",
   "kimi-k3.1-pro": "Four timeouts at six hundred seconds each on the first run and nothing else -- forty of that run's fifty-five minutes. A sibling, kimi-k3, was asked once at three hundred seconds and did not answer either before the probe was stopped.",
-  "the Azure resource's other models": "Not asked. The investigator authorised gpt-6-astra on that resource, and its catalogue listing is what Azure offers rather than what is deployed; spending somebody else's Azure budget on models nobody authorised is not a family count worth having."
+  "the Azure resource's other models": "Not asked. The investigator authorised gpt-6-astra on that resource, and its catalogue listing is what Azure offers rather than what is deployed; asking models nobody authorised is not a family count worth having."
  },
- "why_astra_gets_more_orders": "It is served from Azure and not from e-INFRA, so its calls do not come out of the investigator's personal quota. Order-sensitivity is therefore measured on the model that costs him nothing, and the two e-INFRA families carry the cross-family comparison at two orders each.",
+ "why_astra_gets_more_orders": "It is served from Azure and not from e-INFRA, so its calls do not come out of the investigator's e-INFRA quota. Order-sensitivity is therefore measured on it, and the two e-INFRA families carry the cross-family comparison at two orders each.",
  "concurrency": 2,
  "quota": {
   "n": 16,

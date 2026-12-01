@@ -3006,7 +3006,7 @@
       ]
     }
   },
-  "groupings_note": "our_groups and prior_dimensions are claims about the criteria, not translations: the first is this project's grouping of the ones proposed for measurement, the second maps a candidate onto a prior commercial taxonomy. Both predate the criteria that arrived later and neither covers every candidate; the gap is left open rather than guessed. Neither count is stated here: the validator counts the members of each grouping, and a figure typed beside a list it counts is how this file came to claim a smaller pool than the one it holds.",
+  "groupings_note": "our_groups is a claim about the criteria, not a translation: it is this project's grouping of the ones proposed for measurement. It predates the criteria that arrived later and does not cover every candidate; the gap is left open rather than guessed. Its count is not stated here: the validator counts the members of each grouping, and a figure typed beside a list it counts is how this file came to claim a smaller pool than the one it holds.",
   "authored_here": "read on 2026-10-14 and written here",
   "authored_here_candidates": [
     "K37",

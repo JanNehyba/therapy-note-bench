@@ -66,9 +66,9 @@ CZECH = HERE / "catalog" / "czech.json"
 OUT_DIR = HERE / "clustering"
 
 #: Two providers, one code path: the Azure v1 surface accepts the same bearer
-#: header e-INFRA does, checked on 2026-11-05. Base URLs are infrastructure and
-#: live in the open here as they do in `models.yaml`; the tokens are named and
-#: never held.
+#: header e-INFRA does, checked on 2026-11-05. The e-INFRA base URL is public
+#: infrastructure and lives here as it does in `models.yaml`; the Azure base URL
+#: is read from the environment. Tokens are named and never held.
 PROVIDERS = {
     "einfra": {
         "base_url": "https://llm.ai.e-infra.cz/v1",
@@ -76,8 +76,8 @@ PROVIDERS = {
         "token_env": "EINFRA_API_TOKEN",
     },
     "azure": {
-        "base_url": "https://<resource>.openai.azure.com/openai/v1",
-        "base_url_env": None,
+        "base_url": None,
+        "base_url_env": "AZURE_OPENAI_BASE_URL",
         "token_env": "AZURE_API_KEY_US_WEST_3",
     },
 }
@@ -87,9 +87,9 @@ PROVIDERS = {
 #: are excluded for pointing somewhere else after a deployment.
 #: Seeds are recorded, not drawn: the order is part of the method and a redrawn
 #: order would make two runs incomparable. `gpt-6-astra` gets four because it is
-#: served from Azure rather than from e-INFRA, so its calls
-#: do not come out of the investigator's personal quota -- which is the reason to
-#: measure order-sensitivity on it rather than on the models that cost him.
+#: served from Azure rather than from e-INFRA, so its calls do not come out of
+#: the investigator's e-INFRA quota -- which is the reason to measure
+#: order-sensitivity on it rather than on the e-INFRA models.
 MODELS = (
     ("azure", "gpt-6-astra", (1, 2, 3, 4)),
     ("einfra", "gpt-oss-120b", (1, 2)),
@@ -118,9 +118,8 @@ COULD_NOT_ANSWER = {
     ),
     "the Azure resource's other models": (
         "Not asked. The investigator authorised gpt-6-astra on that resource, and its "
-        "catalogue listing is what Azure offers rather than what is deployed; spending "
-        "somebody else's Azure budget on models nobody authorised is not a family count worth "
-        "having."
+        "catalogue listing is what Azure offers rather than what is deployed; asking "
+        "models nobody authorised is not a family count worth having."
     ),
 }
 
@@ -177,6 +176,8 @@ def settings(provider: str) -> tuple[str, str]:
     base = spec["base_url"]
     if spec["base_url_env"]:
         base = os.environ.get(spec["base_url_env"]) or found.get(spec["base_url_env"]) or base
+    if not base:
+        raise SystemExit(f"{spec['base_url_env']} is not set; it lives outside every tracked file")
     token = os.environ.get(spec["token_env"]) or found.get(spec["token_env"], "")
     if not token:
         raise SystemExit(f"{spec['token_env']} is not set; it lives outside every tracked file")
@@ -516,10 +517,9 @@ def main() -> int:
         "families_that_answer": [f"{p}:{m}" for p, m, _ in MODELS],
         "could_not_answer": COULD_NOT_ANSWER,
         "why_astra_gets_more_orders": (
-            "It is served from Azure and not from e-INFRA, so its calls do "
-            "not come out of the investigator's personal quota. Order-sensitivity is therefore "
-            "measured on the model that costs him nothing, and the two e-INFRA families carry "
-            "the cross-family comparison at two orders each."
+            "It is served from Azure and not from e-INFRA, so its calls do not come out of the "
+            "investigator's e-INFRA quota. Order-sensitivity is therefore measured on it, and "
+            "the two e-INFRA families carry the cross-family comparison at two orders each."
         ),
         "concurrency": CONCURRENCY,
         "quota": dict(_calls),
