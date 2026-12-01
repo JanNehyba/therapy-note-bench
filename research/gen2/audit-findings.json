@@ -29,22 +29,22 @@
   "to_triage_note": "A number standing beside a word that means a candidate, which is not the pool's size. These are not findings: the sentence is as often a correct statement about a part of the pool as a stale statement about its size, and no pattern tells those apart. They are printed so that narrowing the registry above cannot make anything invisible.",
   "to_triage": [
     {
-      "path": "docs/gen2-catalog.html:66",
+      "path": "docs/gen2-catalog.html:86",
       "says": 21,
       "line": "<p>Source-first extraction. For every source read in full, every property of note quality the source itself defines or measures is listed in"
     },
     {
-      "path": "docs/gen2-catalog.html:66",
+      "path": "docs/gen2-catalog.html:86",
       "says": 21,
       "line": "<p>Source-first extraction. For every source read in full, every property of note quality the source itself defines or measures is listed in"
     },
     {
-      "path": "docs/gen2-catalog.html:72",
+      "path": "docs/gen2-catalog.html:92",
       "says": 16,
       "line": "<article id=\"K01\"><h3><span class=\"id\">K01</span> Support of claims in the source</h3><p><span class=\"k\">family: F1</span> <span class=\"k\">k"
     },
     {
-      "path": "docs/gen2-catalog.html:72",
+      "path": "docs/gen2-catalog.html:92",
       "says": 20,
       "line": "<article id=\"K01\"><h3><span class=\"id\">K01</span> Support of claims in the source</h3><p><span class=\"k\">family: F1</span> <span class=\"k\">k"
     },

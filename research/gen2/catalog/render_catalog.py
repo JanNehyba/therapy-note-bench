@@ -31,20 +31,23 @@ def _catalog_module():
 
 
 STYLE = """
-  :root { color-scheme: light dark; --bg: #fdfcf8; --fg: #1b1a17; --ink: #3b3931;
-          --muted: #6c695f; --line: #e4e0d5; --accent: #1e5c44; --raise: #f3f0e7;
-          --warn: #8a5a00; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #16150f; --fg: #ece8dc; --ink: #cfcabc; --muted: #9a958a;
-            --line: #33302a; --accent: #7cc1a4; --raise: #211f18; --warn: #e0a83a; }
-  }
+  /* Colours and type from Jan Nehyba's design system (`jn/tokens.css`, linked
+     before this sheet); each name below points at a `--jn-*` token, and the
+     tokens switch with the reader's theme. */
+  :root { color-scheme: light dark; --bg: var(--jn-paper); --fg: var(--jn-ink);
+          --ink: var(--jn-ink); --muted: var(--jn-ink-2); --line: var(--jn-rule);
+          --accent: var(--jn-link); --raise: var(--jn-paper-2); --head: var(--jn-head);
+          --warn: color-mix(in srgb, var(--jn-chart-2) 60%, var(--jn-ink)); }
+  @media (prefers-color-scheme: dark) { :root { --warn: var(--jn-chart-2); } }
+  ::selection { background: var(--jn-sel); color: var(--jn-ink); }
   html { background: var(--bg); color: var(--fg); }
-  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  body { margin: 0; font: 16px/1.55 var(--jn-font); }
   main { max-width: 68rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
-  h1 { font-size: 1.8rem; margin: 0 0 .25rem; }
-  h2 { font-size: 1.3rem; margin: 2.5rem 0 .5rem; border-top: 1px solid var(--line);
-       padding-top: 1rem; }
-  h3 { font-size: 1.05rem; margin: 1.5rem 0 .25rem; }
+  h1 { font-size: var(--jn-h2); line-height: var(--jn-h2-lh); font-weight: var(--jn-h2-w);
+       letter-spacing: var(--jn-h2-tr); color: var(--head); margin: 0 0 .5rem; }
+  h2 { font-size: 1.45rem; font-weight: 450; color: var(--head); margin: 2.5rem 0 .5rem;
+       border-top: 1px solid var(--line); padding-top: 1rem; }
+  h3 { font-size: 1.1rem; font-weight: 560; color: var(--head); margin: 1.5rem 0 .25rem; }
   p, li, td, th, dd, dt { color: var(--ink); }
   .sub { color: var(--muted); margin: 0 0 1rem; }
   .notice { border-left: 3px solid var(--warn); padding: .5rem .9rem; background: var(--raise);
@@ -54,28 +57,58 @@ STYLE = """
   table { border-collapse: collapse; width: 100%; font-size: .9rem; margin: .5rem 0 1rem; }
   th, td { text-align: left; vertical-align: top; padding: .35rem .5rem;
            border-bottom: 1px solid var(--line); }
-  th { color: var(--muted); font-weight: 600; }
+  th { color: var(--muted); font-weight: 560; }
   .scroll { overflow-x: auto; }
   dl { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: .2rem 1rem;
        margin: .5rem 0 1rem; }
   dt { color: var(--muted); }
   dd { margin: 0; }
   article { border-top: 1px solid var(--line); padding-top: .75rem; margin-top: 1rem; }
-  .id { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--muted); }
-  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9em; }
+  .id { color: var(--muted); font-variant-numeric: tabular-nums; }
+  code { font-size: .92em; }
   .k { display: inline-block; padding: 0 .4rem; border: 1px solid var(--line);
-       border-radius: .3rem; font-size: .85em; color: var(--muted); margin-right: .3rem; }
+       border-radius: var(--jn-radius); font-size: .85em; color: var(--muted);
+       margin-right: .3rem; }
   footer { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1rem;
            color: var(--muted); font-size: .9rem; }
   details summary { cursor: pointer; }
   .more { margin: .4rem 0 .2rem; padding: .5rem .7rem; background: var(--raise);
-          border-radius: .3rem; max-width: 40rem; }
-  .more h4 { margin: .5rem 0 .2rem; font-size: .8rem; text-transform: uppercase;
-             letter-spacing: .04em; color: var(--muted); }
+          border-radius: var(--jn-radius); max-width: 40rem; }
+  .more h4 { margin: .5rem 0 .2rem; font-size: .875rem; font-weight: 560; color: var(--muted); }
   .more h4:first-child { margin-top: 0; }
   .more dl { grid-template-columns: minmax(6rem, 9rem) 1fr; margin: .3rem 0; }
   .measured { font-weight: 600; }
+
+  /* The site's pages, above this one as above every page of the site. */
+  .site-bar { max-width: 68rem; margin: 0 auto; padding: 1.5rem 1rem .75rem;
+              display: flex; flex-wrap: wrap; align-items: baseline;
+              justify-content: space-between; gap: .5rem 1.5rem;
+              border-bottom: 1px solid var(--line); }
+  .site-bar .site-name { color: var(--head); text-decoration: none; font-size: 1.1875rem;
+                         font-weight: 460; }
+  .site-bar ul { margin: 0; gap: .25rem 1.5rem; font-size: .9375rem; }
+  .site-bar a:not(.site-name) { text-decoration: none; }
+  .site-bar a:not(.site-name):hover { text-decoration: underline; }
+  .site-bar a[aria-current] { color: var(--head); text-decoration: underline; }
+  main { padding-top: 2.5rem; }
 """
+
+
+# Jan Nehyba's design system, copied into docs/jn by its sync tool: the
+# Literata face and the colour tokens. Paths are relative to docs/.
+DESIGN_HEAD = (
+    '<link rel="preload" href="jn/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>\n'
+    '<link rel="stylesheet" href="jn/tokens.css">\n'
+)
+SITE_BAR = (
+    '<header class="site-bar"><a class="site-name" href="index.html">therapy-note-bench</a>\n'
+    '<nav aria-label="Pages"><ul><li><a href="index.html">Leaderboard</a></li>'
+    '<li><a href="brief.html">How to read the results</a></li>'
+    '<li><a href="methods.html">How it was measured</a></li>'
+    '<li><a href="gen2-catalog.html" aria-current="page">Generation 2</a></li>'
+    '<li><a href="https://github.com/JanNehyba/therapy-note-bench">Code and data</a></li>'
+    "</ul></nav></header>\n"
+)
 
 
 def esc(value) -> str:
@@ -681,7 +714,10 @@ def render(catalog: dict, props: dict | None = None, operational: dict | None = 
         '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
         "<title>therapy-note-bench — Gen-2 candidate catalog</title>\n"
-        f"<style>{STYLE}</style>\n</head>\n<body>\n<main>\n"
+        + DESIGN_HEAD
+        + f"<style>{STYLE}</style>\n</head>\n<body>\n"
+        + SITE_BAR
+        + "<main>\n"
         "<h1>Gen-2 candidate catalog</h1>\n"
         '<p class="sub">What the scoping search proposed for a bilingual instrument of '
         "psychotherapy note quality, entry by entry, with the evidence each rests on. "
